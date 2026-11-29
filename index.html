@@ -484,8 +484,37 @@
       background: linear-gradient(135deg, #047857 0%, #0d9488 55%, #0284c7 100%);
       color: #ffffff;
       margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .en-hero h3 { font-size: 1rem; font-weight: 800; }
+    .en-mode-switch {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .en-mode-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .en-mode-btn.active {
+      background: #ffffff;
+      color: #0f766e;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
 
     .en-topic-pills {
       display: flex;
@@ -562,6 +591,16 @@
     }
     .en-phrase { font-size: 0.88rem; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
     .en-meaning { font-size: 0.8rem; color: #047857; font-weight: 700; }
+    .en-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+    }
     .en-speak-btn {
       background: #e0f2fe;
       color: #0369a1;
@@ -573,6 +612,123 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
+    /* QUIZ STYLES */
+    .en-quiz-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .en-quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .en-quiz-stats {
+      display: flex;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .en-stat-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: #0f172a;
+    }
+    .en-quiz-type-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .en-qtype-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .en-qtype-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+    .en-question-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .en-question-prompt {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 12px;
+      line-height: 1.4;
+    }
+    .en-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .en-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .en-option-btn:hover:not(:disabled) {
+      border-color: #0d9488;
+      background: #f0fdfa;
+    }
+    .en-option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+    .en-option-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .en-type-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .en-quiz-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .en-quiz-feedback {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .en-quiz-feedback.ok { background: #dcfce7; color: #166534; }
+    .en-quiz-feedback.err { background: #fee2e2; color: #991b1b; }
 
     .week-table-card {
       background: white;
@@ -1058,24 +1214,51 @@
       <div class="card-box">
         <div class="en-hero">
           <h3>🇬🇧 Tiếng Anh Mỗi Ngày</h3>
+          <div class="en-mode-switch">
+            <button class="en-mode-btn active" id="enMode-learn" onclick="setEnglishMode('learn')">📚 Từ &amp; Câu</button>
+            <button class="en-mode-btn" id="enMode-quiz" onclick="setEnglishMode('quiz')">🧠 Kiểm Tra</button>
+          </div>
         </div>
 
         <div class="en-topic-pills" id="enTopicPills"></div>
 
-        <div class="form-group" style="margin-bottom:8px;">
-          <input type="text" id="enSearchInput" placeholder="🔍 Tìm từ/câu tiếng Anh hoặc nghĩa tiếng Việt..." oninput="onEnglishFilterChange()">
+        <div id="enLearnSection">
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="enSearchInput" placeholder="🔍 Tìm từ/câu tiếng Anh hoặc nghĩa tiếng Việt..." oninput="onEnglishFilterChange()">
+          </div>
+
+          <div class="en-toolbar">
+            <span class="en-count-badge" id="enCountBadge">0 mục</span>
+            <div class="en-page-btns">
+              <button class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
+              <span id="enPageInfo" style="font-size:0.75rem; font-weight:800; color:#334155;">1/1</span>
+              <button class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
+            </div>
+          </div>
+
+          <div id="enListContainer"></div>
         </div>
 
-        <div class="en-toolbar">
-          <span class="en-count-badge" id="enCountBadge">0 câu</span>
-          <div class="en-page-btns">
-            <button class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
-            <span id="enPageInfo" style="font-size:0.75rem; font-weight:800; color:#334155;">1/1</span>
-            <button class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
+        <div id="enQuizSection" style="display:none;">
+          <div class="en-quiz-box">
+            <div class="en-quiz-top">
+              <div class="en-quiz-stats">
+                <span class="en-stat-pill" id="enQuizScorePill">Điểm: 0</span>
+                <span class="en-stat-pill" id="enQuizStreakPill">Chuỗi đúng: 0</span>
+                <span class="en-stat-pill" id="enQuizCountPill">Câu: 0</span>
+              </div>
+              <button class="en-page-btn" onclick="resetEnglishQuiz()">🔄 Làm lại</button>
+            </div>
+
+            <div class="en-quiz-type-tabs">
+              <button class="en-qtype-btn active" id="qtype-en2vi" onclick="setQuizType('en2vi')">Anh → Việt</button>
+              <button class="en-qtype-btn" id="qtype-vi2en" onclick="setQuizType('vi2en')">Việt → Anh</button>
+              <button class="en-qtype-btn" id="qtype-type" onclick="setQuizType('type')">Gõ tiếng Anh</button>
+            </div>
+
+            <div id="enQuizQuestionArea"></div>
           </div>
         </div>
-
-        <div id="enListContainer"></div>
       </div>
     </div>
 
@@ -1397,279 +1580,347 @@
     const ALL_WISHES = [...BASE_WISHES, ...EXTRA_200_WISHES];
 
     // =========================================================================
-    // KHO TIẾNG ANH MỖI NGÀY (ĐỦ 200 CÂU CHO MỖI MẢNG)
+    // KHO TỪ VỰNG, CÂU GIAO TIẾP & TỪ VIẾT TẮT (~520 MỤC) + KIỂM TRA
     // =========================================================================
     const ENGLISH_CATEGORIES = [
-      "Chào hỏi",
-      "Cuộc sống hằng ngày",
-      "Hỏi đường",
-      "Thời tiết",
-      "Hỏi thăm sức khỏe",
-      "Mua bán",
-      "Y tế",
-      "Du lịch",
-      "Thành ngữ hằng ngày"
+      "Tất cả",
+      "Chào hỏi hằng ngày",
+      "Giao tiếp thường ngày",
+      "Nhờ vả & Yêu cầu",
+      "Ăn uống & Mua sắm",
+      "Nói chuyện bạn bè",
+      "Nhắn tin nhanh",
+      "Câu ngắn hữu ích",
+      "Từ viết tắt công sở"
     ];
 
-    function buildEnglishDataset() {
-      const data = {};
+    const CORE_ENGLISH_ITEMS = [
+      // Chào hỏi hằng ngày
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Hello!", vi: "Xin chào!" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Hi! How are you?", vi: "Chào! Bạn khỏe không?" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good morning!", vi: "Chào buổi sáng!" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good afternoon!", vi: "Chào buổi chiều!" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good evening!", vi: "Chào buổi tối!" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "How's it going?", vi: "Mọi chuyện thế nào?" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "I'm fine, thank you.", vi: "Tôi khỏe, cảm ơn bạn." },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Nice to meet you.", vi: "Rất vui được gặp bạn." },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Long time no see!", vi: "Lâu rồi không gặp!" },
+      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "See you later!", vi: "Hẹn gặp lại nhé!" },
 
-      const seeds = {
-        "Chào hỏi": [
-          ["Hello! How are you?", "Xin chào! Bạn khỏe không?"],
-          ["Good morning! Did you sleep well?", "Chào buổi sáng! Bạn ngủ ngon chứ?"],
-          ["Good afternoon! How's your day going?", "Chào buổi chiều! Ngày của bạn thế nào?"],
-          ["Good evening! Long time no see.", "Chào buổi tối! Lâu rồi không gặp."],
-          ["Nice to meet you!", "Rất vui được gặp bạn!"],
-          ["How have you been lately?", "Dạo này bạn thế nào?"],
-          ["What's up?", "Dạo này sao rồi?"],
-          ["I'm doing great, thanks!", "Mình rất ổn, cảm ơn bạn!"],
-          ["Take care of yourself.", "Giữ gìn sức khỏe nhé."],
-          ["See you later!", "Hẹn gặp lại sau nhé!"],
-          ["Have a safe trip home!", "Đi đường về bình an nhé!"],
-          ["Please call me when you arrive.", "Nhớ gọi mình khi bạn tới nơi nhé."],
-          ["Good to see you again!", "Vui quá được gặp lại bạn!"],
-          ["How's your family?", "Gia đình bạn vẫn khỏe chứ?"],
-          ["Welcome back!", "Chào mừng bạn quay lại!"],
-          ["Have a great day ahead!", "Chúc bạn có một ngày tuyệt vời phía trước!"],
-          ["Talk to you soon!", "Sớm nói chuyện tiếp nhé!"],
-          ["I missed our chats.", "Mình nhớ những cuộc trò chuyện của tụi mình."],
-          ["Glad you could make it!", "Mừng vì bạn đã tới được!"],
-          ["Wish you all the best!", "Chúc bạn mọi điều tốt đẹp nhất!"]
-        ],
-        "Cuộc sống hằng ngày": [
-          ["I wake up early every day.", "Mình thức dậy sớm mỗi ngày."],
-          ["Let's have breakfast together.", "Cùng ăn sáng nhé."],
-          ["I need to check my schedule.", "Mình cần kiểm tra lịch trình."],
-          ["Don't forget to drink water.", "Đừng quên uống nước nhé."],
-          ["I'm running a bit late.", "Mình hơi trễ một chút."],
-          ["Let's take a short break.", "Nghỉ giải lao một lát nhé."],
-          ["I finished all my tasks.", "Mình đã hoàn thành hết việc rồi."],
-          ["Where did I put my keys?", "Mình để chìa khóa ở đâu nhỉ?"],
-          ["I need to charge my phone.", "Mình cần sạc pin điện thoại."],
-          ["Let's clean up the room.", "Dọn dẹp phòng cho gọn nhé."],
-          ["What's for dinner tonight?", "Tối nay ăn gì thế?"],
-          ["I'm going to bed early tonight.", "Tối nay mình sẽ đi ngủ sớm."],
-          ["I'm doing the laundry.", "Mình đang giặt đồ."],
-          ["Let's wash the dishes.", "Rửa chén bát nhé."],
-          ["I set the alarm for tomorrow.", "Mình đã đặt báo thức cho ngày mai."],
-          ["Traffic is heavy this morning.", "Sáng nay đường hơi đông xe."],
-          ["I'm brewing some coffee.", "Mình đang pha chút cà phê."],
-          ["Let's get ready to leave.", "Chuẩn bị đi thôi nào."],
-          ["I'll be back in ten minutes.", "Mình sẽ quay lại sau mười phút."],
-          ["Today was a busy day.", "Hôm nay là một ngày bận rộn."]
-        ],
-        "Hỏi đường": [
-          ["Excuse me, where is the nearest station?", "Xin lỗi, ga gần nhất ở đâu vậy?"],
-          ["How do I get to the city center?", "Làm sao để đi tới trung tâm thành phố?"],
-          ["Turn left at the traffic light.", "Rẽ trái ở đèn giao thông."],
-          ["Turn right at the next corner.", "Rẽ phải ở góc đường tiếp theo."],
-          ["Go straight ahead for two blocks.", "Đi thẳng khoảng hai dãy nhà."],
-          ["It's right across the street.", "Nó nằm ngay đối diện đường."],
-          ["Is it within walking distance?", "Từ đây đi bộ tới đó có gần không?"],
-          ["Can you show me on the map?", "Bạn chỉ giúp mình trên bản đồ được không?"],
-          ["I think we took a wrong turn.", "Mình nghĩ chúng ta rẽ nhầm hướng rồi."],
-          ["How far is the bus stop?", "Trạm xe buýt cách đây bao xa?"],
-          ["Keep going until you see the bank.", "Cứ đi tiếp cho tới khi thấy ngân hàng."],
-          ["Thank you for your directions!", "Cảm ơn bạn đã chỉ đường!"],
-          ["Is there a parking lot nearby?", "Gần đây có bãi gửi xe không?"],
-          ["Walk past the post office.", "Đi ngang qua bưu điện."],
-          ["It's on your left.", "Nó nằm ở bên trái bạn."],
-          ["It's on your right.", "Nó nằm ở bên phải bạn."],
-          ["You can't miss it.", "Chắc chắn bạn sẽ nhìn thấy ngay."],
-          ["Take the second exit at the roundabout.", "Đi lối ra thứ hai ở vòng xoay."],
-          ["How long does it take to get there?", "Mất bao lâu để tới đó?"],
-          ["Let's double check the address.", "Kiểm tra lại địa chỉ cho chắc nhé."]
-        ],
-        "Thời tiết": [
-          ["What's the weather like today?", "Hôm nay thời tiết thế nào?"],
-          ["It's sunny and warm outside.", "Ngoài trời nắng và ấm áp."],
-          ["Don't forget to bring an umbrella.", "Đừng quên mang theo ô nhé."],
-          ["It's raining heavily right now.", "Trời đang mưa rất to."],
-          ["There's a cool breeze this afternoon.", "Chiều nay có làn gió mát."],
-          ["It's quite humid today.", "Hôm nay trời khá ẩm."],
-          ["Watch out for sudden showers.", "Cẩn thận mưa rào bất chợt nhé."],
-          ["The temperature is dropping tonight.", "Tối nay nhiệt độ đang giảm."],
-          ["It's a clear starry night.", "Đêm nay trời quang và nhiều sao."],
-          ["Put on a jacket before going out.", "Mặc thêm áo khoác trước khi ra ngoài nhé."],
-          ["It's scorching hot at noon.", "Buổi trưa nắng gay gắt lắm."],
-          ["The weather forecast says it'll be fine.", "Dự báo thời tiết nói trời sẽ đẹp."],
-          ["It's cloudy this morning.", "Sáng nay trời nhiều mây."],
-          ["A gentle wind is blowing.", "Có cơn gió nhẹ đang thổi."],
-          ["The ground is wet from the rain.", "Mặt đường còn ướt sau cơn mưa."],
-          ["It's chilly early in the morning.", "Sáng sớm trời hơi se lạnh."],
-          ["Sunlight feels so pleasant today.", "Nắng hôm nay dễ chịu thật."],
-          ["It might rain later this evening.", "Chiều tối nay có thể sẽ mưa."],
-          ["Stay hydrated in hot weather.", "Nhớ bù nước khi trời nóng nhé."],
-          ["What a lovely day!", "Hôm nay đẹp trời thật!"]
-        ],
-        "Hỏi thăm sức khỏe": [
-          ["How are you feeling today?", "Hôm nay bạn cảm thấy thế nào?"],
-          ["You look a bit tired. Are you okay?", "Trông bạn hơi mệt. Bạn ổn chứ?"],
-          ["Make sure you get enough sleep.", "Nhớ ngủ đủ giấc nhé."],
-          ["Have you had anything to eat yet?", "Bạn đã ăn gì chưa?"],
-          ["Take it easy and don't overwork.", "Cứ từ từ thôi, đừng làm việc quá sức."],
-          ["I have a slight headache.", "Mình hơi đau đầu một chút."],
-          ["Drink warm water to soothe your throat.", "Uống nước ấm cho dịu cổ họng nhé."],
-          ["Hope you feel better soon!", "Mong bạn sớm khỏe lại nhé!"],
-          ["Let's step out for some fresh air.", "Ra ngoài hít thở không khí trong lành nhé."],
-          ["Don't skip meals when you're busy.", "Đừng bỏ bữa khi bận rộn nhé."],
-          ["Your energy looks great today!", "Hôm nay năng lượng của bạn tuyệt lắm!"],
-          ["Rest well and recharge your battery.", "Nghỉ ngơi tốt và sạc lại năng lượng nhé."],
-          ["Are you getting enough rest?", "Bạn có đang nghỉ ngơi đủ không?"],
-          ["Stretch your shoulders a bit.", "Giãn cơ vai một chút đi."],
-          ["I slept like a log last night.", "Tối qua mình ngủ say như chết."],
-          ["Take a deep breath and relax.", "Hít thở sâu và thư giãn nào."],
-          ["How's your appetite today?", "Hôm nay bạn ăn uống ngon miệng không?"],
-          ["Don't stay up too late.", "Đừng thức khuya quá nhé."],
-          ["I'm feeling much better now.", "Giờ mình thấy khỏe hơn nhiều rồi."],
-          ["Wishing you good health every day.", "Chúc bạn luôn dồi dào sức khỏe mỗi ngày."]
-        ],
-        "Mua bán": [
-          ["How much is this item?", "Món này giá bao nhiêu vậy?"],
-          ["Can I get a discount?", "Shop có giảm giá được không?"],
-          ["Do you accept card or transfer?", "Có thanh toán thẻ hoặc chuyển khoản không?"],
-          ["I'm just browsing, thank you.", "Mình chỉ xem thôi, cảm ơn bạn."],
-          ["Can I try this on?", "Mình thử món này được không?"],
-          ["This is good value for money.", "Món này đáng tiền lắm."],
-          ["Could I have a receipt, please?", "Cho mình xin hóa đơn nhé."],
-          ["Do you have this in another size?", "Bạn có cỡ khác của mẫu này không?"],
-          ["It's a bit over my budget.", "Hơi vượt ngân sách của mình một chút."],
-          ["Can you pack it carefully for me?", "Đóng gói cẩn thận giúp mình nhé."],
-          ["Is there any warranty on this?", "Sản phẩm này có bảo hành không?"],
-          ["Thank you, have a great day!", "Cảm ơn bạn, chúc một ngày tốt lành!"],
-          ["Is this on sale today?", "Món này hôm nay có khuyến mãi không?"],
-          ["I'll take two of these.", "Mình lấy hai món này."],
-          ["Do you have a smaller bag?", "Có túi nhỏ hơn không ạ?"],
-          ["Can I exchange it if it doesn't fit?", "Nếu không vừa thì có đổi được không?"],
-          ["What's the total amount?", "Tổng cộng hết bao nhiêu vậy?"],
-          ["Here is the exact amount.", "Gửi bạn số tiền vừa đủ."],
-          ["Do you deliver to this address?", "Có giao tới địa chỉ này không?"],
-          ["I really like the quality of this.", "Mình rất thích chất lượng món này."]
-        ],
-        "Y tế": [
-          ["I need to see a doctor.", "Mình cần đi khám bác sĩ."],
-          ["I have a fever and a cough.", "Mình bị sốt và ho."],
-          ["Where is the nearest pharmacy?", "Nhà thuốc gần nhất ở đâu vậy?"],
-          ["Should I take this medicine after meals?", "Mình nên uống thuốc này sau bữa ăn à?"],
-          ["I'm allergic to seafood.", "Mình bị dị ứng hải sản."],
-          ["Please check my blood pressure.", "Vui lòng đo huyết áp giúp mình."],
-          ["I twisted my ankle.", "Mình bị trẹo mắt cá chân."],
-          ["How many times a day should I take it?", "Mình nên uống ngày mấy lần?"],
-          ["I feel dizzy when standing up.", "Mình thấy chóng mặt khi đứng dậy."],
-          ["Do I need a follow-up visit?", "Mình có cần tái khám không?"],
-          ["Keep the wound clean and dry.", "Giữ vết thương sạch và khô nhé."],
-          ["Emergency! Please call an ambulance.", "Khẩn cấp! Vui lòng gọi xe cứu thương."],
-          ["I have a sore throat.", "Mình bị đau rát họng."],
-          ["When did the symptoms start?", "Triệu chứng bắt đầu từ khi nào?"],
-          ["I need a prescription for this.", "Mình cần đơn thuốc cho tình trạng này."],
-          ["Is this safe for daily use?", "Thuốc này dùng hằng ngày có an toàn không?"],
-          ["I feel a bit nauseous.", "Mình cảm thấy hơi buồn nôn."],
-          ["Please apply a cold compress.", "Hãy chườm mát giúp nhé."],
-          ["I have a mild allergy.", "Mình bị dị ứng nhẹ."],
-          ["Thank you for your care, doctor.", "Cảm ơn bác sĩ đã tận tình chăm sóc."]
-        ],
-        "Du lịch": [
-          ["Where can I check in?", "Mình làm thủ tục nhận phòng ở đâu?"],
-          ["What time is check-out?", "Mấy giờ thì trả phòng vậy?"],
-          ["Could you take a photo for us?", "Bạn chụp giúp chúng mình một tấm ảnh được không?"],
-          ["Is breakfast included?", "Giá đã bao gồm ăn sáng chưa?"],
-          ["What are the must-visit places here?", "Ở đây có địa điểm nào đáng đi nhất?"],
-          ["How much is a ticket to the museum?", "Vé vào bảo tàng giá bao nhiêu?"],
-          ["Does this place have free Wi-Fi?", "Ở đây có Wi-Fi miễn phí không?"],
-          ["Let's try local specialties!", "Thử đặc sản địa phương nào!"],
-          ["Be careful with your belongings.", "Nhớ giữ đồ đạc cẩn thận nhé."],
-          ["What time does the attraction close?", "Điểm tham quan đóng cửa mấy giờ?"],
-          ["We had a wonderful time here.", "Chúng mình đã có khoảng thời gian tuyệt vời ở đây."],
-          ["Let's book tickets in advance.", "Đặt vé trước cho chắc nhé."],
-          ["The view from here is amazing!", "Khung cảnh từ đây đẹp mê ly!"],
-          ["Can we store our luggage here?", "Tụi mình có thể gửi hành lý ở đây không?"],
-          ["Let's walk along the beach.", "Đi dạo dọc bờ biển nhé."],
-          ["Is there a guided tour available?", "Có tour có hướng dẫn viên không?"],
-          ["Don't forget your passport and ID.", "Đừng quên hộ chiếu và giấy tờ tùy thân nhé."],
-          ["Let's capture this moment.", "Lưu lại khoảnh khắc này nào."],
-          ["The local food is delicious.", "Món ăn địa phương ngon lắm."],
-          ["See you on our next trip!", "Hẹn gặp lại ở chuyến đi tiếp theo!"]
-        ],
-        "Thành ngữ hằng ngày": [
-          ["Piece of cake.", "Dễ như ăn kẹo / Chuyện nhỏ."],
-          ["Break a leg!", "Chúc may mắn nhé!"],
-          ["So far, so good.", "Từ nãy đến giờ vẫn ổn cả."],
-          ["Better late than never.", "Muộn còn hơn không."],
-          ["Time flies!", "Thời gian trôi nhanh thật!"],
-          ["No pain, no gain.", "Có làm mới có ăn / Không nỗ lực không thành công."],
-          ["Keep your chin up!", "Ngẩng cao đầu lên nhé!"],
-          ["Once in a blue moon.", "Hiếm có khó tìm."],
-          ["Call it a day.", "Nghỉ tay / Kết thúc việc hôm nay tại đây."],
-          ["On the same page.", "Cùng chung quan điểm / Hiểu ý nhau."],
-          ["Cost an arm and a leg.", "Đắt đỏ cắt cổ."],
-          ["Under the weather.", "Hơi mệt / Không được khỏe trong người."],
-          ["Hit the sack.", "Đi ngủ thôi."],
-          ["Bite the bullet.", "Cắn răng chịu đựng / Đối mặt thẳng thắn."],
-          ["By and large.", "Nhìn chung thì."],
-          ["Down to earth.", "Thực tế / Giản dị, dễ gần."],
-          ["In a nutshell.", "Tóm gọn lại là."],
-          ["Take it with a grain of salt.", "Nghe có chọn lọc / Đừng tin tuyệt đối."],
-          ["Practice makes perfect.", "Có công mài sắt có ngày nên kim."],
-          ["Every cloud has a silver lining.", "Trong cái rủi có cái may."]
-        ]
-      };
+      // Giao tiếp thường ngày
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "What are you doing?", vi: "Bạn đang làm gì vậy?" },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Where are you going?", vi: "Bạn đang đi đâu?" },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I'm going home.", vi: "Tôi đang về nhà." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Wait a minute.", vi: "Đợi một chút." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Just a moment.", vi: "Chờ một lát nhé." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Don't worry.", vi: "Đừng lo lắng." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "It's okay.", vi: "Không sao đâu." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "No problem.", vi: "Không vấn đề gì." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I don't know.", vi: "Tôi không biết." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I understand.", vi: "Tôi hiểu rồi." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I see.", vi: "Tôi hiểu rồi." },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Really?", vi: "Thật sao?" },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Are you sure?", vi: "Bạn chắc chứ?" },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Of course!", vi: "Tất nhiên rồi!" },
+      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "That's right.", vi: "Đúng rồi." },
 
-      const suffixes = [
-        ["", ""],
-        [" Today.", " Hôm nay nhé."],
-        [" Please.", " Làm ơn nhé."],
-        [" Right now.", " Ngay lúc này."],
-        [" For sure.", " Chắc chắn rồi."],
-        [" Anytime.", " Lúc nào cũng được."],
-        [" Together.", " Cùng nhau nhé."],
-        [" Gently.", " Nhẹ nhàng nhé."],
-        [" Carefully.", " Cẩn thận nhé."],
-        [" Naturally.", " Tự nhiên thôi."]
+      // Nhờ vả & Yêu cầu
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you help me?", vi: "Bạn có thể giúp tôi không?" },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Could you help me, please?", vi: "Bạn có thể vui lòng giúp tôi không?" },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you wait for me?", vi: "Bạn đợi tôi được không?" },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Please come here.", vi: "Làm ơn đến đây." },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Give me a hand.", vi: "Giúp tôi một tay nhé." },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you repeat that?", vi: "Bạn có thể nhắc lại không?" },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Speak slowly, please.", vi: "Làm ơn nói chậm thôi." },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Let me know.", vi: "Hãy cho tôi biết nhé." },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Follow me, please.", vi: "Hãy đi theo tôi." },
+      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Don't forget!", vi: "Đừng quên nhé!" },
+
+      // Ăn uống & Mua sắm
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'm hungry.", vi: "Tôi đói." },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'm thirsty.", vi: "Tôi khát." },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Let's eat!", vi: "Cùng ăn thôi!" },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "What do you want to eat?", vi: "Bạn muốn ăn gì?" },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Can I have some water?", vi: "Cho tôi xin một ít nước được không?" },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "How much is this?", vi: "Cái này bao nhiêu tiền?" },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "It's too expensive.", vi: "Nó đắt quá." },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Do you have a cheaper one?", vi: "Bạn có cái nào rẻ hơn không?" },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'll take it.", vi: "Tôi lấy cái này." },
+      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Can I pay by card?", vi: "Tôi có thể thanh toán bằng thẻ không?" },
+
+      // Nói chuyện bạn bè
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "What's up?", vi: "Có chuyện gì mới không?" },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Are you free today?", vi: "Hôm nay bạn rảnh không?" },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Let's hang out!", vi: "Đi chơi nhé!" },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Sounds good!", vi: "Nghe hay đấy!" },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "That's awesome!", vi: "Tuyệt vời quá!" },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm so happy.", vi: "Tôi rất vui." },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm tired.", vi: "Tôi mệt." },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm busy right now.", vi: "Bây giờ tôi đang bận." },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I miss you.", vi: "Tôi nhớ bạn." },
+      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Take care!", vi: "Giữ gìn sức khỏe nhé!" },
+
+      // Nhắn tin nhanh
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Where are you?", vi: "Bạn đang ở đâu?" },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Are you home yet?", vi: "Bạn về nhà chưa?" },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Call me later.", vi: "Gọi cho tôi sau nhé." },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Text me when you arrive.", vi: "Nhắn tin cho tôi khi bạn đến nhé." },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "I'm on my way.", vi: "Tôi đang trên đường đến." },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "I'll be there soon.", vi: "Tôi sẽ đến đó sớm." },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Talk to you later.", vi: "Nói chuyện với bạn sau nhé." },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Good night!", vi: "Chúc ngủ ngon!" },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Sweet dreams!", vi: "Chúc bạn ngủ ngon và mơ đẹp!" },
+      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Have a nice day!", vi: "Chúc bạn một ngày tốt lành!" },
+
+      // Câu ngắn hữu ích
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "No way!", vi: "Không thể nào!" },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Why not?", vi: "Tại sao không?" },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Me too.", vi: "Tôi cũng vậy." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Not yet.", vi: "Chưa." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Maybe.", vi: "Có lẽ." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Never mind.", vi: "Không sao đâu / Đừng bận tâm." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Be careful!", vi: "Cẩn thận nhé!" },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Hurry up!", vi: "Nhanh lên!" },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Calm down.", vi: "Bình tĩnh nào." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "That's enough.", vi: "Đủ rồi." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "It doesn't matter.", vi: "Không quan trọng đâu." },
+      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "I agree.", vi: "Tôi đồng ý." },
+
+      // Từ viết tắt công sở
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "VIP (Very Important Person)", vi: "Người quan trọng" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "P.S. (Postscript)", vi: "Tái bút" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "KPI (Key Performance Indicator)", vi: "Chỉ số đánh giá hiệu quả công việc" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ASAP (As Soon As Possible)", vi: "Càng sớm càng tốt" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CV (Curriculum Vitae)", vi: "Sơ yếu lý lịch" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "BTW (By The Way)", vi: "Bên cạnh đó, nhân tiện đây" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ETC (Et Cetera)", vi: "Vân vân" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CEO (Chief Executive Officer)", vi: "Giám đốc điều hành" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CFO (Chief Finance Officer)", vi: "Giám đốc tài chính" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CCO (Chief Customer Officer)", vi: "Giám đốc kinh doanh" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CPI (Consumer Price Index)", vi: "Chỉ số giá tiêu dùng" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CMO (Chief Marketing Officer)", vi: "Giám đốc marketing" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Ad (Advertisement)", vi: "Quảng cáo" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "PR (Public Relations)", vi: "Quan hệ công chúng" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "N.B. (Nota Bene)", vi: "Lưu ý" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "p.p. (Per Procurationem)", vi: "Thừa lệnh" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ID (Identification)", vi: "Giấy tờ tùy thân, CMND, CCCD" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "MBA (Master of Business Administration)", vi: "Thạc sĩ Quản trị kinh doanh" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Ph.D. (Doctor of Philosophy)", vi: "Tiến sĩ" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Dept (Department)", vi: "Phòng, ban" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "HR (Human Resources)", vi: "Nhân sự" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "GDP (Gross Domestic Product)", vi: "Tổng sản phẩm quốc nội" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "FDI (Foreign Direct Investment)", vi: "Đầu tư trực tiếp nước ngoài" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Forex (Foreign Exchange)", vi: "Thị trường trao đổi ngoại tệ, ngoại hối" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "FYI (For Your Information)", vi: "Để cho bạn biết" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "M&A (Mergers and Acquisitions)", vi: "Sáp nhập và mua bán doanh nghiệp" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ODA (Official Development Assistance)", vi: "Hỗ trợ phát triển chính thức" }
+    ];
+
+    function build500PlusEnglishEntries() {
+      const vocabSeeds = [
+        // Chào hỏi hằng ngày
+        ["Chào hỏi hằng ngày", "greeting", "Lời chào hỏi"],
+        ["Chào hỏi hằng ngày", "farewell", "Lời tạm biệt"],
+        ["Chào hỏi hằng ngày", "polite", "Lịch sự"],
+        ["Chào hỏi hằng ngày", "friendly", "Thân thiện"],
+        ["Chào hỏi hằng ngày", "welcome", "Chào đón"],
+        ["Chào hỏi hằng ngày", "acquaintance", "Người quen"],
+        ["Chào hỏi hằng ngày", "conversation", "Cuộc trò chuyện"],
+        ["Chào hỏi hằng ngày", "politeness", "Sự lễ phép"],
+
+        // Giao tiếp thường ngày
+        ["Giao tiếp thường ngày", "schedule", "Lịch trình"],
+        ["Giao tiếp thường ngày", "routine", "Thói quen hằng ngày"],
+        ["Giao tiếp thường ngày", "available", "Rảnh rỗi / Có sẵn"],
+        ["Giao tiếp thường ngày", "necessary", "Cần thiết"],
+        ["Giao tiếp thường ngày", "important", "Quan trọng"],
+        ["Giao tiếp thường ngày", "possible", "Khả thi / Có thể"],
+        ["Giao tiếp thường ngày", "problem", "Vấn đề"],
+        ["Giao tiếp thường ngày", "solution", "Giải pháp"],
+        ["Giao tiếp thường ngày", "mistake", "Sai sót"],
+        ["Giao tiếp thường ngày", "experience", "Kinh nghiệm / Trải nghiệm"],
+        ["Giao tiếp thường ngày", "decision", "Quyết định"],
+        ["Giao tiếp thường ngày", "suggestion", "Gợi ý / Đề xuất"],
+        ["Giao tiếp thường ngày", "agreement", "Sự đồng ý"],
+        ["Giao tiếp thường ngày", "progress", "Tiến độ / Sự tiến bộ"],
+        ["Giao tiếp thường ngày", "habit", "Thói quen"],
+
+        // Nhờ vả & Yêu cầu
+        ["Nhờ vả & Yêu cầu", "request", "Lời yêu cầu"],
+        ["Nhờ vả & Yêu cầu", "support", "Hỗ trợ"],
+        ["Nhờ vả & Yêu cầu", "permission", "Sự cho phép"],
+        ["Nhờ vả & Yêu cầu", "favor", "Sự giúp đỡ"],
+        ["Nhờ vả & Yêu cầu", "assistance", "Sự trợ giúp"],
+        ["Nhờ vả & Yêu cầu", "explanation", "Lời giải thích"],
+        ["Nhờ vả & Yêu cầu", "instruction", "Hướng dẫn"],
+        ["Nhờ vả & Yêu cầu", "reminder", "Lời nhắc nhở"],
+        ["Nhờ vả & Yêu cầu", "confirmation", "Sự xác nhận"],
+        ["Nhờ vả & Yêu cầu", "cooperation", "Sự hợp tác"],
+
+        // Ăn uống & Mua sắm
+        ["Ăn uống & Mua sắm", "beverage", "Đồ uống"],
+        ["Ăn uống & Mua sắm", "ingredient", "Nguyên liệu"],
+        ["Ăn uống & Mua sắm", "delicious", "Ngon miệng"],
+        ["Ăn uống & Mua sắm", "portion", "Khẩu phần"],
+        ["Ăn uống & Mua sắm", "receipt", "Hóa đơn"],
+        ["Ăn uống & Mua sắm", "discount", "Giảm giá"],
+        ["Ăn uống & Mua sắm", "expensive", "Đắt tiền"],
+        ["Ăn uống & Mua sắm", "affordable", "Giá cả phải chăng"],
+        ["Ăn uống & Mua sắm", "payment", "Thanh toán"],
+        ["Ăn uống & Mua sắm", "customer", "Khách hàng"],
+        ["Ăn uống & Mua sắm", "quality", "Chất lượng"],
+        ["Ăn uống & Mua sắm", "quantity", "Số lượng"],
+
+        // Nói chuyện bạn bè
+        ["Nói chuyện bạn bè", "friendship", "Tình bạn"],
+        ["Nói chuyện bạn bè", "excitement", "Sự hào hứng"],
+        ["Nói chuyện bạn bè", "relaxation", "Sự thư giãn"],
+        ["Nói chuyện bạn bè", "laughter", "Tiếng cười"],
+        ["Nói chuyện bạn bè", "memory", "Kỷ niệm"],
+        ["Nói chuyện bạn bè", "trust", "Sự tin tưởng"],
+        ["Nói chuyện bạn bè", "encouragement", "Sự động viên"],
+        ["Nói chuyện bạn bè", "company", "Sự đồng hành"],
+        ["Nói chuyện bạn bè", "weekend", "Cuối tuần"],
+        ["Nói chuyện bạn bè", "celebration", "Lễ kỷ niệm / Ăn mừng"],
+
+        // Nhắn tin nhanh
+        ["Nhắn tin nhanh", "message", "Tin nhắn"],
+        ["Nhắn tin nhanh", "notification", "Thông báo"],
+        ["Nhắn tin nhanh", "reply", "Trả lời / Phản hồi"],
+        ["Nhắn tin nhanh", "arrival", "Sự tới nơi"],
+        ["Nhắn tin nhanh", "departure", "Sự khởi hành"],
+        ["Nhắn tin nhanh", "location", "Vị trí"],
+        ["Nhắn tin nhanh", "connection", "Kết nối"],
+        ["Nhắn tin nhanh", "update", "Cập nhật"],
+
+        // Câu ngắn hữu ích
+        ["Câu ngắn hữu ích", "certainly", "Chắc chắn rồi"],
+        ["Câu ngắn hữu ích", "perhaps", "Có lẽ"],
+        ["Câu ngắn hữu ích", "actually", "Thực ra"],
+        ["Câu ngắn hữu ích", "obviously", "Rõ ràng là"],
+        ["Câu ngắn hữu ích", "immediately", "Ngay lập tức"],
+        ["Câu ngắn hữu ích", "carefully", "Cẩn thận"],
+        ["Câu ngắn hữu ích", "patiently", "Kiên nhẫn"],
+        ["Câu ngắn hữu ích", "honestly", "Thành thật mà nói"],
+
+        // Từ viết tắt công sở
+        ["Từ viết tắt công sở", "deadline", "Hạn chót"],
+        ["Từ viết tắt công sở", "meeting", "Cuộc họp"],
+        ["Từ viết tắt công sở", "report", "Báo cáo"],
+        ["Từ viết tắt công sở", "colleague", "Đồng nghiệp"],
+        ["Từ viết tắt công sở", "manager", "Quản lý"],
+        ["Từ viết tắt công sở", "project", "Dự án"],
+        ["Từ viết tắt công sở", "target", "Mục tiêu"],
+        ["Từ viết tắt công sở", "performance", "Hiệu suất"],
+        ["Từ viết tắt công sở", "budget", "Ngân sách"],
+        ["Từ viết tắt công sở", "contract", "Hợp đồng"],
+        ["Từ viết tắt công sở", "approval", "Sự phê duyệt"],
+        ["Từ viết tắt công sở", "handover", "Bàn giao"]
       ];
 
-      ENGLISH_CATEGORIES.forEach(cat => {
-        const list = [];
-        const baseArr = seeds[cat];
-        // 20 câu gốc * 10 vòng biến thể = đủ 200 câu mỗi mảng
-        for (let i = 0; i < 200; i++) {
-          const [en, vi] = baseArr[i % baseArr.length];
-          const round = Math.floor(i / baseArr.length);
-          const [sEn, sVi] = suffixes[round % suffixes.length];
+      const phraseTemplates = [
+        ["Chào hỏi hằng ngày", "Could you greet {en} politely?", "Bạn có thể {vi} một cách lịch sự không?"],
+        ["Giao tiếp thường ngày", "Let's review our {en} together.", "Cùng xem lại {vi} với nhau nhé."],
+        ["Nhờ vả & Yêu cầu", "I need your {en} on this task.", "Mình cần {vi} của bạn cho việc này."],
+        ["Ăn uống & Mua sắm", "This {en} looks really good.", "{vi} này trông thật sự rất ổn."],
+        ["Nói chuyện bạn bè", "Good {en} makes every day brighter.", "{vi} làm mỗi ngày thêm tươi sáng."],
+        ["Nhắn tin nhanh", "Send me a quick {en}, please.", "Gửi cho mình {vi} nhanh nhé."],
+        ["Câu ngắn hữu ích", "Please do that {en}.", "Hãy làm việc đó một cách {vi}."],
+        ["Từ viết tắt công sở", "We must track the {en} closely.", "Chúng ta cần theo dõi sát {vi}."]
+      ];
 
-          const finalEn = round === 0 ? en : en.replace(/[.!?]+$/, "") + sEn;
-          const finalVi = round === 0 ? vi : vi.replace(/[.!?]+$/, "") + sVi;
+      const extraList = [];
+      let idCounter = 1;
 
-          list.push({
-            id: `${cat}-${i + 1}`,
-            en: finalEn,
-            vi: finalVi
-          });
-        }
-        data[cat] = list;
+      CORE_ENGLISH_ITEMS.forEach(item => {
+        extraList.push({
+          id: `core-${idCounter++}`,
+          cat: item.cat,
+          tag: item.tag,
+          en: item.en,
+          vi: item.vi
+        });
       });
 
-      return data;
+      // Thêm từ vựng
+      vocabSeeds.forEach(([cat, word, meaning]) => {
+        extraList.push({
+          id: `vocab-${idCounter++}`,
+          cat,
+          tag: "Từ vựng",
+          en: word,
+          vi: meaning
+        });
+      });
+
+      // Bổ sung các mẫu câu luyện tập để đạt tổng > 500 mục phong phú
+      for (let i = 0; extraList.length < 520; i++) {
+        const [word, meaning] = vocabSeeds[i % vocabSeeds.length].slice(1);
+        const tpl = phraseTemplates[i % phraseTemplates.length];
+        const enSentence = tpl[1].replace("{en}", word);
+        const viSentence = tpl[2].replace("{vi}", meaning.toLowerCase());
+        extraList.push({
+          id: `extra-${idCounter++}`,
+          cat: tpl[0],
+          tag: "Mẫu câu",
+          en: enSentence,
+          vi: viSentence
+        });
+      }
+
+      return extraList;
     }
 
-    const ENGLISH_DATA = buildEnglishDataset();
+    const ALL_ENGLISH_ITEMS = build500PlusEnglishEntries();
     let currentEnCategory = ENGLISH_CATEGORIES[0];
+    let currentEnMode = "learn"; // "learn" | "quiz"
     let currentEnPage = 1;
     const EN_PAGE_SIZE = 20;
+
+    let currentQuizType = "en2vi"; // "en2vi" | "vi2en" | "type"
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnsweredCount = 0;
+    let currentQuizQuestion = null;
+    let quizIsAnswered = false;
+
+    function getEnglishPoolByCategory() {
+      if (currentEnCategory === "Tất cả") return ALL_ENGLISH_ITEMS;
+      return ALL_ENGLISH_ITEMS.filter(item => item.cat === currentEnCategory);
+    }
 
     function initEnglishTab() {
       const pillsEl = document.getElementById('enTopicPills');
       if (!pillsEl) return;
+
       pillsEl.innerHTML = ENGLISH_CATEGORIES.map(cat => {
+        const count = cat === "Tất cả"
+          ? ALL_ENGLISH_ITEMS.length
+          : ALL_ENGLISH_ITEMS.filter(x => x.cat === cat).length;
         const activeClass = cat === currentEnCategory ? 'active' : '';
-        return `<button class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${cat.replace(/'/g, "\\'")}')">${cat} (${ENGLISH_DATA[cat].length})</button>`;
+        return `<button class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${cat.replace(/'/g, "\\'")}')">${cat} (${count})</button>`;
       }).join('');
-      renderEnglishList();
+
+      document.getElementById('enMode-learn').classList.toggle('active', currentEnMode === 'learn');
+      document.getElementById('enMode-quiz').classList.toggle('active', currentEnMode === 'quiz');
+      document.getElementById('enLearnSection').style.display = currentEnMode === 'learn' ? 'block' : 'none';
+      document.getElementById('enQuizSection').style.display = currentEnMode === 'quiz' ? 'block' : 'none';
+
+      if (currentEnMode === 'learn') {
+        renderEnglishList();
+      } else {
+        generateEnglishQuizQuestion();
+      }
     }
 
     function selectEnglishCategory(cat) {
       currentEnCategory = cat;
       currentEnPage = 1;
+      initEnglishTab();
+    }
+
+    function setEnglishMode(mode) {
+      currentEnMode = mode;
       initEnglishTab();
     }
 
@@ -1685,11 +1936,12 @@
 
     function getFilteredEnglishItems() {
       const kw = (document.getElementById('enSearchInput')?.value || '').trim().toLowerCase();
-      const arr = ENGLISH_DATA[currentEnCategory] || [];
+      const arr = getEnglishPoolByCategory();
       if (!kw) return arr;
       return arr.filter(item =>
         item.en.toLowerCase().includes(kw) ||
-        item.vi.toLowerCase().includes(kw)
+        item.vi.toLowerCase().includes(kw) ||
+        item.tag.toLowerCase().includes(kw)
       );
     }
 
@@ -1708,19 +1960,20 @@
       const start = (currentEnPage - 1) * EN_PAGE_SIZE;
       const slice = filtered.slice(start, start + EN_PAGE_SIZE);
 
-      if (badge) badge.innerText = `${currentEnCategory}: ${filtered.length} câu`;
+      if (badge) badge.innerText = `${currentEnCategory}: ${filtered.length} mục`;
       if (pageInfo) pageInfo.innerText = `Trang ${currentEnPage}/${totalPages}`;
       if (prevBtn) prevBtn.disabled = currentEnPage <= 1;
       if (nextBtn) nextBtn.disabled = currentEnPage >= totalPages;
 
       if (slice.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:0.84rem;">Không tìm thấy câu phù hợp.</div>`;
+        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:0.84rem;">Không tìm thấy mục phù hợp.</div>`;
         return;
       }
 
       container.innerHTML = slice.map(item => `
         <div class="en-item-card">
           <div>
+            <span class="en-tag">${escapeHtml(item.tag)} · ${escapeHtml(item.cat)}</span>
             <div class="en-phrase">${escapeHtml(item.en)}</div>
             <div class="en-meaning">${escapeHtml(item.vi)}</div>
           </div>
@@ -1730,17 +1983,227 @@
     }
 
     function speakEnglish(text) {
+      const cleanText = String(text || '').replace(/\s*\([^)]*\)/g, '').trim();
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
+          const utter = new SpeechSynthesisUtterance(cleanText || text);
           utter.lang = 'en-US';
           utter.rate = 0.95;
           window.speechSynthesis.speak(utter);
           return;
         } catch (_) {}
       }
-      showToast(text);
+      showToast(cleanText || text);
+    }
+
+    function setQuizType(type) {
+      currentQuizType = type;
+      ['en2vi', 'vi2en', 'type'].forEach(t => {
+        const btn = document.getElementById(`qtype-${t}`);
+        if (btn) btn.classList.toggle('active', t === type);
+      });
+      generateEnglishQuizQuestion();
+    }
+
+    function resetEnglishQuiz() {
+      quizScore = 0;
+      quizStreak = 0;
+      quizAnsweredCount = 0;
+      generateEnglishQuizQuestion();
+    }
+
+    function updateQuizStatsUI() {
+      const sEl = document.getElementById('enQuizScorePill');
+      const stEl = document.getElementById('enQuizStreakPill');
+      const cEl = document.getElementById('enQuizCountPill');
+      if (sEl) sEl.innerText = `Điểm: ${quizScore}`;
+      if (stEl) stEl.innerText = `Chuỗi đúng: ${quizStreak}`;
+      if (cEl) cEl.innerText = `Câu: ${quizAnsweredCount}`;
+    }
+
+    function pickDistractors(target, pool, count = 3) {
+      const sameCat = pool.filter(x => x.id !== target.id && x.cat === target.cat && x.vi !== target.vi && x.en !== target.en);
+      const others = pool.filter(x => x.id !== target.id && x.vi !== target.vi && x.en !== target.en);
+      const merged = [...sameCat, ...others];
+      const unique = [];
+      const seen = new Set();
+
+      for (let i = merged.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [merged[i], merged[j]] = [merged[j], merged[i]];
+      }
+
+      for (const item of merged) {
+        const key = currentQuizType === 'en2vi' ? item.vi : item.en;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(item);
+          if (unique.length >= count) break;
+        }
+      }
+      return unique;
+    }
+
+    function generateEnglishQuizQuestion() {
+      updateQuizStatsUI();
+      quizIsAnswered = false;
+      const area = document.getElementById('enQuizQuestionArea');
+      if (!area) return;
+
+      const pool = getEnglishPoolByCategory();
+      const sourcePool = pool.length >= 4 ? pool : ALL_ENGLISH_ITEMS;
+      const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+
+      if (currentQuizType === 'type') {
+        currentQuizQuestion = {
+          type: 'type',
+          target,
+          prompt: target.vi,
+          answer: target.en
+        };
+        area.innerHTML = `
+          <div class="en-question-card">
+            <span class="en-tag">${escapeHtml(target.tag)} · ${escapeHtml(target.cat)}</span>
+            <div class="en-question-prompt">Nghĩa tiếng Việt: "${escapeHtml(target.vi)}"</div>
+            <label style="font-size:0.76rem; color:#475569;">Nhập từ hoặc câu tiếng Anh tương ứng:</label>
+            <div class="en-type-row">
+              <input type="text" id="enQuizTypeInput" placeholder="Gõ tiếng Anh tại đây..." onkeydown="if(event.key==='Enter') checkTypedEnglishAnswer()">
+              <button class="btn-submit" style="width:auto; padding:0 16px; white-space:nowrap;" onclick="checkTypedEnglishAnswer()">Kiểm tra</button>
+            </div>
+            <div id="enQuizFeedback"></div>
+            <div class="en-quiz-actions">
+              <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(target.en).replace(/'/g, "\\'")}')">🔊 Nghe gợi ý</button>
+              <button class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const distractors = pickDistractors(target, sourcePool, 3);
+      const options = [target, ...distractors];
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+
+      currentQuizQuestion = {
+        type: currentQuizType,
+        target,
+        options
+      };
+
+      const isEn2Vi = currentQuizType === 'en2vi';
+      const promptText = isEn2Vi ? target.en : target.vi;
+
+      area.innerHTML = `
+        <div class="en-question-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="en-tag">${escapeHtml(target.tag)} · ${escapeHtml(target.cat)}</span>
+            <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(target.en).replace(/'/g, "\\'")}')">🔊 Đọc</button>
+          </div>
+          <div class="en-question-prompt">${isEn2Vi ? 'Chọn nghĩa tiếng Việt đúng:' : 'Chọn tiếng Anh tương ứng:'}<br><span style="color:#0f766e;">${escapeHtml(promptText)}</span></div>
+          <div class="en-options-grid">
+            ${options.map((opt, idx) => {
+              const label = isEn2Vi ? opt.vi : opt.en;
+              return `<button class="en-option-btn" id="quizOpt-${idx}" onclick="checkChoiceEnglishAnswer(${idx})">${escapeHtml(label)}</button>`;
+            }).join('')}
+          </div>
+          <div id="enQuizFeedback"></div>
+          <div class="en-quiz-actions">
+            <span></span>
+            <button class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkChoiceEnglishAnswer(chosenIdx) {
+      if (quizIsAnswered || !currentQuizQuestion) return;
+      quizIsAnswered = true;
+      quizAnsweredCount++;
+
+      const { target, options, type } = currentQuizQuestion;
+      const chosenItem = options[chosenIdx];
+      const isCorrect = chosenItem && chosenItem.id === target.id;
+      const feedbackEl = document.getElementById('enQuizFeedback');
+
+      options.forEach((opt, idx) => {
+        const btn = document.getElementById(`quizOpt-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (opt.id === target.id) {
+          btn.classList.add('correct');
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      if (isCorrect) {
+        quizScore += 10;
+        quizStreak++;
+        if (feedbackEl) {
+          feedbackEl.className = 'en-quiz-feedback ok';
+          feedbackEl.innerText = `Chính xác! ${target.en} — ${target.vi}`;
+        }
+      } else {
+        quizStreak = 0;
+        const correctText = type === 'en2vi' ? target.vi : target.en;
+        if (feedbackEl) {
+          feedbackEl.className = 'en-quiz-feedback err';
+          feedbackEl.innerText = `Chưa đúng. Đáp án: ${correctText} (${target.en} = ${target.vi})`;
+        }
+      }
+      updateQuizStatsUI();
+    }
+
+    function normalizeEnglishText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, '')
+        .replace(/[^a-z0-9\s']/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkTypedEnglishAnswer() {
+      if (quizIsAnswered || !currentQuizQuestion) return;
+      const inputEl = document.getElementById('enQuizTypeInput');
+      const feedbackEl = document.getElementById('enQuizFeedback');
+      if (!inputEl) return;
+
+      const userVal = normalizeEnglishText(inputEl.value);
+      const expectedVal = normalizeEnglishText(currentQuizQuestion.answer);
+
+      if (!userVal) {
+        if (feedbackEl) {
+          feedbackEl.className = 'en-quiz-feedback err';
+          feedbackEl.innerText = 'Vui lòng nhập đáp án tiếng Anh.';
+        }
+        return;
+      }
+
+      quizIsAnswered = true;
+      quizAnsweredCount++;
+      inputEl.disabled = true;
+
+      const isCorrect = userVal === expectedVal;
+      if (isCorrect) {
+        quizScore += 15;
+        quizStreak++;
+        if (feedbackEl) {
+          feedbackEl.className = 'en-quiz-feedback ok';
+          feedbackEl.innerText = `Chính xác! "${currentQuizQuestion.target.en}" (${currentQuizQuestion.target.vi})`;
+        }
+      } else {
+        quizStreak = 0;
+        if (feedbackEl) {
+          feedbackEl.className = 'en-quiz-feedback err';
+          feedbackEl.innerText = `Đáp án đúng: "${currentQuizQuestion.target.en}" — ${currentQuizQuestion.target.vi}`;
+        }
+      }
+      updateQuizStatsUI();
     }
 
     // =========================================================================
