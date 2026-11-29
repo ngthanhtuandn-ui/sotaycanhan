@@ -59,7 +59,7 @@
       background: rgba(255, 255, 255, 0.18);
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -82,69 +82,57 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22);
     }
     .greeting-info { flex: 1; min-width: 0; cursor: pointer; }
-    .greeting-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
-    .greeting-quote { font-size: 0.84rem; line-height: 1.45; opacity: 0.96; margin-bottom: 6px; }
-    .greeting-text-sub { font-size: 0.74rem; opacity: 0.88; font-weight: 600; margin-bottom: 8px; }
-
-    .weather-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .greeting-title { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; line-height: 1.3; }
+    .greeting-date-italic {
+      font-size: 0.78rem;
+      font-style: italic;
+      opacity: 0.94;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
-    .weather-temp-badge {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 3px 9px;
+    .greeting-quote {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      opacity: 0.97;
+      margin-bottom: 8px;
+    }
+
+    .weather-compact-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
       font-variant-numeric: tabular-nums;
     }
-    .weather-status-text {
-      font-size: 0.76rem;
-      font-weight: 700;
-      opacity: 0.96;
-    }
-
-    .weather-side-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .weather-controls-mini { display: flex; gap: 5px; }
-    .weather-mini-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.7rem;
+    .weather-temp-inline {
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      color: #fef08a;
     }
-    .weather-mini-btn:hover { background: rgba(255, 255, 255, 0.32); }
-    .weather-mini-btn:active { transform: scale(0.96); }
+    .weather-sep { opacity: 0.65; }
+    .weather-status-inline { opacity: 0.98; }
 
-    /* WEATHER ANIMATED ICONS (GPU-friendly transform/opacity) */
+    /* WEATHER ANIMATED ICONS */
     .weather-widget {
       width: 82px;
-      height: 60px;
+      height: 62px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      flex-shrink: 0;
       position: relative;
       overflow: hidden;
       will-change: transform;
@@ -999,11 +987,11 @@
     }
 
     @media (max-width: 600px) {
-      header h1 { font-size: 0.88rem; }
-      .header-btns button { padding: 6px 7px; font-size: 0.68rem; }
+      header h1 { font-size: 0.92rem; }
+      .header-btns button { padding: 6px 8px; font-size: 0.7rem; }
       .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .day-shift-select { font-size: 0.68rem; padding: 3px 0; }
-      .weather-widget { width: 72px; height: 56px; }
+      .weather-widget { width: 76px; height: 58px; }
     }
   </style>
 </head>
@@ -1016,9 +1004,6 @@
     <div class="header-btns">
       <button type="button" onclick="enableSoundTest()">🔊 Thử Chuông</button>
       <button type="button" id="btnNotiStatus" onclick="toggleNotificationSetting()">🔔 Bật Báo</button>
-      <button type="button" onclick="exportData()">Sao Lưu</button>
-      <button type="button" onclick="document.getElementById('importFile').click()">Nhập</button>
-      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
     </div>
   </header>
 
@@ -1026,20 +1011,15 @@
     <div class="greeting-banner">
       <div class="greeting-info" onclick="cycleGreetingText()" title="Chạm để đổi câu chúc theo khung giờ">
         <div class="greeting-title" id="greetingUser">Chào buổi sáng, Tuấn Tuấn! ☀️</div>
+        <div class="greeting-date-italic" id="greetingDateLabel">Hôm nay Chủ Nhật, ngày 29/11/2026</div>
         <div class="greeting-quote" id="greetingMessage">Đang tải câu chúc...</div>
-        <div class="greeting-text-sub" id="greetingDateLabel">Đang tải ngày...</div>
-        <div class="weather-meta-row">
-          <span class="weather-temp-badge" id="weatherTempBadge">--°C</span>
-          <span class="weather-status-text" id="weatherStatusLabel">Đang lấy thời tiết GPS...</span>
+        <div class="weather-compact-line">
+          <span class="weather-temp-inline" id="weatherTempText">--°C</span>
+          <span class="weather-sep">·</span>
+          <span class="weather-status-inline" id="weatherStatusLabel">📍 Đang lấy thời tiết GPS...</span>
         </div>
       </div>
-      <div class="weather-side-box">
-        <div class="weather-controls-mini">
-          <button type="button" class="weather-mini-btn" onclick="refreshGpsWeather(true)" title="Cập nhật thời tiết GPS ngay">🔄 GPS</button>
-          <button type="button" class="weather-mini-btn" onclick="cycleWeatherDemo()" title="Chuyển chế độ / icon thời tiết">🎨 Đổi</button>
-        </div>
-        <div class="weather-widget" id="weatherWidget" onclick="cycleWeatherDemo()" title="Chạm để chuyển đổi icon thời tiết"></div>
-      </div>
+      <div class="weather-widget" id="weatherWidget" aria-label="Biểu tượng thời tiết GPS"></div>
     </div>
 
     <div class="stats-grid">
@@ -1826,52 +1806,42 @@
     }
 
     // =========================================================================
-    // THỜI TIẾT GPS THỰC TẾ + NHIỆT ĐỘ + ICON + NÚT LÀM MỚI / CHUYỂN CHẾ ĐỘ
+    // THỜI TIẾT GPS THỰC TẾ + ICON ĐỘNG
     // =========================================================================
-    const weatherStates = [
-      { type: 'sunny', label: 'Trời nắng rực rỡ, chan hòa' },
-      { type: 'fair', label: 'Bầu trời trong xanh dịu mát' },
-      { type: 'cloudy', label: 'Nhiều mây, không khí dễ chịu' },
-      { type: 'rainy', label: 'Trời có mưa, bạn nhớ mang ô nhé' },
-      { type: 'night', label: 'Đêm trong lành, trăng sao huyền bí' }
-    ];
-    let currentWeatherIndex = 0;
-    let weatherManuallySet = false;
     let weatherFetchController = null;
     let isFetchingGps = false;
-    const WEATHER_CACHE_KEY = 'camp_gps_weather_cache_v1';
+    const WEATHER_CACHE_KEY = 'camp_gps_weather_cache_v2';
     const WEATHER_CACHE_TTL_MS = 10 * 60 * 1000;
 
-    function updateWeatherTempBadge(tempC) {
-      const badge = document.getElementById('weatherTempBadge');
-      if (!badge) return;
-      if (typeof tempC === 'number' && Number.isFinite(tempC)) {
-        const rounded = Math.round(tempC * 10) / 10;
-        badge.innerText = `${rounded}°C`;
-      } else {
-        badge.innerText = '--°C';
+    function updateWeatherCompactUI(tempC, statusText) {
+      const tempEl = document.getElementById('weatherTempText');
+      const statusEl = document.getElementById('weatherStatusLabel');
+
+      if (tempEl) {
+        if (typeof tempC === 'number' && Number.isFinite(tempC)) {
+          const rounded = Math.round(tempC * 10) / 10;
+          tempEl.innerText = `${rounded}°C`;
+        } else {
+          tempEl.innerText = '--°C';
+        }
+      }
+      if (statusEl && statusText) {
+        statusEl.innerText = statusText;
       }
     }
 
-    function renderWeatherIcon(type, customLabel, tempC = null) {
+    function renderWeatherIcon(type) {
       const widget = document.getElementById('weatherWidget');
-      const label = document.getElementById('weatherStatusLabel');
       if (!widget) return;
-
-      updateWeatherTempBadge(tempC);
 
       if (type === 'sunny') {
         widget.innerHTML = `<div class="sunny-animated-box"><div class="sun-core"></div><div class="sun-rays-wrap"><span class="sun-beam"></span><span class="sun-beam"></span><span class="sun-beam"></span><span class="sun-beam"></span></div></div>`;
-        if (label) label.innerText = customLabel || '☀️ Ngoài trời nắng rực rỡ';
       } else if (type === 'fair') {
         widget.innerHTML = `<div class="fair-animated-box"><div class="fair-sun"></div><div class="floating-cloud-1"></div><div class="floating-cloud-2"></div></div>`;
-        if (label) label.innerText = customLabel || '🌤️ Bầu trời trong xanh dịu mát';
       } else if (type === 'cloudy') {
         widget.innerHTML = `<div class="cloudy-animated-box"><div class="cloudy-main"></div></div>`;
-        if (label) label.innerText = customLabel || '☁️ Trời nhiều mây';
       } else if (type === 'rainy') {
         widget.innerHTML = `<div class="rainy-animated-box"><div class="rain-main-cloud"></div><span class="anim-drop rd1"></span><span class="anim-drop rd2"></span><span class="anim-drop rd3"></span><span class="storm-bolt">⚡</span></div>`;
-        if (label) label.innerText = customLabel || '🌧️ Ngoài trời có mưa';
       } else {
         widget.innerHTML = `
           <div class="night-animated-box">
@@ -1882,41 +1852,32 @@
             <span class="night-sparkle st-near-left">✦</span>
             <span class="night-sparkle st-near-moon">✧</span>
           </div>`;
-        if (label) label.innerText = customLabel || '🌙 Trời đêm quang đãng';
       }
     }
 
     function mapWmoWeather(code, isDay) {
       const c = Number(code);
       if (c >= 51) {
-        const desc = c >= 95 ? '⚡ Có dông & mưa' : (c >= 61 ? '🌧️ Đang có mưa' : '🌦️ Mưa nhẹ / Mưa rào');
+        const desc = c >= 95 ? 'Có dông & mưa' : (c >= 61 ? 'Đang có mưa' : 'Mưa nhẹ / Mưa rào');
         return { type: 'rainy', desc };
       }
       if (c === 3 || c === 45 || c === 48) {
-        return { type: 'cloudy', desc: (c === 45 || c === 48) ? '🌫️ Có sương mù' : '☁️ Nhiều mây' };
+        return { type: 'cloudy', desc: (c === 45 || c === 48) ? 'Có sương mù' : 'Nhiều mây' };
       }
       if (!isDay) {
-        return { type: 'night', desc: c === 0 ? '🌙 Đêm quang đãng' : '🌙 Đêm có mây nhẹ' };
+        return { type: 'night', desc: c === 0 ? 'Đêm quang đãng' : 'Đêm có mây nhẹ' };
       }
       if (c === 0) {
-        return { type: 'sunny', desc: '☀️ Trời nắng quang đãng' };
+        return { type: 'sunny', desc: 'Trời nắng quang đãng' };
       }
-      return { type: 'fair', desc: '🌤️ Ít mây, dịu mát' };
+      return { type: 'fair', desc: 'Ít mây, dịu mát' };
     }
 
-    function syncAutoWeatherByTime(now = new Date(), force = false) {
-      if (weatherManuallySet && !force) return;
+    function getFallbackTypeByHour(now = new Date()) {
       const hour = now.getHours();
-      const isNightTime = (hour >= 18 || hour < 5);
-      let nextIdx = 1;
-      if (isNightTime) nextIdx = 4;
-      else if (hour >= 9 && hour <= 15) nextIdx = 0;
-      else nextIdx = 1;
-
-      if (force || nextIdx !== currentWeatherIndex) {
-        currentWeatherIndex = nextIdx;
-        renderWeatherIcon(weatherStates[currentWeatherIndex].type, null, null);
-      }
+      if (hour >= 18 || hour < 5) return 'night';
+      if (hour >= 9 && hour <= 15) return 'sunny';
+      return 'fair';
     }
 
     function readCachedGpsWeather() {
@@ -1992,66 +1953,42 @@
       }
     }
 
-    async function refreshGpsWeather(showFeedback = false) {
-      if (isFetchingGps && !showFeedback) return;
-      weatherManuallySet = false;
-      const labelEl = document.getElementById('weatherStatusLabel');
+    async function refreshGpsWeather(forceFetch = false) {
+      if (isFetchingGps) return;
 
-      if (!showFeedback) {
+      if (!forceFetch) {
         const cached = readCachedGpsWeather();
         if (cached) {
           const mapped = mapWmoWeather(cached.weatherCode, cached.isDay);
-          const idx = weatherStates.findIndex(w => w.type === mapped.type);
-          if (idx >= 0) currentWeatherIndex = idx;
-          renderWeatherIcon(mapped.type, `📍 GPS · ${mapped.desc}`, cached.tempC);
+          renderWeatherIcon(mapped.type);
+          updateWeatherCompactUI(cached.tempC, `📍 GPS · ${mapped.desc}`);
           return;
         }
       }
 
       isFetchingGps = true;
-      if (labelEl) labelEl.innerText = '📍 Đang định vị GPS...';
+      updateWeatherCompactUI(null, '📍 Đang lấy GPS...');
 
       try {
         const pos = await getCurrentPositionPromise();
         const { latitude, longitude } = pos.coords || {};
         const wx = await fetchOpenMeteoByCoords(latitude, longitude);
         const mapped = mapWmoWeather(wx.weatherCode, wx.isDay);
-        const idx = weatherStates.findIndex(w => w.type === mapped.type);
-        if (idx >= 0) currentWeatherIndex = idx;
 
         writeCachedGpsWeather(wx);
-        renderWeatherIcon(mapped.type, `📍 GPS · ${mapped.desc}`, wx.tempC);
-        if (showFeedback) showToast(`Đã cập nhật GPS: ${Math.round(wx.tempC * 10) / 10}°C`);
+        renderWeatherIcon(mapped.type);
+        updateWeatherCompactUI(wx.tempC, `📍 GPS · ${mapped.desc}`);
       } catch (err) {
-        syncAutoWeatherByTime(new Date(), true);
-        if (labelEl) {
-          if (err && err.code === 1) {
-            labelEl.innerText = '⚠️ Chưa cấp quyền GPS (đang theo giờ)';
-          } else {
-            labelEl.innerText = '🕒 Đang theo giờ thiết bị (chưa có GPS)';
-          }
-        }
-        if (showFeedback) {
-          showToast(err && err.code === 1 ? 'Vui lòng bật quyền Vị trí (GPS)' : 'Không lấy được GPS, dùng theo giờ');
+        const fallbackType = getFallbackTypeByHour(new Date());
+        renderWeatherIcon(fallbackType);
+        if (err && err.code === 1) {
+          updateWeatherCompactUI(null, '📍 Chưa bật quyền GPS');
+        } else {
+          updateWeatherCompactUI(null, '📍 Chưa có tín hiệu GPS');
         }
       } finally {
         isFetchingGps = false;
       }
-    }
-
-    async function initWeatherDetection() {
-      syncAutoWeatherByTime(new Date(), true);
-      await refreshGpsWeather(false);
-    }
-
-    function cycleWeatherDemo() {
-      weatherManuallySet = true;
-      currentWeatherIndex = (currentWeatherIndex + 1) % weatherStates.length;
-      const st = weatherStates[currentWeatherIndex];
-      const cached = readCachedGpsWeather();
-      const tempVal = cached && typeof cached.tempC === 'number' ? cached.tempC : null;
-      renderWeatherIcon(st.type, `Chế độ: ${st.label}`, tempVal);
-      showToast(`Chế độ: ${st.label}`);
     }
 
     // =========================================================================
@@ -2349,7 +2286,7 @@
 
       displayCurrentGreeting(forceNewWish || dateChanged, now);
       if (dateChanged) {
-        refreshGpsWeather(false);
+        refreshGpsWeather(true);
       }
 
       const journalDateInput = document.getElementById('journalDate');
@@ -3116,97 +3053,10 @@
       }
     });
 
-    function isSafeJsonObject(val) {
-      return val !== null && typeof val === 'object' && !Array.isArray(val);
-    }
-
-    function exportData() {
-      const allWeeksData = {};
-      monthWeeksList.forEach(w => { allWeeksData[getWeekStorageKey(w.index)] = getShiftsForWeekIndex(w.index); });
-      const data = {
-        allWeeksData,
-        shiftTimes,
-        journals,
-        issues,
-        familyTimetable: localStorage.getItem('family_timetable_v1') || '{}',
-        backupDate: new Date().toISOString()
-      };
-      const blob = new Blob([JSON.stringify(data)], { type: 'application/json;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = `so_tay_nhat_ky_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 1500);
-    }
-
-    function importData(e) {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      if (f.size > 5 * 1024 * 1024) {
-        alert('Tệp sao lưu quá lớn (tối đa 5MB)!');
-        e.target.value = '';
-        return;
-      }
-      const r = new FileReader();
-      r.onload = (evt) => {
-        try {
-          const d = JSON.parse(evt.target.result);
-          if (!isSafeJsonObject(d)) throw new Error('Invalid format');
-
-          if (isSafeJsonObject(d.allWeeksData)) {
-            Object.keys(d.allWeeksData).forEach(k => {
-              if (/^camp_shifts_\d{4}_\d{1,2}_\d{1,2}$/.test(k) && isSafeJsonObject(d.allWeeksData[k])) {
-                localStorage.setItem(k, JSON.stringify(d.allWeeksData[k]));
-              }
-            });
-          }
-          if (isSafeJsonObject(d.shiftTimes)) {
-            shiftTimes = {
-              c1_in: typeof d.shiftTimes.c1_in === 'string' ? d.shiftTimes.c1_in : shiftTimes.c1_in,
-              c1_out: typeof d.shiftTimes.c1_out === 'string' ? d.shiftTimes.c1_out : shiftTimes.c1_out,
-              c2_in: typeof d.shiftTimes.c2_in === 'string' ? d.shiftTimes.c2_in : shiftTimes.c2_in,
-              c2_out: typeof d.shiftTimes.c2_out === 'string' ? d.shiftTimes.c2_out : shiftTimes.c2_out
-            };
-          }
-          const rawJournals = Array.isArray(d.journals) ? d.journals : (Array.isArray(d.reports) ? d.reports : null);
-          if (rawJournals) {
-            journals = rawJournals.filter(isSafeJsonObject).map(item => ({
-              ...item,
-              images: Array.isArray(item.images)
-                ? item.images.filter(src => typeof src === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(src))
-                : []
-            }));
-          }
-          if (Array.isArray(d.issues)) {
-            issues = d.issues.filter(isSafeJsonObject);
-          }
-          if (d.familyTimetable) {
-            const ttObj = typeof d.familyTimetable === 'string' ? JSON.parse(d.familyTimetable) : d.familyTimetable;
-            if (isSafeJsonObject(ttObj)) {
-              localStorage.setItem('family_timetable_v1', JSON.stringify(ttObj));
-            }
-          }
-
-          localStorage.setItem('camp_shift_times', JSON.stringify(shiftTimes));
-          localStorage.setItem('camp_journals_v1', JSON.stringify(journals));
-          localStorage.setItem('camp_issues_v2', JSON.stringify(issues));
-          initMonthWeeksDropdown(); renderWeekGrid(); loadShiftTimeConfigUI(); filterJournals(); renderIssues(); updateDashboard(); renderSchoolTableGrid();
-          alert('Khôi phục dữ liệu thành công!');
-        } catch (_) {
-          alert('Tệp không hợp lệ!');
-        } finally {
-          e.target.value = '';
-        }
-      };
-      r.readAsText(f);
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       updateGreetingHeader(true);
-      initWeatherDetection();
+      renderWeatherIcon(getFallbackTypeByHour(new Date()));
+      refreshGpsWeather(true);
       initMonthWeeksDropdown();
       renderWeekGrid();
       loadShiftTimeConfigUI();
