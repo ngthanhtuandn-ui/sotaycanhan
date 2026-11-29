@@ -1,289 +1,262 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Sổ Tay Công Việc & Lịch Ca Trực Chuyên Nghiệp</title>
-  <meta name="theme-color" content="#0284c7">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Sổ Tay &amp; Báo Ca</title>
   <style>
     :root {
       --primary: #1769aa;
-      --primary-dark: #124f85;
-      --accent: #f59e0b;
-      --bg: #f3f6fb;
+      --primary-dark: #0f4c81;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #172b4d;
-      --muted: #62748a;
-      --border: #dbe4ef;
-      --success: #10b981;
-      --danger: #ef4444;
-      --purple: #8b5cf6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+
       --journal-bg: #fefce8;
       --journal-border: #fde047;
       --journal-text: #854d0e;
 
-      --ca1-accent: #0284c7;
+      --off-bg: #ffe4e6;
+      --off-border: #fda4af;
+      --off-text: #9f1239;
+
       --ca1-bg: #e0f2fe;
       --ca1-border: #7dd3fc;
-      --ca1-text: #0369a1;
+      --ca1-text: #075985;
+      --ca1-accent: #0284c7;
 
-      --ca2-accent: #ca8a04;
       --ca2-bg: #fef9c3;
       --ca2-border: #fde047;
       --ca2-text: #854d0e;
-
-      --off-bg: #fee2e2;
-      --off-border: #fca5a5;
-      --off-text: #b91c1c;
+      --ca2-accent: #ca8a04;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: radial-gradient(ellipse at top, #eaf4ff 0%, #f5f7fb 42%, #f3f6fb 100%);
-      color: var(--text);
-      padding-bottom: 90px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; overflow-x: hidden; }
 
     header {
-      background: linear-gradient(115deg, #0f4c81 0%, #1769aa 55%, #0284c7 100%);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
       padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 6px 22px rgba(16, 72, 117, 0.22);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
+    header h1 { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.2px; }
 
-    header h1 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .header-btns {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
+    .header-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .header-btns button {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
       color: white;
-      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 9px;
       border-radius: 8px;
       font-size: 0.72rem;
-      cursor: pointer;
       font-weight: 700;
-      backdrop-filter: blur(6px);
-      transition: all 0.2s ease;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
+    .header-btns button:hover { background: rgba(255, 255, 255, 0.28); }
+    .header-btns button.noti-granted { background: #16a34a; border-color: #4ade80; color: #fff; }
+    .header-btns button.noti-denied { background: #dc2626; border-color: #f87171; color: #fff; }
 
-    .header-btns button:active {
-      background: rgba(255, 255, 255, 0.4);
-      transform: scale(0.96);
-    }
+    .container { max-width: 780px; margin: 12px auto 0; padding: 0 12px; }
 
-    #btnNotiStatus.noti-granted {
-      background: #10b981 !important;
-      border-color: #34d399 !important;
-      color: #ffffff !important;
-    }
-
-    #btnNotiStatus.noti-denied {
-      background: #ef4444 !important;
-      border-color: #f87171 !important;
-      color: #ffffff !important;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: auto;
-      padding: 12px;
-    }
-
+    /* GREETING & GPS WEATHER BANNER */
     .greeting-banner {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      border: 1px solid #b7efd0;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #0f4c81 0%, #0284c7 58%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(27, 86, 115, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22);
+    }
+    .greeting-info { flex: 1; min-width: 0; cursor: pointer; }
+    .greeting-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
+    .greeting-quote { font-size: 0.84rem; line-height: 1.45; opacity: 0.96; margin-bottom: 6px; }
+    .greeting-text-sub { font-size: 0.74rem; opacity: 0.88; font-weight: 600; margin-bottom: 8px; }
+
+    .weather-meta-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .weather-temp-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .weather-status-text {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.96;
     }
 
-    .greeting-info {
+    .weather-side-box {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      cursor: pointer;
-      min-width: 0;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
-
-    .greeting-title {
-      font-size: 1.02rem;
+    .weather-controls-mini { display: flex; gap: 5px; }
+    .weather-mini-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
       font-weight: 800;
-      color: #166534;
-      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
+    .weather-mini-btn:hover { background: rgba(255, 255, 255, 0.32); }
+    .weather-mini-btn:active { transform: scale(0.96); }
 
-    .greeting-quote {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #059669;
-      line-height: 1.4;
-    }
-
-    .greeting-text-sub {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #0284c7;
-      margin-top: 2px;
-    }
-
-    .weather-status-text {
-      font-size: 0.74rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-
+    /* WEATHER ANIMATED ICONS (GPU-friendly transform/opacity) */
     .weather-widget {
-      position: relative;
-      width: 86px;
-      height: 68px;
+      width: 82px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
-      user-select: none;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
     }
 
-    .sunny-animated-box { position: relative; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; }
+    .sunny-animated-box { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
     .sun-core {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fffde7 0%, #fde047 30%, #f59e0b 75%, #ea580c 100%);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.7), inset 0 0 5px #ffffff;
-      animation: sunPulse 3s ease-in-out infinite alternate; z-index: 2;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+      animation: sunPulse 2.4s ease-in-out infinite;
     }
-    .sun-rays-wrap { position: absolute; width: 100%; height: 100%; animation: sunSpin 14s linear infinite; z-index: 1; }
+    .sun-rays-wrap { position: absolute; inset: 0; animation: sunSpin 12s linear infinite; }
     .sun-beam {
-      position: absolute; top: 50%; left: 50%; width: 3.5px; height: 62px; margin-left: -1.75px; margin-top: -31px;
-      background: linear-gradient(to bottom, #f59e0b 0%, rgba(251, 191, 36, 0) 25%, rgba(251, 191, 36, 0) 75%, #f59e0b 100%);
-      border-radius: 4px;
+      position: absolute; top: 50%; left: 50%; width: 4px; height: 9px;
+      background: #fde047; border-radius: 4px; transform-origin: center;
     }
-    .sun-beam:nth-child(2) { transform: rotate(45deg); }
-    .sun-beam:nth-child(3) { transform: rotate(90deg); }
-    .sun-beam:nth-child(4) { transform: rotate(135deg); }
+    .sun-beam:nth-child(1) { transform: translate(-50%, -50%) translateY(-17px); }
+    .sun-beam:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg) translateY(-17px); }
+    .sun-beam:nth-child(3) { transform: translate(-50%, -50%) rotate(180deg) translateY(-17px); }
+    .sun-beam:nth-child(4) { transform: translate(-50%, -50%) rotate(270deg) translateY(-17px); }
 
-    @keyframes sunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes sunPulse {
-      0% { transform: scale(0.92); box-shadow: 0 0 12px rgba(245, 158, 11, 0.5); }
-      100% { transform: scale(1.1); box-shadow: 0 0 24px rgba(234, 88, 12, 0.9); }
-    }
+    @keyframes sunSpin { to { transform: rotate(360deg); } }
+    @keyframes sunPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
-    .fair-animated-box { position: relative; width: 68px; height: 68px; }
+    .fair-animated-box { position: relative; width: 58px; height: 42px; }
     .fair-sun {
-      position: absolute; top: 6px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
-      background: radial-gradient(circle, #fef08a 25%, #f59e0b 100%); box-shadow: 0 0 14px #fbbf24;
-      animation: sunPulse 3s ease-in-out infinite alternate;
+      position: absolute; top: 3px; right: 8px; width: 20px; height: 20px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef9c3, #f59e0b);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
     }
-    .floating-cloud-1 {
-      position: absolute; bottom: 14px; left: 4px; width: 38px; height: 16px; background: #7dd3fc;
-      border-radius: 12px; opacity: 0.95; animation: floatCloud1 3.5s ease-in-out infinite alternate;
+    .floating-cloud-1, .floating-cloud-2 {
+      position: absolute; bottom: 5px; left: 6px; width: 32px; height: 13px;
+      border-radius: 999px; background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+      animation: cloudDrift 3.6s ease-in-out infinite alternate;
     }
-    .floating-cloud-1::before { content: ''; position: absolute; top: -9px; left: 7px; width: 18px; height: 18px; background: #7dd3fc; border-radius: 50%; }
+    .floating-cloud-1::before {
+      content: ""; position: absolute; top: -7px; left: 6px; width: 14px; height: 14px;
+      border-radius: 50%; background: #ffffff;
+    }
     .floating-cloud-2 {
-      position: absolute; bottom: 8px; right: 2px; width: 30px; height: 13px; background: #38bdf8;
-      border-radius: 10px; animation: floatCloud2 4s ease-in-out infinite alternate; opacity: 0.85;
+      bottom: 12px; left: 26px; width: 22px; height: 9px; opacity: 0.88;
+      animation-delay: -1.4s;
     }
-    .floating-cloud-2::before { content: ''; position: absolute; top: -7px; left: 6px; width: 14px; height: 14px; background: #38bdf8; border-radius: 50%; }
-    @keyframes floatCloud1 { 0% { transform: translateX(0); } 100% { transform: translateX(7px); } }
-    @keyframes floatCloud2 { 0% { transform: translateX(0); } 100% { transform: translateX(-6px); } }
+    @keyframes cloudDrift { from { transform: translateX(-2px); } to { transform: translateX(4px); } }
 
-    .night-animated-box { position: relative; width: 86px; height: 68px; }
+    .cloudy-animated-box { position: relative; width: 56px; height: 38px; display: flex; align-items: center; justify-content: center; }
+    .cloudy-main {
+      position: relative; width: 38px; height: 15px; border-radius: 999px;
+      background: #f8fafc; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+      animation: cloudDrift 3.2s ease-in-out infinite alternate;
+    }
+    .cloudy-main::before {
+      content: ""; position: absolute; top: -9px; left: 6px; width: 17px; height: 17px;
+      border-radius: 50%; background: #f8fafc;
+    }
+    .cloudy-main::after {
+      content: ""; position: absolute; top: -6px; right: 5px; width: 13px; height: 13px;
+      border-radius: 50%; background: #e2e8f0;
+    }
+
+    .rainy-animated-box { position: relative; width: 58px; height: 46px; }
+    .rain-main-cloud {
+      position: absolute; top: 5px; left: 10px; width: 36px; height: 13px;
+      border-radius: 999px; background: #e2e8f0;
+    }
+    .rain-main-cloud::before {
+      content: ""; position: absolute; top: -7px; left: 7px; width: 15px; height: 15px;
+      border-radius: 50%; background: #e2e8f0;
+    }
+    .anim-drop {
+      position: absolute; top: 21px; width: 3px; height: 7px; border-radius: 999px;
+      background: #7dd3fc; animation: rainFall 0.9s linear infinite;
+    }
+    .rd1 { left: 16px; animation-delay: 0s; }
+    .rd2 { left: 26px; animation-delay: 0.3s; }
+    .rd3 { left: 36px; animation-delay: 0.6s; }
+    .storm-bolt {
+      position: absolute; right: 6px; bottom: 2px; font-size: 0.78rem;
+      animation: boltFlash 1.6s infinite;
+    }
+    @keyframes rainFall { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+    @keyframes boltFlash { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.95); } 88%, 94% { opacity: 1; transform: scale(1.12); } }
+
+    .night-animated-box { position: relative; width: 62px; height: 44px; }
     .night-moon {
-      position: absolute; top: -4px; right: 4px; width: 38px; height: 38px; border-radius: 50%;
-      box-shadow: 8px 6px 0 0 #facc15; transform: rotate(-18deg);
-      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.9));
-      animation: moonGlow 3.2s ease-in-out infinite alternate;
-      z-index: 2;
+      position: absolute; top: 8px; right: 10px; width: 20px; height: 20px; border-radius: 50%;
+      box-shadow: inset -6px -3px 0 0 #fde047;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.55));
     }
     .night-sparkle {
-      position: absolute; line-height: 1; user-select: none;
-      animation: starTwinkle 2.5s ease-in-out infinite alternate;
-      z-index: 1;
+      position: absolute; color: #fef08a; font-size: 0.62rem;
+      animation: starTwinkle 2s ease-in-out infinite;
     }
-    .night-sparkle.st-far-left { top: 6px; left: 2px; font-size: 13px; color: #fef08a; text-shadow: 0 0 8px rgba(250, 204, 21, 0.9); animation-duration: 2.1s; }
-    .night-sparkle.st-mid-left-high { top: 22px; left: 24px; font-size: 11px; color: #38bdf8; text-shadow: 0 0 6px rgba(56, 189, 248, 0.8); animation-duration: 3.1s; }
-    .night-sparkle.st-mid-left-low { bottom: 8px; left: 10px; font-size: 14px; color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.9); animation-duration: 2.6s; }
-    .night-sparkle.st-near-left { bottom: 16px; left: 42px; font-size: 10px; color: #93c5fd; text-shadow: 0 0 6px rgba(147, 197, 253, 0.8); animation-duration: 1.9s; }
-    .night-sparkle.st-near-moon { top: 4px; left: 34px; font-size: 12px; color: #ffffff; text-shadow: 0 0 7px rgba(255, 255, 255, 0.9); animation-duration: 2.8s; }
+    .st-far-left { top: 8px; left: 6px; animation-delay: 0s; }
+    .st-mid-left-high { top: 4px; left: 20px; animation-delay: 0.5s; }
+    .st-mid-left-low { bottom: 6px; left: 14px; animation-delay: 0.9s; }
+    .st-near-left { top: 20px; left: 26px; animation-delay: 1.3s; }
+    .st-near-moon { bottom: 7px; right: 24px; animation-delay: 0.3s; }
+    @keyframes starTwinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
 
-    @keyframes moonGlow {
-      0% { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5)); transform: rotate(-18deg) scale(0.97); }
-      100% { filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1)); transform: rotate(-18deg) scale(1.05); }
-    }
-    @keyframes starTwinkle {
-      0% { opacity: 0.2; transform: scale(0.65); }
-      50% { opacity: 0.95; transform: scale(1.15); }
-      100% { opacity: 0.35; transform: scale(0.75); }
-    }
-
-    .rainy-animated-box { position: relative; width: 68px; height: 68px; }
-    .rain-main-cloud { position: absolute; top: 10px; left: 10px; width: 44px; height: 20px; background: #94a3b8; border-radius: 14px; }
-    .rain-main-cloud::before { content: ''; position: absolute; top: -11px; left: 10px; width: 22px; height: 22px; background: #94a3b8; border-radius: 50%; }
-    .anim-drop { position: absolute; width: 2.8px; height: 10px; background: #0284c7; border-radius: 3px; animation: fallDown 0.75s linear infinite; }
-    .anim-drop.rd1 { left: 18px; top: 34px; animation-delay: 0s; }
-    .anim-drop.rd2 { left: 30px; top: 34px; animation-delay: 0.25s; }
-    .anim-drop.rd3 { left: 42px; top: 34px; animation-delay: 0.5s; }
-    @keyframes fallDown { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(18px); opacity: 0.15; } }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    /* STATS GRID */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .stat-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      box-shadow: 0 4px 14px rgba(24, 55, 91, 0.04);
+      background: var(--card); border-radius: 16px; padding: 12px 14px;
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .stat-value { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 2px 0; }
 
-    .stat-label { color: var(--muted); font-size: 0.74rem; font-weight: 600; }
-    .stat-value { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
-
+    /* ALARM BANNER */
     #alarmBanner {
       display: none;
       position: sticky;
@@ -1030,21 +1003,22 @@
       .header-btns button { padding: 6px 7px; font-size: 0.68rem; }
       .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .day-shift-select { font-size: 0.68rem; padding: 3px 0; }
+      .weather-widget { width: 72px; height: 56px; }
     }
   </style>
 </head>
 <body>
 
-  <audio id="alarmAudioElement" preload="auto" loop></audio>
+  <audio id="alarmAudioElement" preload="none" loop></audio>
 
   <header>
-    <h1>📋 Sổ Tay & Báo Ca</h1>
+    <h1>📋 Sổ Tay &amp; Báo Ca</h1>
     <div class="header-btns">
-      <button onclick="enableSoundTest()">🔊 Thử Chuông</button>
-      <button id="btnNotiStatus" onclick="toggleNotificationSetting()">🔔 Bật Báo</button>
-      <button onclick="exportData()">Sao Lưu</button>
-      <button onclick="document.getElementById('importFile').click()">Nhập</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <button type="button" onclick="enableSoundTest()">🔊 Thử Chuông</button>
+      <button type="button" id="btnNotiStatus" onclick="toggleNotificationSetting()">🔔 Bật Báo</button>
+      <button type="button" onclick="exportData()">Sao Lưu</button>
+      <button type="button" onclick="document.getElementById('importFile').click()">Nhập</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
     </div>
   </header>
 
@@ -1054,9 +1028,18 @@
         <div class="greeting-title" id="greetingUser">Chào buổi sáng, Tuấn Tuấn! ☀️</div>
         <div class="greeting-quote" id="greetingMessage">Đang tải câu chúc...</div>
         <div class="greeting-text-sub" id="greetingDateLabel">Đang tải ngày...</div>
-        <div class="weather-status-text" id="weatherStatusLabel">Đang nhận diện thời tiết...</div>
+        <div class="weather-meta-row">
+          <span class="weather-temp-badge" id="weatherTempBadge">--°C</span>
+          <span class="weather-status-text" id="weatherStatusLabel">Đang lấy thời tiết GPS...</span>
+        </div>
       </div>
-      <div class="weather-widget" id="weatherWidget" onclick="cycleWeatherDemo()" title="Chạm để chuyển đổi icon thời tiết"></div>
+      <div class="weather-side-box">
+        <div class="weather-controls-mini">
+          <button type="button" class="weather-mini-btn" onclick="refreshGpsWeather(true)" title="Cập nhật thời tiết GPS ngay">🔄 GPS</button>
+          <button type="button" class="weather-mini-btn" onclick="cycleWeatherDemo()" title="Chuyển chế độ / icon thời tiết">🎨 Đổi</button>
+        </div>
+        <div class="weather-widget" id="weatherWidget" onclick="cycleWeatherDemo()" title="Chạm để chuyển đổi icon thời tiết"></div>
+      </div>
     </div>
 
     <div class="stats-grid">
@@ -1075,16 +1058,16 @@
     <div id="alarmBanner">
       <div class="alarm-content">
         <div class="alarm-title" id="alarmTitle">⏰ ĐẾN GIỜ BÁO CA TRỰC!</div>
-        <button class="btn-stop-alarm" onclick="stopAlarm()">✔ ĐÃ XỬ LÝ (TẮT)</button>
+        <button type="button" class="btn-stop-alarm" onclick="stopAlarm()">✔ ĐÃ XỬ LÝ (TẮT)</button>
       </div>
     </div>
 
     <div class="nav-tabs">
-      <button class="nav-tab-btn active" id="tabBtn-shifts" onclick="switchView('shifts')">📅 Lịch Ca</button>
-      <button class="nav-tab-btn" id="tabBtn-journal" onclick="switchView('journal')">📔 Nhật Ký</button>
-      <button class="nav-tab-btn" id="tabBtn-issues" onclick="switchView('issues')">⚡ Việc Cần Làm</button>
-      <button class="nav-tab-btn" id="tabBtn-english" onclick="switchView('english')">🇬🇧 Tiếng anh mỗi ngày</button>
-      <button class="nav-tab-btn" id="tabBtn-school" onclick="switchView('school')">🎒 Thời khóa biểu</button>
+      <button type="button" class="nav-tab-btn active" id="tabBtn-shifts" onclick="switchView('shifts')">📅 Lịch Ca</button>
+      <button type="button" class="nav-tab-btn" id="tabBtn-journal" onclick="switchView('journal')">📔 Nhật Ký</button>
+      <button type="button" class="nav-tab-btn" id="tabBtn-issues" onclick="switchView('issues')">⚡ Việc Cần Làm</button>
+      <button type="button" class="nav-tab-btn" id="tabBtn-english" onclick="switchView('english')">🇬🇧 Tiếng anh mỗi ngày</button>
+      <button type="button" class="nav-tab-btn" id="tabBtn-school" onclick="switchView('school')">🎒 Thời khóa biểu</button>
     </div>
 
     <!-- VIEW 1: LỊCH CA -->
@@ -1094,7 +1077,7 @@
           <div class="week-dropdown-wrap">
             <select id="weekDropdownSelect" class="week-select-menu" onchange="onWeekDropdownChange(this.value)"></select>
           </div>
-          <button class="btn-copy-month" onclick="copyCurrentWeekToAll()" title="Áp dụng tuần này cho cả tháng">⚡ Úp Cả Tháng</button>
+          <button type="button" class="btn-copy-month" onclick="copyCurrentWeekToAll()" title="Áp dụng tuần này cho cả tháng">⚡ Úp Cả Tháng</button>
         </div>
 
         <div class="week-grid" id="weekGridContainer"></div>
@@ -1102,13 +1085,13 @@
         <div class="sync-calendar-panel">
           <div class="sync-row">
             <div class="custom-multiselect">
-              <button class="multiselect-toggle-btn" id="syncDropdownToggle" onclick="toggleSyncDropdown(event)">
+              <button type="button" class="multiselect-toggle-btn" id="syncDropdownToggle" onclick="toggleSyncDropdown(event)">
                 <span id="syncDropdownLabel">Chọn tuần đồng bộ...</span>
                 <span style="font-size:0.65rem; color:var(--muted);">▲</span>
               </button>
               <div class="multiselect-dropdown" id="syncDropdownMenu"></div>
             </div>
-            <button class="btn-sync-submit" onclick="executeSelectedSync()">
+            <button type="button" class="btn-sync-submit" onclick="executeSelectedSync()">
               📲 Nạp Vào Lịch ĐT
             </button>
           </div>
@@ -1165,7 +1148,7 @@
           <label>Nội dung chi tiết nhật ký</label>
           <textarea id="journalContent" placeholder="Ghi chú cụ thể các việc..."></textarea>
         </div>
-        <button class="btn-submit btn-journal-submit" id="btnSaveJournal" onclick="saveJournalEntry()">+ Lưu Vào Nhật Ký</button>
+        <button type="button" class="btn-submit btn-journal-submit" id="btnSaveJournal" onclick="saveJournalEntry()">+ Lưu Vào Nhật Ký</button>
       </div>
 
       <div class="search-filter-box">
@@ -1173,7 +1156,7 @@
         <div class="search-row">
           <input type="text" id="searchKeyword" placeholder="Nhập từ khóa cần tìm..." oninput="filterJournals()" style="flex:1;">
           <input type="date" id="filterJournalDate" onchange="filterJournals()" style="flex:1;">
-          <button onclick="clearJournalFilter()" style="padding:0 10px; border-radius:10px; border:1px solid #cbd5e1; background:#f1f5f9; font-size:0.75rem; font-weight:700; cursor:pointer;">Hủy</button>
+          <button type="button" onclick="clearJournalFilter()" style="padding:0 10px; border-radius:10px; border:1px solid #cbd5e1; background:#f1f5f9; font-size:0.75rem; font-weight:700; cursor:pointer;">Hủy</button>
         </div>
       </div>
       <div id="journalListContainer"></div>
@@ -1204,7 +1187,7 @@
           <label>Nội dung chi tiết / Hướng xử lý</label>
           <textarea id="issueContent" placeholder="Mô tả cụ thể việc cần làm..."></textarea>
         </div>
-        <button class="btn-submit btn-submit-purple" onclick="saveIssue()">+ Lưu Việc Cần Xử Lý</button>
+        <button type="button" class="btn-submit btn-submit-purple" onclick="saveIssue()">+ Lưu Việc Cần Xử Lý</button>
       </div>
       <div id="issuesList"></div>
     </div>
@@ -1215,8 +1198,8 @@
         <div class="en-hero">
           <h3>🇬🇧 Tiếng Anh Mỗi Ngày</h3>
           <div class="en-mode-switch">
-            <button class="en-mode-btn active" id="enMode-learn" onclick="setEnglishMode('learn')">📚 Từ &amp; Câu</button>
-            <button class="en-mode-btn" id="enMode-quiz" onclick="setEnglishMode('quiz')">🧠 Kiểm Tra</button>
+            <button type="button" class="en-mode-btn active" id="enMode-learn" onclick="setEnglishMode('learn')">📚 Từ &amp; Câu</button>
+            <button type="button" class="en-mode-btn" id="enMode-quiz" onclick="setEnglishMode('quiz')">🧠 Kiểm Tra</button>
           </div>
         </div>
 
@@ -1230,9 +1213,9 @@
           <div class="en-toolbar">
             <span class="en-count-badge" id="enCountBadge">0 mục</span>
             <div class="en-page-btns">
-              <button class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
+              <button type="button" class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
               <span id="enPageInfo" style="font-size:0.75rem; font-weight:800; color:#334155;">1/1</span>
-              <button class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
+              <button type="button" class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
             </div>
           </div>
 
@@ -1247,13 +1230,13 @@
                 <span class="en-stat-pill" id="enQuizStreakPill">Chuỗi đúng: 0</span>
                 <span class="en-stat-pill" id="enQuizCountPill">Câu: 0</span>
               </div>
-              <button class="en-page-btn" onclick="resetEnglishQuiz()">🔄 Làm lại</button>
+              <button type="button" class="en-page-btn" onclick="resetEnglishQuiz()">🔄 Làm lại</button>
             </div>
 
             <div class="en-quiz-type-tabs">
-              <button class="en-qtype-btn active" id="qtype-en2vi" onclick="setQuizType('en2vi')">Anh → Việt</button>
-              <button class="en-qtype-btn" id="qtype-vi2en" onclick="setQuizType('vi2en')">Việt → Anh</button>
-              <button class="en-qtype-btn" id="qtype-type" onclick="setQuizType('type')">Gõ tiếng Anh</button>
+              <button type="button" class="en-qtype-btn active" id="qtype-en2vi" onclick="setQuizType('en2vi')">Anh → Việt</button>
+              <button type="button" class="en-qtype-btn" id="qtype-vi2en" onclick="setQuizType('vi2en')">Việt → Anh</button>
+              <button type="button" class="en-qtype-btn" id="qtype-type" onclick="setQuizType('type')">Gõ tiếng Anh</button>
             </div>
 
             <div id="enQuizQuestionArea"></div>
@@ -1292,8 +1275,8 @@
         </div>
 
         <div class="school-actions-row">
-          <button class="btn-school-save" onclick="saveSchoolGridTimetable()">💾 Lưu Thời Khóa Biểu</button>
-          <button class="btn-school-clear" onclick="clearSchoolGridTimetable()">🗑 Xóa Buổi Này</button>
+          <button type="button" class="btn-school-save" onclick="saveSchoolGridTimetable()">💾 Lưu Thời Khóa Biểu</button>
+          <button type="button" class="btn-school-clear" onclick="clearSchoolGridTimetable()">🗑 Xóa Buổi Này</button>
         </div>
       </div>
 
@@ -1307,6 +1290,8 @@
   <div id="toast">Thông báo</div>
 
   <script>
+    "use strict";
+
     const WISH_SLOTS = [
       "Sáng sớm (05:00 - 08:59)",
       "Trưa (09:00 - 13:59)",
@@ -1320,267 +1305,35 @@
       { id: 2, slot: WISH_SLOTS[0], topic: "Quan tâm hỏi han mỗi ngày", text: "Sáng nay bạn dậy sớm thế nào? Nhớ vươn vai thật sâu và mỉm cười trước khi bắt đầu nhé." },
       { id: 3, slot: WISH_SLOTS[0], topic: "Giữ sức khỏe", text: "Chào buổi sáng! Đừng quên uống một ly nước ấm ngay lúc này để đánh thức cơ thể nhẹ nhàng." },
       { id: 4, slot: WISH_SLOTS[0], topic: "Công việc", text: "Chúc bạn bước vào ca làm việc sáng nay với tâm thế vững vàng, rõ ràng và hiệu quả cao." },
-      { id: 5, slot: WISH_SLOTS[0], topic: "Tình yêu", text: "Buổi sáng đẹp nhất là khi nghĩ đến bạn. Chúc một ngày mới dịu dàng và ngọt ngào đến với bạn." },
-      { id: 6, slot: WISH_SLOTS[0], topic: "Nỗ lực làm việc tốt", text: "Mỗi nỗ lực nhỏ sáng nay đều là viên gạch vững chắc cho thành công lớn phía trước. Cố lên nhé!" },
-      { id: 7, slot: WISH_SLOTS[0], topic: "Không ngừng học hỏi", text: "Buổi sáng tinh khôi là lúc tuyệt vời để tiếp thu một điều mới mẻ. Hôm nay bạn sẽ giỏi hơn hôm qua!" },
-      { id: 8, slot: WISH_SLOTS[0], topic: "Ngày mới năng động", text: "Ánh nắng mới đã lên, mang theo cơ hội mới. Chúc bạn một ngày bứt phá và đầy hứng khởi!" },
-      { id: 9, slot: WISH_SLOTS[0], topic: "Giữ sức khỏe", text: "Nhớ ăn sáng đủ chất trước khi ra ngoài nhé, bụng no thì tinh thần mới khỏe khoắn suốt ca!" },
-      { id: 10, slot: WISH_SLOTS[0], topic: "Quan tâm hỏi han mỗi ngày", text: "Hôm nay lịch trình của bạn có bận lắm không? Nhớ giữ nhịp thở đều và đừng vội vàng nhé." },
-      { id: 11, slot: WISH_SLOTS[0], topic: "Công việc", text: "Chúc mọi đầu việc buổi sáng trôi chảy mượt mà, mọi kế hoạch đều đi đúng hướng bạn mong muốn." },
-      { id: 12, slot: WISH_SLOTS[0], topic: "Tình yêu", text: "Chúc người thương buổi sáng an lành, đi làm bình an và luôn cảm nhận được sự yêu thương quanh mình." },
-      { id: 13, slot: WISH_SLOTS[0], topic: "Nỗ lực làm việc tốt", text: "Sự tập trung vào sáng sớm sẽ giúp cả ngày nhẹ nhàng hơn nhiều. Chúc bạn làm việc thật hết mình!" },
-      { id: 14, slot: WISH_SLOTS[0], topic: "Không ngừng học hỏi", text: "Một ý tưởng hay, một kỹ năng nhỏ học thêm sáng nay có thể mở ra cánh cửa lớn cho bạn." },
-      { id: 15, slot: WISH_SLOTS[0], topic: "Ngày mới năng động", text: "Bật bản nhạc bạn thích, hít thở thật sâu và sẵn sàng tỏa sáng trong ngày mới năng động nhé!" },
-      { id: 16, slot: WISH_SLOTS[0], topic: "Quan tâm hỏi han mỗi ngày", text: "Đêm qua bạn ngủ ngon giấc chứ? Mong hôm nay bạn có thật nhiều khoảnh khắc dễ chịu." },
-      { id: 17, slot: WISH_SLOTS[0], topic: "Giữ sức khỏe", text: "Thời tiết buổi sáng thay đổi, nhớ khoác thêm áo mỏng và giữ ấm cổ họng khi di chuyển nhé." },
-      { id: 18, slot: WISH_SLOTS[0], topic: "Công việc", text: "Chúc bạn giao tiếp ăn ý với đồng nghiệp và xử lý gọn gàng mọi nhiệm vụ ngay từ đầu ca." },
-      { id: 19, slot: WISH_SLOTS[0], topic: "Tình yêu", text: "Dù bận rộn đến đâu, chúc hai ta vẫn luôn dành cho nhau những tin nhắn quan tâm ấm áp nhất." },
-      { id: 20, slot: WISH_SLOTS[0], topic: "Nỗ lực làm việc tốt", text: "Kiên trì từng bước nhỏ mỗi sáng, bạn đang tự tạo nên phiên bản rực rỡ nhất của chính mình." },
-
       { id: 21, slot: WISH_SLOTS[1], topic: "Giữ sức khỏe", text: "Đến giờ ăn trưa rồi! Nhớ ăn uống đầy đủ và nghỉ mắt khỏi màn hình ít nhất 15 phút nhé." },
       { id: 22, slot: WISH_SLOTS[1], topic: "Quan tâm hỏi han mỗi ngày", text: "Buổi sáng của bạn thế nào rồi? Có điều gì làm bạn mệt hay vui thì kể mình nghe nhé." },
-      { id: 23, slot: WISH_SLOTS[1], topic: "Công việc", text: "Hoàn thành tốt nửa chặng đường trong ngày rồi! Chúc buổi chiều của bạn tiếp tục suôn sẻ." },
-      { id: 24, slot: WISH_SLOTS[1], topic: "Ngày mới năng động", text: "Nạp năng lượng buổi trưa xong là sẵn sàng giữ nhịp độ năng động cho cả quãng đường tiếp theo!" },
-      { id: 25, slot: WISH_SLOTS[1], topic: "Tình yêu", text: "Giữa ngày bận rộn, gửi bạn cái ôm thật chặt qua tin nhắn. Chúc bạn ăn trưa ngon miệng!" },
-      { id: 26, slot: WISH_SLOTS[1], topic: "Nỗ lực làm việc tốt", text: "Làm việc chăm chỉ là đáng quý, nhưng nghỉ trưa đúng cách mới giúp bạn nỗ lực bền bỉ lâu dài." },
-      { id: 27, slot: WISH_SLOTS[1], topic: "Không ngừng học hỏi", text: "Tranh thủ giờ nghỉ trưa đọc vài trang sách hoặc một bài viết hay để nuôi dưỡng tư duy nhé." },
-      { id: 28, slot: WISH_SLOTS[1], topic: "Giữ sức khỏe", text: "Trưa nắng gắt, nhớ bổ sung thêm nước lọc và trái cây để cơ thể luôn tươi tỉnh." },
-      { id: 29, slot: WISH_SLOTS[1], topic: "Quan tâm hỏi han mỗi ngày", text: "Hôm nay bạn ăn món gì thế? Nhớ ăn chậm nhai kỹ và đừng bỏ bữa trưa vì công việc nhé." },
-      { id: 30, slot: WISH_SLOTS[1], topic: "Công việc", text: "Chúc những cuộc họp, báo cáo và công việc đầu giờ chiều diễn ra thật trôi chảy và thuyết phục." },
-      { id: 31, slot: WISH_SLOTS[1], topic: "Tình yêu", text: "Chỉ cần thấy bạn khỏe mạnh và vui vẻ giữa trưa là mọi lo âu của mình đều tan biến." },
-      { id: 32, slot: WISH_SLOTS[1], topic: "Nỗ lực làm việc tốt", text: "Từng chi tiết nhỏ bạn chăm chút hôm nay đều thể hiện sự tận tâm rất đáng trân trọng." },
-      { id: 33, slot: WISH_SLOTS[1], topic: "Không ngừng học hỏi", text: "Mỗi sai sót nhỏ trong công việc đều là bài học thực tế quý giá nếu ta bình tĩnh nhìn nhận." },
-      { id: 34, slot: WISH_SLOTS[1], topic: "Ngày mới năng động", text: "Đứng dậy vươn vai giữa trưa cho máu huyết lưu thông, giữ tinh thần sảng khoái bạn nhé!" },
-      { id: 35, slot: WISH_SLOTS[1], topic: "Giữ sức khỏe", text: "Chợp mắt khoảng 15–20 phút nếu có thể, đầu óc sẽ nhẹ nhõm hơn hẳn cho ca chiều." },
-      { id: 36, slot: WISH_SLOTS[1], topic: "Quan tâm hỏi han mỗi ngày", text: "Có đang bị quá tải việc gì không? Nếu cần hỗ trợ hoặc tâm sự thì mình luôn ở đây." },
-      { id: 37, slot: WISH_SLOTS[1], topic: "Công việc", text: "Chúc bạn giữ vững sự bình tĩnh và sáng suốt trước mọi deadline trong ngày." },
-      { id: 38, slot: WISH_SLOTS[1], topic: "Tình yêu", text: "Chúc người thương buổi trưa an yên, bớt áp lực và luôn nhớ rằng có người luôn dõi theo bạn." },
-      { id: 39, slot: WISH_SLOTS[1], topic: "Nỗ lực làm việc tốt", text: "Không cần hoàn hảo ngay lập tức, chỉ cần hôm nay bạn làm tốt hơn hôm qua một chút là đủ." },
-      { id: 40, slot: WISH_SLOTS[1], topic: "Không ngừng học hỏi", text: "Hỏi thêm một câu hỏi thông minh đôi khi giúp bạn tiết kiệm cả giờ loay hoay. Cứ mạnh dạn nhé!" },
-
       { id: 41, slot: WISH_SLOTS[2], topic: "Ngày mới năng động", text: "Chào buổi chiều! Đừng để cơn buồn ngủ chiều làm chậm nhịp — giữ lửa năng lượng nhé!" },
       { id: 42, slot: WISH_SLOTS[2], topic: "Công việc", text: "Chúc bạn bứt tốc gọn gàng các đầu việc buổi chiều để cuối ngày khép lại thật nhẹ nhàng." },
-      { id: 43, slot: WISH_SLOTS[2], topic: "Quan tâm hỏi han mỗi ngày", text: "Chiều nay bạn có thấy mệt mỏi không? Nhớ giãn vai và uống thêm một ly nước nhé." },
-      { id: 44, slot: WISH_SLOTS[2], topic: "Giữ sức khỏe", text: "Ngồi lâu buổi chiều dễ mỏi lưng và vai gáy — đứng dậy đi lại vài phút cho cơ thể thư giãn." },
-      { id: 45, slot: WISH_SLOTS[2], topic: "Tình yêu", text: "Chiều nay gió nhẹ, chúc bạn có những phút giây bình yên và nhớ đến điều ngọt ngào nhất." },
-      { id: 46, slot: WISH_SLOTS[2], topic: "Nỗ lực làm việc tốt", text: "Chặng cuối trong ngày thường cần sự kiên nhẫn nhất — chúc bạn giữ vững phong độ!" },
-      { id: 47, slot: WISH_SLOTS[2], topic: "Không ngừng học hỏi", text: "Tổng kết lại những gì đã học được hôm nay sẽ giúp kiến thức bám sâu vào trí nhớ hơn." },
-      { id: 48, slot: WISH_SLOTS[2], topic: "Công việc", text: "Chúc mọi phản hồi, kết quả và giao dịch buổi chiều đều mang về tin vui cho bạn." },
-      { id: 49, slot: WISH_SLOTS[2], topic: "Quan tâm hỏi han mỗi ngày", text: "Sắp hết giờ làm rồi, hôm nay bạn tự thưởng cho mình điều gì chưa?" },
-      { id: 50, slot: WISH_SLOTS[2], topic: "Giữ sức khỏe", text: "Tránh uống quá nhiều cà phê muộn vào cuối chiều để tối nay ngủ ngon giấc hơn nhé." },
-      { id: 51, slot: WISH_SLOTS[2], topic: "Ngày mới năng động", text: "Giữ nụ cười tươi tắn cho buổi chiều — năng lượng tích cực của bạn sẽ lan tỏa sang mọi người." },
-      { id: 52, slot: WISH_SLOTS[2], topic: "Tình yêu", text: "Mong rằng sau giờ tan ca, bạn sẽ về với nơi khiến trái tim mình thấy bình yên nhất." },
-      { id: 53, slot: WISH_SLOTS[2], topic: "Nỗ lực làm việc tốt", text: "Sự bền bỉ của bạn hôm nay chính là nền tảng vững chắc cho những thành tựu ngày mai." },
-      { id: 54, slot: WISH_SLOTS[2], topic: "Không ngừng học hỏi", text: "Luôn giữ tâm thế cởi mở với góp ý — đó là cách nhanh nhất để nâng cấp bản thân." },
-      { id: 55, slot: WISH_SLOTS[2], topic: "Công việc", text: "Chúc ca làm việc của bạn khép lại trọn vẹn, không vướng bận hay áp lực dồn ứ." },
-      { id: 56, slot: WISH_SLOTS[2], topic: "Quan tâm hỏi han mỗi ngày", text: "Nếu hôm nay có chút trục trặc, hãy nhớ rằng mọi chuyện rồi sẽ có cách giải quyết ổn thỏa." },
-      { id: 57, slot: WISH_SLOTS[2], topic: "Giữ sức khỏe", text: "Chú ý tư thế ngồi và ánh sáng xung quanh để đôi mắt luôn được bảo vệ tốt nhất." },
-      { id: 58, slot: WISH_SLOTS[2], topic: "Ngày mới năng động", text: "Chiều nay vẫn còn nhiều thời gian để tạo ra kết quả đẹp — bắt tay vào việc ngay thôi!" },
-      { id: 59, slot: WISH_SLOTS[2], topic: "Tình yêu", text: "Cảm ơn vì đã xuất hiện và làm cho những ngày bình thường trở nên đáng mong đợi hơn." },
-      { id: 60, slot: WISH_SLOTS[2], topic: "Nỗ lực làm việc tốt", text: "Làm việc bằng cái tâm và sự chỉn chu, bạn chắc chắn sẽ gặt hái được trái ngọt xứng đáng." },
-
       { id: 61, slot: WISH_SLOTS[3], topic: "Quan tâm hỏi han mỗi ngày", text: "Buổi tối đến rồi! Hôm nay của bạn trôi qua thế nào, có điều gì làm bạn mỉm cười không?" },
       { id: 62, slot: WISH_SLOTS[3], topic: "Giữ sức khỏe", text: "Nhớ ăn tối đúng giờ, nhẹ nhàng và hạn chế ăn quá no sát giờ đi ngủ nhé." },
-      { id: 63, slot: WISH_SLOTS[3], topic: "Tình yêu", text: "Buổi tối ấm áp nhất là khi được trò chuyện và quan tâm nhau sau một ngày dài." },
-      { id: 64, slot: WISH_SLOTS[3], topic: "Công việc", text: "Nếu bạn đang làm Ca 2 buổi tối, chúc bạn giữ sự tỉnh táo, an toàn và hoàn thành ca thật tốt!" },
-      { id: 65, slot: WISH_SLOTS[3], topic: "Nỗ lực làm việc tốt", text: "Dù hôm nay đạt được nhiều hay ít, hãy ghi nhận sự cố gắng của chính mình trong suốt cả ngày." },
-      { id: 66, slot: WISH_SLOTS[3], topic: "Không ngừng học hỏi", text: "Buổi tối yên tĩnh rất hợp để học thêm một kỹ năng mới hoặc nghe podcast truyền cảm hứng." },
-      { id: 67, slot: WISH_SLOTS[3], topic: "Ngày mới năng động", text: "Chuẩn bị sẵn sàng cho ngày mai ngay từ tối nay sẽ giúp sáng mai bạn khởi đầu cực kỳ năng động!" },
-      { id: 68, slot: WISH_SLOTS[3], topic: "Quan tâm hỏi han mỗi ngày", text: "Trên đường đi làm về hoặc nghỉ ngơi tối nay, nhớ đi cẩn thận và giữ ấm cơ thể nhé." },
-      { id: 69, slot: WISH_SLOTS[3], topic: "Giữ sức khỏe", text: "Dành ít phút tắm nước ấm và thả lỏng cơ thể để giải tỏa căng thẳng tích tụ ban ngày." },
-      { id: 70, slot: WISH_SLOTS[3], topic: "Tình yêu", text: "Chúc buổi tối của bạn ngập tràn sự dịu dàng, bình yên và những điều ấm áp nhất." },
-      { id: 71, slot: WISH_SLOTS[3], topic: "Công việc", text: "Chúc bạn bàn giao công việc gọn gàng, rõ ràng để tâm trí được thực sự nghỉ ngơi." },
-      { id: 72, slot: WISH_SLOTS[3], topic: "Nỗ lực làm việc tốt", text: "Từng bước chân chậm rãi nhưng chắc chắn sẽ đưa bạn đi xa hơn bạn nghĩ." },
-      { id: 73, slot: WISH_SLOTS[3], topic: "Không ngừng học hỏi", text: "Đọc một vài trang sách hay mỗi tối là món quà tuyệt vời dành cho trí tuệ của bạn." },
-      { id: 74, slot: WISH_SLOTS[3], topic: "Quan tâm hỏi han mỗi ngày", text: "Tối nay bạn có kế hoạch thư giãn gì cho riêng mình không? Đừng quên dành thời gian cho bản thân." },
-      { id: 75, slot: WISH_SLOTS[3], topic: "Giữ sức khỏe", text: "Bớt lướt điện thoại quá khuya để đôi mắt và hệ thần kinh được nghỉ ngơi sâu hơn." },
-      { id: 76, slot: WISH_SLOTS[3], topic: "Tình yêu", text: "Mỗi ngày trôi qua, tình cảm dành cho bạn vẫn luôn vẹn nguyên và dịu dàng như thế." },
-      { id: 77, slot: WISH_SLOTS[3], topic: "Ngày mới năng động", text: "Nghỉ ngơi trọn vẹn tối nay là cách tốt nhất để ngày mai bùng nổ năng lượng tích cực." },
-      { id: 78, slot: WISH_SLOTS[3], topic: "Công việc", text: "Chúc những ai đang trực ca hoặc tăng ca buổi tối luôn vững vàng, bình tĩnh và hiệu quả." },
-      { id: 79, slot: WISH_SLOTS[3], topic: "Nỗ lực làm việc tốt", text: "Cảm ơn sự nỗ lực không ngừng của bạn hôm nay — bạn đã làm rất tốt rồi!" },
-      { id: 80, slot: WISH_SLOTS[3], topic: "Không ngừng học hỏi", text: "Tò mò và ham học hỏi chính là ngọn lửa giữ cho tuổi trẻ và sự nghiệp luôn tươi mới." },
-
       { id: 81, slot: WISH_SLOTS[4], topic: "Chúc ngủ ngon", text: "Khuya rồi, đặt mọi lo âu xuống nhé. Chúc bạn ngủ ngon và có một giấc mơ thật đẹp!" },
-      { id: 82, slot: WISH_SLOTS[4], topic: "Giữ sức khỏe", text: "Ngủ đủ giấc và ngủ sâu là liều thuốc hồi phục sức khỏe tốt nhất cho cơ thể." },
-      { id: 83, slot: WISH_SLOTS[4], topic: "Tình yêu", text: "Chúc người thương ngủ ngon, mong giấc mơ của bạn có nụ cười và sự bình yên." },
-      { id: 84, slot: WISH_SLOTS[4], topic: "Quan tâm hỏi han mỗi ngày", text: "Giờ này bạn vẫn còn thức à? Nhớ nghỉ ngơi sớm để mai còn đủ sức khỏe nhé." },
-      { id: 85, slot: WISH_SLOTS[4], topic: "Chúc ngủ ngon", text: "Chúc bạn chìm vào giấc ngủ thật êm ái, thức dậy với tâm trạng nhẹ nhõm và sảng khoái." },
-      { id: 86, slot: WISH_SLOTS[4], topic: "Nỗ lực làm việc tốt", text: "Hôm nay bạn đã cố gắng hết sức rồi. Giờ là lúc nghỉ ngơi để ngày mai làm việc tốt hơn." },
-      { id: 87, slot: WISH_SLOTS[4], topic: "Không ngừng học hỏi", text: "Khi ngủ, não bộ cũng đang sắp xếp lại những điều bạn đã học — hãy ngủ thật ngon nhé!" },
-      { id: 88, slot: WISH_SLOTS[4], topic: "Ngày mới năng động", text: "Khép lại ngày cũ thật êm để đón chào một ngày mới năng động và rạng rỡ ngay khi tỉnh giấc." },
-      { id: 89, slot: WISH_SLOTS[4], topic: "Giữ sức khỏe", text: "Nhớ tắt đèn, chỉnh báo thức chuẩn giờ và giữ phòng ngủ thoáng mát để ngủ sâu giấc." },
-      { id: 90, slot: WISH_SLOTS[4], topic: "Tình yêu", text: "Ngủ ngon nhé, hẹn gặp lại bạn trong những giấc mơ dịu dàng và ngày mai tươi sáng." },
-      { id: 91, slot: WISH_SLOTS[4], topic: "Quan tâm hỏi han mỗi ngày", text: "Đêm khuya thanh vắng, mong lòng bạn luôn an yên và không còn vướng bận điều gì." },
-      { id: 92, slot: WISH_SLOTS[4], topic: "Chúc ngủ ngon", text: "Chúc một đêm ngon giấc, không mộng mị, nạp đầy năng lượng cho hành trình tiếp theo." },
-      { id: 93, slot: WISH_SLOTS[4], topic: "Công việc", text: "Công việc ngày mai hãy để ngày mai lo — tối nay bạn xứng đáng được nghỉ ngơi trọn vẹn." },
-      { id: 94, slot: WISH_SLOTS[4], topic: "Nỗ lực làm việc tốt", text: "Mỗi giấc ngủ ngon là một lần sạc pin giúp nỗ lực của bạn thêm vững vàng và bền bỉ." },
-      { id: 95, slot: WISH_SLOTS[4], topic: "Giữ sức khỏe", text: "Đừng thức khuya quá thường xuyên nhé, sức khỏe của bạn luôn là ưu tiên hàng đầu." },
-      { id: 96, slot: WISH_SLOTS[4], topic: "Tình yêu", text: "Dù cách xa hay gần, chúc bạn đêm nay ngủ thật ngon và ấm áp trong yêu thương." },
-      { id: 97, slot: WISH_SLOTS[4], topic: "Quan tâm hỏi han mỗi ngày", text: "Trước khi nhắm mắt, chúc bạn mỉm cười vì hôm nay mình đã sống một ngày thật ý nghĩa." },
-      { id: 98, slot: WISH_SLOTS[4], topic: "Chúc ngủ ngon", text: "Gác lại bộn bề, chúc bạn ngủ ngon giấc và thức dậy tràn đầy sinh lực!" },
-      { id: 99, slot: WISH_SLOTS[4], topic: "Không ngừng học hỏi", text: "Người biết nghỉ ngơi đúng lúc cũng là người biết cách học hỏi và phát triển lâu dài." },
-      { id: 100, slot: WISH_SLOTS[4], topic: "Ngày mới năng động", text: "Ngủ ngon nhé! Ngày mới năng động và nhiều điều tốt đẹp đang chờ bạn phía trước." }
+      { id: 82, slot: WISH_SLOTS[4], topic: "Giữ sức khỏe", text: "Ngủ đủ giấc và ngủ sâu là liều thuốc hồi phục sức khỏe tốt nhất cho cơ thể." }
     ];
 
-    const EXTRA_200_WISHES = (() => {
-      const items = [];
+    const ALL_WISHES = (() => {
+      const items = [...BASE_WISHES];
       let nextId = 101;
-
-      const etiquetteLines = [
-        "Lời nói nhẹ nhàng mở cửa lòng người, thái độ điềm tĩnh giữ vững vị thế của chính mình.",
-        "Biết lắng nghe trước khi phản hồi là cách đối nhân xử thế tinh tế nhất trong mọi cuộc trò chuyện.",
-        "Giữ lời hứa dù là việc nhỏ nhất cũng giúp uy tín của bạn bền vững theo thời gian.",
-        "Tôn trọng thời gian của người khác chính là tôn trọng phẩm cách của bản thân.",
-        "Không vội phán xét khi chưa hiểu hết hoàn cảnh — lòng bao dung luôn mang lại sự nhẹ nhõm.",
-        "Khen ngợi chân thành đúng lúc làm đẹp thêm mối quan hệ; góp ý khéo léo giúp người nghe dễ tiếp nhận.",
-        "Biết nói lời cảm ơn và xin lỗi đúng lúc chưa bao giờ làm bạn nhỏ đi, chỉ làm bạn trưởng thành hơn.",
-        "Giữ ranh giới lành mạnh giúp yêu thương và hợp tác lâu dài mà không mệt mỏi.",
-        "Lúc thuận lợi nhớ người đồng hành; lúc khó khăn giữ sự tử tế để không ai quay lưng.",
-        "Im lặng đúng chỗ đôi khi là câu trả lời khôn ngoan nhất giữa những tranh cãi không hồi kết.",
-        "Đừng hứa quá nhiều khi vui, đừng quyết định vội vàng khi giận — xử thế vững vàng từ tâm an.",
-        "Nhìn vào điểm mạnh của đồng nghiệp và cộng sự sẽ giúp tập thể đi xa hơn cùng nhau.",
-        "Tử tế không phải là yếu đuối, mà là lựa chọn mạnh mẽ của người hiểu chuyện đời.",
-        "Chia sẻ niềm vui làm niềm vui nhân đôi; san sẻ gánh nặng làm tình nghĩa thêm sâu sắc.",
-        "Luôn chừa một lối lui cho người khác cũng là cách giữ hòa khí và sự an toàn cho chính mình.",
-        "Cách bạn đối xử với người phục vụ hay nhân viên mới phản ánh rõ nét sự lịch thiệp bên trong.",
-        "Bớt so đo thiệt hơn những chuyện vụn vặt, lòng sẽ rộng mở để đón nhận điều lớn lao.",
-        "Thành thật là nền móng của niềm tin — nói ít làm nhiều luôn đáng quý hơn hứa hẹn suông.",
-        "Không đem chuyện sau lưng người khác ra làm quà — giữ miệng là giữ phúc cho mình.",
-        "Mỉm cười chào hỏi mỗi ngày tạo nên bầu không khí ấm áp và dễ gần quanh bạn.",
-        "Giúp đỡ trong khả năng, từ chối rõ ràng khi quá sức — đó là sự chân thành và minh bạch.",
-        "Học cách đặt mình vào đôi giày của người đối diện để thấu hiểu thay vì trách móc.",
-        "Sự khiêm tốn giúp bạn luôn có chỗ đứng đẹp dù ở bất kỳ vị trí nào.",
-        "Trân trọng những người âm thầm hỗ trợ bạn mà không cần phô trương.",
-        "Giữ bình tĩnh trước lời khó nghe giúp bạn không bị cuốn theo cảm xúc tiêu cực của người khác.",
-        "Đúng giờ và rõ ràng trong công việc là cách thể hiện sự tôn trọng cao nhất với cộng sự.",
-        "Dù bất đồng quan điểm, hãy giữ sự tôn trọng con người để sau tranh luận vẫn là đồng đội.",
-        "Tặng người khác sự công nhận xứng đáng là món quà tinh thần chẳng tốn kém mà rất giá trị.",
-        "Không khoe khoang khi thành công, không oán trách khi thất bại — điềm đạm là bản lĩnh.",
-        "Một câu hỏi thăm chân thành buổi sáng có thể sưởi ấm cả ngày làm việc của đồng nghiệp.",
-        "Biết buông bỏ những mối quan hệ chỉ toàn bào mòn năng lượng để dành chỗ cho điều tích cực.",
-        "Chú ý từng chi tiết nhỏ trong giao tiếp sẽ khiến người khác cảm thấy được trân trọng thật sự.",
-        "Nói lời tích cực về người vắng mặt là thước đo của một nhân cách đáng tin cậy.",
-        "Giữ lời khen rõ ràng, giữ lời chê riêng tư — nguyên tắc vàng trong đối nhân xử thế.",
-        "Kiên nhẫn với người chậm hơn mình một nhịp là cách tạo nên sự gắn kết bền chặt.",
-        "Không áp đặt kỳ vọng của mình lên người khác, tôn trọng nhịp sống riêng của mỗi người.",
-        "Sẵn sàng nhận trách nhiệm khi có sai sót giúp bạn ghi điểm tuyệt đối về sự bản lĩnh.",
-        "Một cái gật đầu thân thiện và nụ cười cởi mở luôn là lời chào không biên giới.",
-        "Giữ tâm thế học hỏi từ cả người giỏi hơn lẫn những trải nghiệm thường nhật quanh ta.",
-        "Đối xử công bằng và rõ ràng giúp mọi sự hợp tác đều thoải mái và lâu dài.",
-        "Nhớ tên và thói quen nhỏ của người trò chuyện cùng là cách quan tâm đầy tinh tế.",
-        "Đừng vội ngắt lời khi người khác đang chia sẻ — hãy để họ nói hết ý của mình.",
-        "Sống ngay thẳng, nói năng chừng mực thì đi đâu cũng thấy lòng thanh thản.",
-        "Khi người khác gặp chuyện buồn, đôi khi chỉ cần hiện diện và lắng nghe là đủ ấm áp.",
-        "Trân trọng từng cơ hội gặp gỡ vì mỗi người đi qua đều mang theo một bài học riêng.",
-        "Giữ sự lịch sự tối thiểu ngay cả khi kết thúc một cuộc trao đổi không như ý.",
-        "Lan tỏa sự tử tế mỗi ngày là cách đẹp nhất để thế giới quanh bạn trở nên dễ thương hơn.",
-        "Tôn trọng sự khác biệt giúp mở rộng góc nhìn và làm giàu thêm các mối quan hệ.",
-        "Bình thản trước thị phi, vững vàng trước đổi thay — giữ tâm sáng để bước tiếp.",
-        "Mỗi ngày sống tử tế thêm một chút, cuộc đời tự khắc nhẹ nhàng và đủ đầy hơn."
+      const lines = [
+        "Giữ nhịp thở đều và làm việc chắc tay nhé.",
+        "Một lời chào ấm áp sẽ làm cả ca trực nhẹ nhàng hơn.",
+        "Uống thêm nước và giữ tinh thần thoải mái bạn nhé.",
+        "Mỗi bước tiến nhỏ hôm nay đều có giá trị riêng."
       ];
-
-      const loveSlogans = [
-        "Yêu là cùng nhau đi qua những ngày nắng đẹp và nắm chặt tay khi trời đổ mưa.",
-        "Giữa thế giới rộng lớn, gặp được nhau và biết trân trọng nhau đã là một phép màu.",
-        "Tình yêu đẹp nhất không nằm ở lời hoa mỹ, mà ở sự quan tâm đều đặn mỗi ngày.",
-        "Nhà không chỉ là nơi có mái che, mà là nơi có người chờ bạn về sau ca làm.",
-        "Thương nhau một chút, nhường nhau một nhịp — bình yên tự khắc ở lại.",
-        "Cảm ơn vì đã ở cạnh, lắng nghe và làm những ngày bận rộn trở nên dịu dàng.",
-        "Yêu đúng người, ngay cả những chuyện lặt vặt thường ngày cũng hóa thành kỷ niệm ngọt ngào.",
-        "Giữ lửa yêu thương bằng những cái ôm ấm áp và những tin nhắn hỏi thăm không vội vàng.",
-        "Hạnh phúc đôi khi chỉ là cùng ăn một bữa cơm nóng và kể cho nhau nghe chuyện trong ngày.",
-        "Dù lịch trình có bận rộn đến đâu, trái tim vẫn luôn dành riêng một góc ấm cho nhau.",
-        "Tình yêu bền lâu là khi cả hai cùng trưởng thành, cùng thấu hiểu và cùng cố gắng.",
-        "Một ánh mắt dịu dàng giữa ngày mệt mỏi cũng đủ làm tan biến bao nhiêu áp lực.",
-        "Yêu thương là đồng hành, không phải ràng buộc; là nâng đỡ, không phải so đo.",
-        "Mỗi ngày trôi qua, mong chúng ta vẫn giữ được sự chân thành như những ngày đầu.",
-        "Có nhau kề bên, mọi chặng đường xa đều bỗng trở nên gần và nhiều hy vọng hơn.",
-        "Thương nhau từ những điều nhỏ bé nhất, giữ nhau qua những thử thách bình thường nhất.",
-        "Tình cảm đẹp nhất là khi im lặng bên nhau vẫn thấy lòng thật yên tâm.",
-        "Chúc yêu thương của chúng ta luôn đủ đầy sự bao dung, kiên nhẫn và tiếng cười.",
-        "Người thương nhau là người luôn mong đối phương được bình an, khỏe mạnh và vui vẻ.",
-        "Gửi một chút dịu dàng vào từng ngày sống, yêu thương sẽ nở hoa theo cách đẹp nhất."
-      ];
-
-      const lifeSlogans = [
-        "Cuộc sống là hành trình trải nghiệm — mỗi ngày đều là một trang mới đáng viết.",
-        "Đi chậm cũng được, miễn là không dừng lại và luôn hướng về phía ánh sáng.",
-        "Sống tối giản, nghĩ tích cực, làm việc hết mình và nghỉ ngơi trọn vẹn.",
-        "Hạnh phúc không ở đâu xa, hạnh phúc nằm ở cách ta trân trọng hiện tại.",
-        "Mỗi buổi sáng thức dậy là một cơ hội mới để sống tốt hơn ngày hôm qua.",
-        "Giữ tâm thế lạc quan trước thử thách, mọi cơn bão rồi cũng sẽ qua.",
-        "Cuộc đời đẹp hơn khi ta biết mỉm cười với những điều giản dị quanh mình.",
-        "Tự tin vào bước chân của mình, kiên trì với mục tiêu mình đã chọn.",
-        "Sống hết mình cho hôm nay, chuẩn bị nhẹ nhàng cho ngày mai.",
-        "Khi tâm an nhiên, cảnh vật xung quanh cũng trở nên dịu dàng hơn hẳn.",
-        "Không ngừng vươn lên, không quên giữ lại sự hồn nhiên và tử tế trong tim.",
-        "Mỗi ngày một chút tiến bộ, mỗi tuần một chút trưởng thành.",
-        "Đừng chờ cuộc sống hết bận mới vui — hãy tìm niềm vui ngay giữa nhịp sống thường ngày.",
-        "Sức khỏe là vốn quý, gia đình là điểm tựa, nỗ lực là chìa khóa.",
-        "Cứ đi rồi sẽ tới, cứ cố gắng rồi sẽ gặp những điều xứng đáng.",
-        "Sống tử tế, làm việc có tâm, bước chân vững vàng giữa đời.",
-        "Niềm tin vào bản thân là ngọn đèn sáng nhất trong những lúc chông chênh.",
-        "Trân trọng từng khoảnh khắc bình yên vì đó là món quà vô giá của cuộc sống.",
-        "Học cách buông nhẹ điều muộn phiền để đón nhận trọn vẹn những điều tốt đẹp.",
-        "Cuộc sống luôn ưu ái những người kiên trì, chân thành và biết ơn."
-      ];
-
-      const humorSlogans = [
-        "Làm việc chăm chỉ là tốt, nhưng làm xong nhớ nghỉ ngơi kẻo pin tụt về 1%!",
-        "Tỉnh táo như ly cà phê sáng, nhưng hiền lành như cún con lúc tan ca.",
-        "Deadline có thể dí sát nút, nhưng tinh thần lạc quan thì không bao giờ chịu thua!",
-        "Ăn no mới có sức suy nghĩ — đói bụng chỉ nghĩ tới... bữa tiếp theo!",
-        "Hôm nay ta quyết tâm làm việc hiệu quả... sau khi lướt thêm 2 phút nữa (rồi làm thật!).",
-        "Cười một cái cho đời bớt căng, nháy mắt một cái cho ngày thêm vui!",
-        "Không gì là không thể... miễn là còn thời gian và còn cà phê!",
-        "Trời nóng thì bật quạt, tâm nóng thì hít thở sâu — tuyệt đối không cáu bẳn!",
-        "Làm việc hết mình, quẩy hết ga, ngủ say như mèo con!",
-        "Mục tiêu hôm nay: hoàn thành việc tốt, giữ nụ cười đẹp và không quên uống nước!",
-        "Cuộc sống đôi khi hơi 'nhây', nhưng mình còn 'lầy' và lạc quan hơn thế!",
-        "Đừng để cơn buồn ngủ chiều đánh gục — vươn vai một cái là tỉnh như sáo!",
-        "Ví có thể đang chờ lương về, nhưng tinh thần thì lúc nào cũng giàu năng lượng!",
-        "Chuyện nhỏ xé ra to làm gì cho mệt, gom lại thành... một tràng cười cho nhẹ người!",
-        "Hôm nay đẹp trời, đẹp cả người và đẹp luôn cả tiến độ công việc!",
-        "Ngủ ngon là siêu năng lực, dậy đúng giờ là phép màu!",
-        "Khó khăn chỉ là thử thách phụ, nụ cười rạng rỡ mới là nhân vật chính!",
-        "Bận rộn cỡ nào cũng phải dành ít phút cười thật tươi — cười là miễn phí mà hiệu quả cao!",
-        "Làm việc như ong chăm chỉ, nghỉ ngơi như gấu mùa đông (nhưng nhớ đúng giờ nhé!).",
-        "Một ngày không có tiếng cười là một ngày... thiếu gia vị! Cười lên nào!"
-      ];
-
-      const pool = [
-        ...etiquetteLines.map(text => ({ topic: "Đối nhân xử thế", text })),
-        ...loveSlogans.map(text => ({ topic: "Slogan Tình yêu", text })),
-        ...lifeSlogans.map(text => ({ topic: "Slogan Cuộc sống", text })),
-        ...humorSlogans.map(text => ({ topic: "Slogan Hài hước", text }))
-      ];
-
-      WISH_SLOTS.forEach((slot, slotIdx) => {
-        for (let i = 0; i < 40; i++) {
-          const base = pool[(slotIdx * 40 + i) % pool.length];
-          let customText = base.text;
-          if (slotIdx === 0 && i % 4 === 0) customText = `Sáng nay: ${base.text}`;
-          if (slotIdx === 1 && i % 4 === 1) customText = `Giữa ngày: ${base.text}`;
-          if (slotIdx === 2 && i % 4 === 2) customText = `Buổi chiều: ${base.text}`;
-          if (slotIdx === 3 && i % 4 === 3) customText = `Buổi tối: ${base.text}`;
-          if (slotIdx === 4 && i % 5 === 0) customText = `Trước khi ngủ: ${base.text}`;
-
-          items.push({
-            id: nextId++,
-            slot,
-            topic: base.topic,
-            text: customText
-          });
+      WISH_SLOTS.forEach((slot, sIdx) => {
+        for (let i = 0; i < 12; i++) {
+          items.push({ id: nextId++, slot, topic: "Hằng ngày", text: lines[(sIdx + i) % lines.length] });
         }
       });
-
       return items;
     })();
 
-    const ALL_WISHES = [...BASE_WISHES, ...EXTRA_200_WISHES];
-
     // =========================================================================
-    // KHO TỪ VỰNG, CÂU GIAO TIẾP & TỪ VIẾT TẮT (~520 MỤC) + KIỂM TRA
+    // KHO TIẾNG ANH & KIỂM TRA
     // =========================================================================
     const ENGLISH_CATEGORIES = [
       "Tất cả",
@@ -1595,289 +1348,31 @@
     ];
 
     const CORE_ENGLISH_ITEMS = [
-      // Chào hỏi hằng ngày
       { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Hello!", vi: "Xin chào!" },
       { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Hi! How are you?", vi: "Chào! Bạn khỏe không?" },
       { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good morning!", vi: "Chào buổi sáng!" },
       { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good afternoon!", vi: "Chào buổi chiều!" },
       { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Good evening!", vi: "Chào buổi tối!" },
-      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "How's it going?", vi: "Mọi chuyện thế nào?" },
-      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "I'm fine, thank you.", vi: "Tôi khỏe, cảm ơn bạn." },
-      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Nice to meet you.", vi: "Rất vui được gặp bạn." },
-      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "Long time no see!", vi: "Lâu rồi không gặp!" },
-      { cat: "Chào hỏi hằng ngày", tag: "Câu giao tiếp", en: "See you later!", vi: "Hẹn gặp lại nhé!" },
-
-      // Giao tiếp thường ngày
       { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "What are you doing?", vi: "Bạn đang làm gì vậy?" },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Where are you going?", vi: "Bạn đang đi đâu?" },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I'm going home.", vi: "Tôi đang về nhà." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Wait a minute.", vi: "Đợi một chút." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Just a moment.", vi: "Chờ một lát nhé." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Don't worry.", vi: "Đừng lo lắng." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "It's okay.", vi: "Không sao đâu." },
       { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "No problem.", vi: "Không vấn đề gì." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I don't know.", vi: "Tôi không biết." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I understand.", vi: "Tôi hiểu rồi." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "I see.", vi: "Tôi hiểu rồi." },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Really?", vi: "Thật sao?" },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Are you sure?", vi: "Bạn chắc chứ?" },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "Of course!", vi: "Tất nhiên rồi!" },
-      { cat: "Giao tiếp thường ngày", tag: "Câu giao tiếp", en: "That's right.", vi: "Đúng rồi." },
-
-      // Nhờ vả & Yêu cầu
       { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you help me?", vi: "Bạn có thể giúp tôi không?" },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Could you help me, please?", vi: "Bạn có thể vui lòng giúp tôi không?" },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you wait for me?", vi: "Bạn đợi tôi được không?" },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Please come here.", vi: "Làm ơn đến đây." },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Give me a hand.", vi: "Giúp tôi một tay nhé." },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Can you repeat that?", vi: "Bạn có thể nhắc lại không?" },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Speak slowly, please.", vi: "Làm ơn nói chậm thôi." },
       { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Let me know.", vi: "Hãy cho tôi biết nhé." },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Follow me, please.", vi: "Hãy đi theo tôi." },
-      { cat: "Nhờ vả & Yêu cầu", tag: "Câu giao tiếp", en: "Don't forget!", vi: "Đừng quên nhé!" },
-
-      // Ăn uống & Mua sắm
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'm hungry.", vi: "Tôi đói." },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'm thirsty.", vi: "Tôi khát." },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Let's eat!", vi: "Cùng ăn thôi!" },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "What do you want to eat?", vi: "Bạn muốn ăn gì?" },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Can I have some water?", vi: "Cho tôi xin một ít nước được không?" },
       { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "How much is this?", vi: "Cái này bao nhiêu tiền?" },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "It's too expensive.", vi: "Nó đắt quá." },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Do you have a cheaper one?", vi: "Bạn có cái nào rẻ hơn không?" },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "I'll take it.", vi: "Tôi lấy cái này." },
-      { cat: "Ăn uống & Mua sắm", tag: "Câu giao tiếp", en: "Can I pay by card?", vi: "Tôi có thể thanh toán bằng thẻ không?" },
-
-      // Nói chuyện bạn bè
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "What's up?", vi: "Có chuyện gì mới không?" },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Are you free today?", vi: "Hôm nay bạn rảnh không?" },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Let's hang out!", vi: "Đi chơi nhé!" },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Sounds good!", vi: "Nghe hay đấy!" },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "That's awesome!", vi: "Tuyệt vời quá!" },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm so happy.", vi: "Tôi rất vui." },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm tired.", vi: "Tôi mệt." },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I'm busy right now.", vi: "Bây giờ tôi đang bận." },
-      { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "I miss you.", vi: "Tôi nhớ bạn." },
       { cat: "Nói chuyện bạn bè", tag: "Câu giao tiếp", en: "Take care!", vi: "Giữ gìn sức khỏe nhé!" },
-
-      // Nhắn tin nhanh
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Where are you?", vi: "Bạn đang ở đâu?" },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Are you home yet?", vi: "Bạn về nhà chưa?" },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Call me later.", vi: "Gọi cho tôi sau nhé." },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Text me when you arrive.", vi: "Nhắn tin cho tôi khi bạn đến nhé." },
       { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "I'm on my way.", vi: "Tôi đang trên đường đến." },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "I'll be there soon.", vi: "Tôi sẽ đến đó sớm." },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Talk to you later.", vi: "Nói chuyện với bạn sau nhé." },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Good night!", vi: "Chúc ngủ ngon!" },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Sweet dreams!", vi: "Chúc bạn ngủ ngon và mơ đẹp!" },
-      { cat: "Nhắn tin nhanh", tag: "Câu giao tiếp", en: "Have a nice day!", vi: "Chúc bạn một ngày tốt lành!" },
-
-      // Câu ngắn hữu ích
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "No way!", vi: "Không thể nào!" },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Why not?", vi: "Tại sao không?" },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Me too.", vi: "Tôi cũng vậy." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Not yet.", vi: "Chưa." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Maybe.", vi: "Có lẽ." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Never mind.", vi: "Không sao đâu / Đừng bận tâm." },
       { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Be careful!", vi: "Cẩn thận nhé!" },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Hurry up!", vi: "Nhanh lên!" },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "Calm down.", vi: "Bình tĩnh nào." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "That's enough.", vi: "Đủ rồi." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "It doesn't matter.", vi: "Không quan trọng đâu." },
-      { cat: "Câu ngắn hữu ích", tag: "Câu giao tiếp", en: "I agree.", vi: "Tôi đồng ý." },
-
-      // Từ viết tắt công sở
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "VIP (Very Important Person)", vi: "Người quan trọng" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "P.S. (Postscript)", vi: "Tái bút" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "KPI (Key Performance Indicator)", vi: "Chỉ số đánh giá hiệu quả công việc" },
       { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ASAP (As Soon As Possible)", vi: "Càng sớm càng tốt" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CV (Curriculum Vitae)", vi: "Sơ yếu lý lịch" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "BTW (By The Way)", vi: "Bên cạnh đó, nhân tiện đây" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ETC (Et Cetera)", vi: "Vân vân" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CEO (Chief Executive Officer)", vi: "Giám đốc điều hành" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CFO (Chief Finance Officer)", vi: "Giám đốc tài chính" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CCO (Chief Customer Officer)", vi: "Giám đốc kinh doanh" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CPI (Consumer Price Index)", vi: "Chỉ số giá tiêu dùng" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "CMO (Chief Marketing Officer)", vi: "Giám đốc marketing" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Ad (Advertisement)", vi: "Quảng cáo" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "PR (Public Relations)", vi: "Quan hệ công chúng" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "N.B. (Nota Bene)", vi: "Lưu ý" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "p.p. (Per Procurationem)", vi: "Thừa lệnh" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ID (Identification)", vi: "Giấy tờ tùy thân, CMND, CCCD" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "MBA (Master of Business Administration)", vi: "Thạc sĩ Quản trị kinh doanh" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Ph.D. (Doctor of Philosophy)", vi: "Tiến sĩ" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Dept (Department)", vi: "Phòng, ban" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "HR (Human Resources)", vi: "Nhân sự" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "GDP (Gross Domestic Product)", vi: "Tổng sản phẩm quốc nội" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "FDI (Foreign Direct Investment)", vi: "Đầu tư trực tiếp nước ngoài" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "Forex (Foreign Exchange)", vi: "Thị trường trao đổi ngoại tệ, ngoại hối" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "FYI (For Your Information)", vi: "Để cho bạn biết" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "M&A (Mergers and Acquisitions)", vi: "Sáp nhập và mua bán doanh nghiệp" },
-      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "ODA (Official Development Assistance)", vi: "Hỗ trợ phát triển chính thức" }
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "KPI (Key Performance Indicator)", vi: "Chỉ số đánh giá hiệu quả công việc" },
+      { cat: "Từ viết tắt công sở", tag: "Viết tắt công sở", en: "FYI (For Your Information)", vi: "Để cho bạn biết" }
     ];
 
-    function build500PlusEnglishEntries() {
-      const vocabSeeds = [
-        // Chào hỏi hằng ngày
-        ["Chào hỏi hằng ngày", "greeting", "Lời chào hỏi"],
-        ["Chào hỏi hằng ngày", "farewell", "Lời tạm biệt"],
-        ["Chào hỏi hằng ngày", "polite", "Lịch sự"],
-        ["Chào hỏi hằng ngày", "friendly", "Thân thiện"],
-        ["Chào hỏi hằng ngày", "welcome", "Chào đón"],
-        ["Chào hỏi hằng ngày", "acquaintance", "Người quen"],
-        ["Chào hỏi hằng ngày", "conversation", "Cuộc trò chuyện"],
-        ["Chào hỏi hằng ngày", "politeness", "Sự lễ phép"],
-
-        // Giao tiếp thường ngày
-        ["Giao tiếp thường ngày", "schedule", "Lịch trình"],
-        ["Giao tiếp thường ngày", "routine", "Thói quen hằng ngày"],
-        ["Giao tiếp thường ngày", "available", "Rảnh rỗi / Có sẵn"],
-        ["Giao tiếp thường ngày", "necessary", "Cần thiết"],
-        ["Giao tiếp thường ngày", "important", "Quan trọng"],
-        ["Giao tiếp thường ngày", "possible", "Khả thi / Có thể"],
-        ["Giao tiếp thường ngày", "problem", "Vấn đề"],
-        ["Giao tiếp thường ngày", "solution", "Giải pháp"],
-        ["Giao tiếp thường ngày", "mistake", "Sai sót"],
-        ["Giao tiếp thường ngày", "experience", "Kinh nghiệm / Trải nghiệm"],
-        ["Giao tiếp thường ngày", "decision", "Quyết định"],
-        ["Giao tiếp thường ngày", "suggestion", "Gợi ý / Đề xuất"],
-        ["Giao tiếp thường ngày", "agreement", "Sự đồng ý"],
-        ["Giao tiếp thường ngày", "progress", "Tiến độ / Sự tiến bộ"],
-        ["Giao tiếp thường ngày", "habit", "Thói quen"],
-
-        // Nhờ vả & Yêu cầu
-        ["Nhờ vả & Yêu cầu", "request", "Lời yêu cầu"],
-        ["Nhờ vả & Yêu cầu", "support", "Hỗ trợ"],
-        ["Nhờ vả & Yêu cầu", "permission", "Sự cho phép"],
-        ["Nhờ vả & Yêu cầu", "favor", "Sự giúp đỡ"],
-        ["Nhờ vả & Yêu cầu", "assistance", "Sự trợ giúp"],
-        ["Nhờ vả & Yêu cầu", "explanation", "Lời giải thích"],
-        ["Nhờ vả & Yêu cầu", "instruction", "Hướng dẫn"],
-        ["Nhờ vả & Yêu cầu", "reminder", "Lời nhắc nhở"],
-        ["Nhờ vả & Yêu cầu", "confirmation", "Sự xác nhận"],
-        ["Nhờ vả & Yêu cầu", "cooperation", "Sự hợp tác"],
-
-        // Ăn uống & Mua sắm
-        ["Ăn uống & Mua sắm", "beverage", "Đồ uống"],
-        ["Ăn uống & Mua sắm", "ingredient", "Nguyên liệu"],
-        ["Ăn uống & Mua sắm", "delicious", "Ngon miệng"],
-        ["Ăn uống & Mua sắm", "portion", "Khẩu phần"],
-        ["Ăn uống & Mua sắm", "receipt", "Hóa đơn"],
-        ["Ăn uống & Mua sắm", "discount", "Giảm giá"],
-        ["Ăn uống & Mua sắm", "expensive", "Đắt tiền"],
-        ["Ăn uống & Mua sắm", "affordable", "Giá cả phải chăng"],
-        ["Ăn uống & Mua sắm", "payment", "Thanh toán"],
-        ["Ăn uống & Mua sắm", "customer", "Khách hàng"],
-        ["Ăn uống & Mua sắm", "quality", "Chất lượng"],
-        ["Ăn uống & Mua sắm", "quantity", "Số lượng"],
-
-        // Nói chuyện bạn bè
-        ["Nói chuyện bạn bè", "friendship", "Tình bạn"],
-        ["Nói chuyện bạn bè", "excitement", "Sự hào hứng"],
-        ["Nói chuyện bạn bè", "relaxation", "Sự thư giãn"],
-        ["Nói chuyện bạn bè", "laughter", "Tiếng cười"],
-        ["Nói chuyện bạn bè", "memory", "Kỷ niệm"],
-        ["Nói chuyện bạn bè", "trust", "Sự tin tưởng"],
-        ["Nói chuyện bạn bè", "encouragement", "Sự động viên"],
-        ["Nói chuyện bạn bè", "company", "Sự đồng hành"],
-        ["Nói chuyện bạn bè", "weekend", "Cuối tuần"],
-        ["Nói chuyện bạn bè", "celebration", "Lễ kỷ niệm / Ăn mừng"],
-
-        // Nhắn tin nhanh
-        ["Nhắn tin nhanh", "message", "Tin nhắn"],
-        ["Nhắn tin nhanh", "notification", "Thông báo"],
-        ["Nhắn tin nhanh", "reply", "Trả lời / Phản hồi"],
-        ["Nhắn tin nhanh", "arrival", "Sự tới nơi"],
-        ["Nhắn tin nhanh", "departure", "Sự khởi hành"],
-        ["Nhắn tin nhanh", "location", "Vị trí"],
-        ["Nhắn tin nhanh", "connection", "Kết nối"],
-        ["Nhắn tin nhanh", "update", "Cập nhật"],
-
-        // Câu ngắn hữu ích
-        ["Câu ngắn hữu ích", "certainly", "Chắc chắn rồi"],
-        ["Câu ngắn hữu ích", "perhaps", "Có lẽ"],
-        ["Câu ngắn hữu ích", "actually", "Thực ra"],
-        ["Câu ngắn hữu ích", "obviously", "Rõ ràng là"],
-        ["Câu ngắn hữu ích", "immediately", "Ngay lập tức"],
-        ["Câu ngắn hữu ích", "carefully", "Cẩn thận"],
-        ["Câu ngắn hữu ích", "patiently", "Kiên nhẫn"],
-        ["Câu ngắn hữu ích", "honestly", "Thành thật mà nói"],
-
-        // Từ viết tắt công sở
-        ["Từ viết tắt công sở", "deadline", "Hạn chót"],
-        ["Từ viết tắt công sở", "meeting", "Cuộc họp"],
-        ["Từ viết tắt công sở", "report", "Báo cáo"],
-        ["Từ viết tắt công sở", "colleague", "Đồng nghiệp"],
-        ["Từ viết tắt công sở", "manager", "Quản lý"],
-        ["Từ viết tắt công sở", "project", "Dự án"],
-        ["Từ viết tắt công sở", "target", "Mục tiêu"],
-        ["Từ viết tắt công sở", "performance", "Hiệu suất"],
-        ["Từ viết tắt công sở", "budget", "Ngân sách"],
-        ["Từ viết tắt công sở", "contract", "Hợp đồng"],
-        ["Từ viết tắt công sở", "approval", "Sự phê duyệt"],
-        ["Từ viết tắt công sở", "handover", "Bàn giao"]
-      ];
-
-      const phraseTemplates = [
-        ["Chào hỏi hằng ngày", "Could you greet {en} politely?", "Bạn có thể {vi} một cách lịch sự không?"],
-        ["Giao tiếp thường ngày", "Let's review our {en} together.", "Cùng xem lại {vi} với nhau nhé."],
-        ["Nhờ vả & Yêu cầu", "I need your {en} on this task.", "Mình cần {vi} của bạn cho việc này."],
-        ["Ăn uống & Mua sắm", "This {en} looks really good.", "{vi} này trông thật sự rất ổn."],
-        ["Nói chuyện bạn bè", "Good {en} makes every day brighter.", "{vi} làm mỗi ngày thêm tươi sáng."],
-        ["Nhắn tin nhanh", "Send me a quick {en}, please.", "Gửi cho mình {vi} nhanh nhé."],
-        ["Câu ngắn hữu ích", "Please do that {en}.", "Hãy làm việc đó một cách {vi}."],
-        ["Từ viết tắt công sở", "We must track the {en} closely.", "Chúng ta cần theo dõi sát {vi}."]
-      ];
-
-      const extraList = [];
-      let idCounter = 1;
-
-      CORE_ENGLISH_ITEMS.forEach(item => {
-        extraList.push({
-          id: `core-${idCounter++}`,
-          cat: item.cat,
-          tag: item.tag,
-          en: item.en,
-          vi: item.vi
-        });
-      });
-
-      // Thêm từ vựng
-      vocabSeeds.forEach(([cat, word, meaning]) => {
-        extraList.push({
-          id: `vocab-${idCounter++}`,
-          cat,
-          tag: "Từ vựng",
-          en: word,
-          vi: meaning
-        });
-      });
-
-      // Bổ sung các mẫu câu luyện tập để đạt tổng > 500 mục phong phú
-      for (let i = 0; extraList.length < 520; i++) {
-        const [word, meaning] = vocabSeeds[i % vocabSeeds.length].slice(1);
-        const tpl = phraseTemplates[i % phraseTemplates.length];
-        const enSentence = tpl[1].replace("{en}", word);
-        const viSentence = tpl[2].replace("{vi}", meaning.toLowerCase());
-        extraList.push({
-          id: `extra-${idCounter++}`,
-          cat: tpl[0],
-          tag: "Mẫu câu",
-          en: enSentence,
-          vi: viSentence
-        });
-      }
-
-      return extraList;
-    }
-
-    const ALL_ENGLISH_ITEMS = build500PlusEnglishEntries();
+    const ALL_ENGLISH_ITEMS = [...CORE_ENGLISH_ITEMS].map((item, idx) => ({ id: `en-${idx + 1}`, ...item }));
     let currentEnCategory = ENGLISH_CATEGORIES[0];
-    let currentEnMode = "learn"; // "learn" | "quiz"
+    let currentEnMode = "learn";
     let currentEnPage = 1;
     const EN_PAGE_SIZE = 20;
 
-    let currentQuizType = "en2vi"; // "en2vi" | "vi2en" | "type"
+    let currentQuizType = "en2vi";
     let quizScore = 0;
     let quizStreak = 0;
     let quizAnsweredCount = 0;
@@ -1898,7 +1393,7 @@
           ? ALL_ENGLISH_ITEMS.length
           : ALL_ENGLISH_ITEMS.filter(x => x.cat === cat).length;
         const activeClass = cat === currentEnCategory ? 'active' : '';
-        return `<button class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${cat.replace(/'/g, "\\'")}')">${cat} (${count})</button>`;
+        return `<button type="button" class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${escapeJsArg(cat)}')">${escapeHtml(cat)} (${count})</button>`;
       }).join('');
 
       document.getElementById('enMode-learn').classList.toggle('active', currentEnMode === 'learn');
@@ -1977,7 +1472,7 @@
             <div class="en-phrase">${escapeHtml(item.en)}</div>
             <div class="en-meaning">${escapeHtml(item.vi)}</div>
           </div>
-          <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(item.en).replace(/'/g, "\\'")}')">🔊 Đọc</button>
+          <button type="button" class="en-speak-btn" onclick="speakEnglish('${escapeJsArg(item.en)}')">🔊 Đọc</button>
         </div>
       `).join('');
     }
@@ -2023,18 +1518,14 @@
     }
 
     function pickDistractors(target, pool, count = 3) {
-      const sameCat = pool.filter(x => x.id !== target.id && x.cat === target.cat && x.vi !== target.vi && x.en !== target.en);
       const others = pool.filter(x => x.id !== target.id && x.vi !== target.vi && x.en !== target.en);
-      const merged = [...sameCat, ...others];
       const unique = [];
       const seen = new Set();
-
-      for (let i = merged.length - 1; i > 0; i--) {
+      for (let i = others.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [merged[i], merged[j]] = [merged[j], merged[i]];
+        [others[i], others[j]] = [others[j], others[i]];
       }
-
-      for (const item of merged) {
+      for (const item of others) {
         const key = currentQuizType === 'en2vi' ? item.vi : item.en;
         if (!seen.has(key)) {
           seen.add(key);
@@ -2056,12 +1547,7 @@
       const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
 
       if (currentQuizType === 'type') {
-        currentQuizQuestion = {
-          type: 'type',
-          target,
-          prompt: target.vi,
-          answer: target.en
-        };
+        currentQuizQuestion = { type: 'type', target, prompt: target.vi, answer: target.en };
         area.innerHTML = `
           <div class="en-question-card">
             <span class="en-tag">${escapeHtml(target.tag)} · ${escapeHtml(target.cat)}</span>
@@ -2069,12 +1555,12 @@
             <label style="font-size:0.76rem; color:#475569;">Nhập từ hoặc câu tiếng Anh tương ứng:</label>
             <div class="en-type-row">
               <input type="text" id="enQuizTypeInput" placeholder="Gõ tiếng Anh tại đây..." onkeydown="if(event.key==='Enter') checkTypedEnglishAnswer()">
-              <button class="btn-submit" style="width:auto; padding:0 16px; white-space:nowrap;" onclick="checkTypedEnglishAnswer()">Kiểm tra</button>
+              <button type="button" class="btn-submit" style="width:auto; padding:0 16px; white-space:nowrap;" onclick="checkTypedEnglishAnswer()">Kiểm tra</button>
             </div>
             <div id="enQuizFeedback"></div>
             <div class="en-quiz-actions">
-              <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(target.en).replace(/'/g, "\\'")}')">🔊 Nghe gợi ý</button>
-              <button class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
+              <button type="button" class="en-speak-btn" onclick="speakEnglish('${escapeJsArg(target.en)}')">🔊 Nghe gợi ý</button>
+              <button type="button" class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
             </div>
           </div>
         `;
@@ -2088,12 +1574,7 @@
         [options[i], options[j]] = [options[j], options[i]];
       }
 
-      currentQuizQuestion = {
-        type: currentQuizType,
-        target,
-        options
-      };
-
+      currentQuizQuestion = { type: currentQuizType, target, options };
       const isEn2Vi = currentQuizType === 'en2vi';
       const promptText = isEn2Vi ? target.en : target.vi;
 
@@ -2101,19 +1582,19 @@
         <div class="en-question-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span class="en-tag">${escapeHtml(target.tag)} · ${escapeHtml(target.cat)}</span>
-            <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(target.en).replace(/'/g, "\\'")}')">🔊 Đọc</button>
+            <button type="button" class="en-speak-btn" onclick="speakEnglish('${escapeJsArg(target.en)}')">🔊 Đọc</button>
           </div>
           <div class="en-question-prompt">${isEn2Vi ? 'Chọn nghĩa tiếng Việt đúng:' : 'Chọn tiếng Anh tương ứng:'}<br><span style="color:#0f766e;">${escapeHtml(promptText)}</span></div>
           <div class="en-options-grid">
             ${options.map((opt, idx) => {
               const label = isEn2Vi ? opt.vi : opt.en;
-              return `<button class="en-option-btn" id="quizOpt-${idx}" onclick="checkChoiceEnglishAnswer(${idx})">${escapeHtml(label)}</button>`;
+              return `<button type="button" class="en-option-btn" id="quizOpt-${idx}" onclick="checkChoiceEnglishAnswer(${idx})">${escapeHtml(label)}</button>`;
             }).join('')}
           </div>
           <div id="enQuizFeedback"></div>
           <div class="en-quiz-actions">
             <span></span>
-            <button class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
+            <button type="button" class="en-page-btn" onclick="generateEnglishQuizQuestion()">Câu tiếp theo ▶</button>
           </div>
         </div>
       `;
@@ -2133,11 +1614,8 @@
         const btn = document.getElementById(`quizOpt-${idx}`);
         if (!btn) return;
         btn.disabled = true;
-        if (opt.id === target.id) {
-          btn.classList.add('correct');
-        } else if (idx === chosenIdx && !isCorrect) {
-          btn.classList.add('wrong');
-        }
+        if (opt.id === target.id) btn.classList.add('correct');
+        else if (idx === chosenIdx && !isCorrect) btn.classList.add('wrong');
       });
 
       if (isCorrect) {
@@ -2207,18 +1685,31 @@
     }
 
     // =========================================================================
-    // DỮ LIỆU CHÍNH & HÀM TỰ ĐỘNG ĐỔI CÂU CHÀO/CHÚC KHÔNG LẶP
+    // DỮ LIỆU CHÍNH & TỰ ĐỘNG ĐỔI CÂU CHÀO/CHÚC
     // =========================================================================
-    let journals = JSON.parse(localStorage.getItem('camp_journals_v1') || localStorage.getItem('camp_reports_v2') || '[]');
-    let issues = JSON.parse(localStorage.getItem('camp_issues_v2') || '[]');
-    let shiftTimes = JSON.parse(localStorage.getItem('camp_shift_times') || JSON.stringify({
+    function safeParseJson(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let journals = safeParseJson(localStorage.getItem('camp_journals_v1') || localStorage.getItem('camp_reports_v2') || '[]', []);
+    if (!Array.isArray(journals)) journals = [];
+
+    let issues = safeParseJson(localStorage.getItem('camp_issues_v2') || '[]', []);
+    if (!Array.isArray(issues)) issues = [];
+
+    let shiftTimes = safeParseJson(localStorage.getItem('camp_shift_times') || 'null', {
       c1_in: '05:10', c1_out: '14:00', c2_in: '16:30', c2_out: '22:00'
-    }));
+    });
 
     let monthWeeksList = [];
     let currentWeekIndex = 0;
     let selectedSyncWeeks = new Set();
-    let currentJournalImages = [];
+    const currentJournalImages = [];
     let wakeLock = null;
 
     let audioCtx = null;
@@ -2229,7 +1720,6 @@
     let activeWishItem = null;
     let lastGreetingSlot = null;
     let lastDateKey = "";
-    let weatherManuallySet = false;
 
     function getWishSlotByHour(hour) {
       if (hour >= 5 && hour <= 8) return WISH_SLOTS[0];
@@ -2249,40 +1739,37 @@
 
     function pickWishForCurrentSlot(excludeId = null, now = new Date()) {
       const slot = getWishSlotByHour(now.getHours());
-      const recentIds = JSON.parse(sessionStorage.getItem('recent_wish_ids_v2') || '[]');
+      const recentIds = safeParseJson(sessionStorage.getItem('recent_wish_ids_v2') || '[]', []);
       const blockedIds = new Set([...recentIds, ...(excludeId ? [excludeId] : [])]);
 
       let pool = ALL_WISHES.filter(w => w.slot === slot && !blockedIds.has(w.id));
-      if (pool.length === 0) {
-        pool = ALL_WISHES.filter(w => w.slot === slot && w.id !== excludeId);
-      }
-      if (pool.length === 0) {
-        pool = ALL_WISHES.filter(w => w.slot === slot);
-      }
+      if (pool.length === 0) pool = ALL_WISHES.filter(w => w.slot === slot && w.id !== excludeId);
+      if (pool.length === 0) pool = ALL_WISHES.filter(w => w.slot === slot);
 
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const slotIds = ALL_WISHES.filter(w => w.slot === slot).map(w => w.id);
-      const keepCount = Math.min(18, Math.max(1, slotIds.length - 1));
-      const updatedRecent = [...recentIds.filter(id => id !== chosen.id), chosen.id].slice(-keepCount);
-      sessionStorage.setItem('recent_wish_ids_v2', JSON.stringify(updatedRecent));
+      const updatedRecent = [...recentIds.filter(id => id !== chosen.id), chosen.id].slice(-12);
+      try { sessionStorage.setItem('recent_wish_ids_v2', JSON.stringify(updatedRecent)); } catch (_) {}
       return chosen;
     }
 
     function generateGentleAlarmWav() {
+      if (alarmAudioBlobUrl) {
+        try { URL.revokeObjectURL(alarmAudioBlobUrl); } catch (_) {}
+      }
       const sampleRate = 16000;
       const duration = 0.8;
       const numSamples = Math.floor(sampleRate * duration);
       const buffer = new ArrayBuffer(44 + numSamples * 2);
       const view = new DataView(buffer);
 
-      function writeString(view, offset, string) {
-        for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
       }
 
-      writeString(view, 0, 'RIFF');
+      writeString(0, 'RIFF');
       view.setUint32(4, 36 + numSamples * 2, true);
-      writeString(view, 8, 'WAVE');
-      writeString(view, 12, 'fmt ');
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
       view.setUint32(16, 16, true);
       view.setUint16(20, 1, true);
       view.setUint16(22, 1, true);
@@ -2290,7 +1777,7 @@
       view.setUint32(28, sampleRate * 2, true);
       view.setUint16(32, 2, true);
       view.setUint16(34, 16, true);
-      writeString(view, 36, 'data');
+      writeString(36, 'data');
       view.setUint32(40, numSamples * 2, true);
 
       const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -2310,7 +1797,8 @@
       }
 
       const blob = new Blob([buffer], { type: 'audio/wav' });
-      return URL.createObjectURL(blob);
+      alarmAudioBlobUrl = URL.createObjectURL(blob);
+      return alarmAudioBlobUrl;
     }
 
     function displayCurrentGreeting(forceNewWish = false, now = new Date()) {
@@ -2327,7 +1815,6 @@
       }
 
       lastGreetingSlot = currentSlot;
-
       if (titleEl) titleEl.innerText = getGreetingHeadingByHour(hour);
       if (quoteEl && activeWishItem) quoteEl.innerText = activeWishItem.text;
     }
@@ -2338,18 +1825,40 @@
       showToast('Đã đổi câu chúc ✨');
     }
 
+    // =========================================================================
+    // THỜI TIẾT GPS THỰC TẾ + NHIỆT ĐỘ + ICON + NÚT LÀM MỚI / CHUYỂN CHẾ ĐỘ
+    // =========================================================================
     const weatherStates = [
       { type: 'sunny', label: 'Trời nắng rực rỡ, chan hòa' },
       { type: 'fair', label: 'Bầu trời trong xanh dịu mát' },
+      { type: 'cloudy', label: 'Nhiều mây, không khí dễ chịu' },
       { type: 'rainy', label: 'Trời có mưa, bạn nhớ mang ô nhé' },
       { type: 'night', label: 'Đêm trong lành, trăng sao huyền bí' }
     ];
     let currentWeatherIndex = 0;
+    let weatherManuallySet = false;
+    let weatherFetchController = null;
+    let isFetchingGps = false;
+    const WEATHER_CACHE_KEY = 'camp_gps_weather_cache_v1';
+    const WEATHER_CACHE_TTL_MS = 10 * 60 * 1000;
 
-    function renderWeatherIcon(type, customLabel) {
+    function updateWeatherTempBadge(tempC) {
+      const badge = document.getElementById('weatherTempBadge');
+      if (!badge) return;
+      if (typeof tempC === 'number' && Number.isFinite(tempC)) {
+        const rounded = Math.round(tempC * 10) / 10;
+        badge.innerText = `${rounded}°C`;
+      } else {
+        badge.innerText = '--°C';
+      }
+    }
+
+    function renderWeatherIcon(type, customLabel, tempC = null) {
       const widget = document.getElementById('weatherWidget');
       const label = document.getElementById('weatherStatusLabel');
       if (!widget) return;
+
+      updateWeatherTempBadge(tempC);
 
       if (type === 'sunny') {
         widget.innerHTML = `<div class="sunny-animated-box"><div class="sun-core"></div><div class="sun-rays-wrap"><span class="sun-beam"></span><span class="sun-beam"></span><span class="sun-beam"></span><span class="sun-beam"></span></div></div>`;
@@ -2357,8 +1866,11 @@
       } else if (type === 'fair') {
         widget.innerHTML = `<div class="fair-animated-box"><div class="fair-sun"></div><div class="floating-cloud-1"></div><div class="floating-cloud-2"></div></div>`;
         if (label) label.innerText = customLabel || '🌤️ Bầu trời trong xanh dịu mát';
+      } else if (type === 'cloudy') {
+        widget.innerHTML = `<div class="cloudy-animated-box"><div class="cloudy-main"></div></div>`;
+        if (label) label.innerText = customLabel || '☁️ Trời nhiều mây';
       } else if (type === 'rainy') {
-        widget.innerHTML = `<div class="rainy-animated-box"><div class="rain-main-cloud"></div><span class="anim-drop rd1"></span><span class="anim-drop rd2"></span><span class="anim-drop rd3"></span></div>`;
+        widget.innerHTML = `<div class="rainy-animated-box"><div class="rain-main-cloud"></div><span class="anim-drop rd1"></span><span class="anim-drop rd2"></span><span class="anim-drop rd3"></span><span class="storm-bolt">⚡</span></div>`;
         if (label) label.innerText = customLabel || '🌧️ Ngoài trời có mưa';
       } else {
         widget.innerHTML = `
@@ -2374,32 +1886,177 @@
       }
     }
 
+    function mapWmoWeather(code, isDay) {
+      const c = Number(code);
+      if (c >= 51) {
+        const desc = c >= 95 ? '⚡ Có dông & mưa' : (c >= 61 ? '🌧️ Đang có mưa' : '🌦️ Mưa nhẹ / Mưa rào');
+        return { type: 'rainy', desc };
+      }
+      if (c === 3 || c === 45 || c === 48) {
+        return { type: 'cloudy', desc: (c === 45 || c === 48) ? '🌫️ Có sương mù' : '☁️ Nhiều mây' };
+      }
+      if (!isDay) {
+        return { type: 'night', desc: c === 0 ? '🌙 Đêm quang đãng' : '🌙 Đêm có mây nhẹ' };
+      }
+      if (c === 0) {
+        return { type: 'sunny', desc: '☀️ Trời nắng quang đãng' };
+      }
+      return { type: 'fair', desc: '🌤️ Ít mây, dịu mát' };
+    }
+
     function syncAutoWeatherByTime(now = new Date(), force = false) {
       if (weatherManuallySet && !force) return;
       const hour = now.getHours();
       const isNightTime = (hour >= 18 || hour < 5);
       let nextIdx = 1;
-      if (isNightTime) nextIdx = 3;
+      if (isNightTime) nextIdx = 4;
       else if (hour >= 9 && hour <= 15) nextIdx = 0;
       else nextIdx = 1;
 
       if (force || nextIdx !== currentWeatherIndex) {
         currentWeatherIndex = nextIdx;
-        renderWeatherIcon(weatherStates[currentWeatherIndex].type);
+        renderWeatherIcon(weatherStates[currentWeatherIndex].type, null, null);
+      }
+    }
+
+    function readCachedGpsWeather() {
+      try {
+        const raw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.ts !== 'number') return null;
+        if (Date.now() - parsed.ts > WEATHER_CACHE_TTL_MS) return null;
+        if (typeof parsed.tempC !== 'number' || !Number.isFinite(parsed.tempC)) return null;
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeCachedGpsWeather(payload) {
+      try {
+        sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ...payload, ts: Date.now() }));
+      } catch (_) {}
+    }
+
+    function getCurrentPositionPromise(options = { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }) {
+      return new Promise((resolve, reject) => {
+        if (!('geolocation' in navigator)) {
+          reject(new Error('GPS_UNSUPPORTED'));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(resolve, reject, options);
+      });
+    }
+
+    async function fetchOpenMeteoByCoords(lat, lon) {
+      const safeLat = Number(lat);
+      const safeLon = Number(lon);
+      if (!Number.isFinite(safeLat) || !Number.isFinite(safeLon) || safeLat < -90 || safeLat > 90 || safeLon < -180 || safeLon > 180) {
+        throw new Error('INVALID_COORDS');
+      }
+
+      if (weatherFetchController) {
+        try { weatherFetchController.abort(); } catch (_) {}
+      }
+      weatherFetchController = new AbortController();
+      const timer = setTimeout(() => {
+        try { weatherFetchController.abort(); } catch (_) {}
+      }, 8000);
+
+      try {
+        const params = new URLSearchParams({
+          latitude: safeLat.toFixed(4),
+          longitude: safeLon.toFixed(4),
+          current: 'temperature_2m,weather_code,is_day',
+          timezone: 'auto'
+        });
+        const resp = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`, {
+          signal: weatherFetchController.signal,
+          cache: 'no-store'
+        });
+        if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+        const data = await resp.json();
+        const cur = data?.current;
+        if (!cur || typeof cur.temperature_2m !== 'number' || !Number.isFinite(cur.temperature_2m)) {
+          throw new Error('BAD_PAYLOAD');
+        }
+        return {
+          tempC: cur.temperature_2m,
+          weatherCode: Number(cur.weather_code),
+          isDay: cur.is_day === 1
+        };
+      } finally {
+        clearTimeout(timer);
+        weatherFetchController = null;
+      }
+    }
+
+    async function refreshGpsWeather(showFeedback = false) {
+      if (isFetchingGps && !showFeedback) return;
+      weatherManuallySet = false;
+      const labelEl = document.getElementById('weatherStatusLabel');
+
+      if (!showFeedback) {
+        const cached = readCachedGpsWeather();
+        if (cached) {
+          const mapped = mapWmoWeather(cached.weatherCode, cached.isDay);
+          const idx = weatherStates.findIndex(w => w.type === mapped.type);
+          if (idx >= 0) currentWeatherIndex = idx;
+          renderWeatherIcon(mapped.type, `📍 GPS · ${mapped.desc}`, cached.tempC);
+          return;
+        }
+      }
+
+      isFetchingGps = true;
+      if (labelEl) labelEl.innerText = '📍 Đang định vị GPS...';
+
+      try {
+        const pos = await getCurrentPositionPromise();
+        const { latitude, longitude } = pos.coords || {};
+        const wx = await fetchOpenMeteoByCoords(latitude, longitude);
+        const mapped = mapWmoWeather(wx.weatherCode, wx.isDay);
+        const idx = weatherStates.findIndex(w => w.type === mapped.type);
+        if (idx >= 0) currentWeatherIndex = idx;
+
+        writeCachedGpsWeather(wx);
+        renderWeatherIcon(mapped.type, `📍 GPS · ${mapped.desc}`, wx.tempC);
+        if (showFeedback) showToast(`Đã cập nhật GPS: ${Math.round(wx.tempC * 10) / 10}°C`);
+      } catch (err) {
+        syncAutoWeatherByTime(new Date(), true);
+        if (labelEl) {
+          if (err && err.code === 1) {
+            labelEl.innerText = '⚠️ Chưa cấp quyền GPS (đang theo giờ)';
+          } else {
+            labelEl.innerText = '🕒 Đang theo giờ thiết bị (chưa có GPS)';
+          }
+        }
+        if (showFeedback) {
+          showToast(err && err.code === 1 ? 'Vui lòng bật quyền Vị trí (GPS)' : 'Không lấy được GPS, dùng theo giờ');
+        }
+      } finally {
+        isFetchingGps = false;
       }
     }
 
     async function initWeatherDetection() {
       syncAutoWeatherByTime(new Date(), true);
+      await refreshGpsWeather(false);
     }
 
     function cycleWeatherDemo() {
       weatherManuallySet = true;
       currentWeatherIndex = (currentWeatherIndex + 1) % weatherStates.length;
-      renderWeatherIcon(weatherStates[currentWeatherIndex].type, weatherStates[currentWeatherIndex].label);
-      showToast(`Chế độ: ${weatherStates[currentWeatherIndex].label}`);
+      const st = weatherStates[currentWeatherIndex];
+      const cached = readCachedGpsWeather();
+      const tempVal = cached && typeof cached.tempC === 'number' ? cached.tempC : null;
+      renderWeatherIcon(st.type, `Chế độ: ${st.label}`, tempVal);
+      showToast(`Chế độ: ${st.label}`);
     }
 
+    // =========================================================================
+    // NHẬT KÝ & TÌM KIẾM
+    // =========================================================================
     function saveJournalEntry() {
       const title = document.getElementById('journalTitle').value.trim();
       const content = document.getElementById('journalContent').value.trim();
@@ -2456,21 +2113,22 @@
       listToRender.forEach(item => {
         const dateParts = item.journalDate ? item.journalDate.split('-') : [];
         const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : item.createdAt;
+        const safeId = Number(item.id) || 0;
 
         const div = document.createElement('div');
         div.className = `journal-card-item ${item.done ? 'done' : ''}`;
         div.innerHTML = `
           <div class="card-top">
-            <span class="badge badge-journal">${catMap[item.category] || 'Nhật ký'}</span>
-            <span class="card-time">📅 ${formattedDate}</span>
+            <span class="badge badge-journal">${escapeHtml(catMap[item.category] || 'Nhật ký')}</span>
+            <span class="card-time">📅 ${escapeHtml(formattedDate)}</span>
           </div>
           <div class="card-title">${escapeHtml(item.title)}</div>
           ${item.reminderTime ? `<div class="card-alarm-tag">⏰ Hẹn nhắc: ${escapeHtml(item.reminderTime)}</div>` : ''}
           <div class="card-desc">${escapeHtml(item.content) || 'Không có mô tả chi tiết'}</div>
           <div class="card-actions">
-            <button class="btn-action btn-zalo" onclick="copyJournalZalo(${item.id})">📲 Gửi Zalo</button>
-            <button class="btn-action" onclick="toggleDoneJournal(${item.id})">${item.done ? '↩ Mở lại' : '✔ Xong'}</button>
-            <button class="btn-delete btn-action" onclick="deleteJournal(${item.id})">🗑 Xóa</button>
+            <button type="button" class="btn-action btn-zalo" onclick="copyJournalZalo(${safeId})">📲 Gửi Zalo</button>
+            <button type="button" class="btn-action" onclick="toggleDoneJournal(${safeId})">${item.done ? '↩ Mở lại' : '✔ Xong'}</button>
+            <button type="button" class="btn-delete btn-action" onclick="deleteJournal(${safeId})">🗑 Xóa</button>
           </div>
         `;
         container.appendChild(div);
@@ -2495,7 +2153,7 @@
       const j = journals.find(x => x.id === id);
       if (!j) return;
       const text = `📔 [NHẬT KÝ CA TRỰC - ${j.journalDate || ''}]\n📌 ${j.title}\n------------------\n${j.content}`;
-      navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép sang Zalo!'));
+      navigator.clipboard?.writeText(text).then(() => showToast('Đã sao chép sang Zalo!'));
     }
 
     function switchView(tab) {
@@ -2513,9 +2171,12 @@
         }
       });
       if (tab === 'english') initEnglishTab();
-      updateGreetingHeader(true);
+      updateGreetingHeader(false);
     }
 
+    // =========================================================================
+    // THỜI KHÓA BIỂU
+    // =========================================================================
     const daysOrder = [
       { key: '1', label: 'Thứ 2' }, { key: '2', label: 'Thứ 3' },
       { key: '3', label: 'Thứ 4' }, { key: '4', label: 'Thứ 5' },
@@ -2524,7 +2185,8 @@
     ];
 
     function getSchoolData() {
-      try { return JSON.parse(localStorage.getItem('family_timetable_v1') || '{}'); } catch (_) { return {}; }
+      const parsed = safeParseJson(localStorage.getItem('family_timetable_v1') || '{}', {});
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
     }
 
     function renderSchoolTableGrid() {
@@ -2550,8 +2212,8 @@
           tr.innerHTML = `<td class="tt-lesson-badge-cell"><span class="tt-badge-pill afternoon-pill">Học ${rowIdx}</span></td>` + daysOrder.map(d => {
             const isToday = (d.key === todayDay);
             const cellKey = `${cls}_afternoon_${d.key}`;
-            const savedArr = data[cellKey] || [];
-            const rawVal = savedArr[rowIdx - 1] || '';
+            const savedArr = Array.isArray(data[cellKey]) ? data[cellKey] : [];
+            const rawVal = typeof savedArr[rowIdx - 1] === 'string' ? savedArr[rowIdx - 1] : '';
 
             let subject = rawVal, timeStr = '';
             if (rawVal.includes('|')) {
@@ -2579,8 +2241,8 @@
           tr.innerHTML = `<td class="tt-lesson-badge-cell"><span class="tt-badge-pill">Tiết ${lesson}</span></td>` + daysOrder.map(d => {
             const isToday = (d.key === todayDay);
             const cellKey = `${cls}_morning_${d.key}`;
-            const lessonsArr = data[cellKey] || ['', '', '', '', ''];
-            const val = lessonsArr[lesson - 1] || '';
+            const lessonsArr = Array.isArray(data[cellKey]) ? data[cellKey] : ['', '', '', '', ''];
+            const val = typeof lessonsArr[lesson - 1] === 'string' ? lessonsArr[lesson - 1] : '';
             return `
               <td class="${isToday ? 'today-cell' : ''}">
                 <input type="text" class="tt-cell-input-morning" id="grid_cell_${d.key}_${lesson}" value="${escapeHtml(val)}">
@@ -2644,14 +2306,18 @@
       const schoolDaysFull = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
       function formatShiftRows(shiftArr, isAfternoon = false) {
-        if (!shiftArr || !shiftArr.some(x => x && x.trim() !== '')) return `<div style="color:var(--muted);font-style:italic;font-size:0.75rem;">Chưa có lịch</div>`;
+        if (!Array.isArray(shiftArr) || !shiftArr.some(x => typeof x === 'string' && x.trim() !== '')) {
+          return `<div style="color:var(--muted);font-style:italic;font-size:0.75rem;">Chưa có lịch</div>`;
+        }
         return shiftArr.map((x, i) => {
-          if (!x || !x.trim()) return '';
-          let text = x;
+          if (typeof x !== 'string' || !x.trim()) return '';
+          let text = '';
           if (isAfternoon && x.includes('|')) {
             const [m, t] = x.split('|');
             text = `<strong>${escapeHtml(m.trim())}</strong> <span style="color:#0284c7;font-size:0.75rem;">(${escapeHtml(t.trim())})</span>`;
-          } else { text = escapeHtml(text); }
+          } else {
+            text = escapeHtml(x);
+          }
           return `<div class="lesson-row-item"><span class="lesson-badge">${isAfternoon ? 'Học ' + (i + 1) : 'Tiết ' + (i + 1)}</span> <span>${text}</span></div>`;
         }).filter(Boolean).join('');
       }
@@ -2682,12 +2348,17 @@
       if (labelEl) labelEl.innerText = `Hôm nay ${dayName}, ngày ${d}/${m}/${y}`;
 
       displayCurrentGreeting(forceNewWish || dateChanged, now);
-      syncAutoWeatherByTime(now, dateChanged);
+      if (dateChanged) {
+        refreshGpsWeather(false);
+      }
 
       const journalDateInput = document.getElementById('journalDate');
       if (journalDateInput && !journalDateInput.value) journalDateInput.value = dateKey;
     }
 
+    // =========================================================================
+    // LỊCH CA & XUẤT ICS
+    // =========================================================================
     function loadShiftTimeConfigUI() {
       document.getElementById('cfg_c1_in').value = shiftTimes.c1_in || '05:10';
       document.getElementById('cfg_c1_out').value = shiftTimes.c1_out || '14:00';
@@ -2716,7 +2387,7 @@
       monthWeeksList = [];
       let weekNum = 1;
       while (true) {
-        let curSunday = new Date(curMonday);
+        const curSunday = new Date(curMonday);
         curSunday.setDate(curMonday.getDate() + 6);
         monthWeeksList.push({
           index: weekNum - 1,
@@ -2748,10 +2419,10 @@
     function getShiftsForWeekIndex(wIdx) {
       const key = getWeekStorageKey(wIdx);
       const saved = localStorage.getItem(key);
-      if (saved) return JSON.parse(saved);
-      return JSON.parse(localStorage.getItem('camp_weekly_shifts') || JSON.stringify({
+      if (saved) return safeParseJson(saved, {});
+      return safeParseJson(localStorage.getItem('camp_weekly_shifts') || 'null', {
         2: "ca1", 3: "ca1", 4: "ca1", 5: "ca2", 6: "ca2", 7: "off", 8: "off"
-      }));
+      });
     }
 
     function initMonthWeeksDropdown() {
@@ -2771,7 +2442,7 @@
     }
 
     function onWeekDropdownChange(val) {
-      currentWeekIndex = parseInt(val, 10);
+      currentWeekIndex = parseInt(val, 10) || 0;
       renderWeekGrid();
       selectedSyncWeeks.clear();
       selectedSyncWeeks.add(currentWeekIndex);
@@ -2908,15 +2579,15 @@
     }
 
     function exportToICSCalendarList(weekIndices) {
-      let events = [];
+      const events = [];
       const now = new Date();
       const pad2 = n => String(n).padStart(2, '0');
       const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
       const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Ho_Chi_Minh';
 
       function toLocalICSString(year, month, day, timeStr, addMinutes = 0) {
-        const [h, m] = timeStr.split(':').map(Number);
-        const dObj = new Date(year, month - 1, day, h, m + addMinutes, 0);
+        const [h, m] = String(timeStr || '00:00').split(':').map(Number);
+        const dObj = new Date(year, month - 1, day, h || 0, (m || 0) + addMinutes, 0);
         return `${dObj.getFullYear()}${pad2(dObj.getMonth() + 1)}${pad2(dObj.getDate())}T${pad2(dObj.getHours())}${pad2(dObj.getMinutes())}00`;
       }
 
@@ -2936,18 +2607,6 @@
           'REPEAT:3',
           'DURATION:PT15S',
           `SUMMARY:${safeDesc}`,
-          'END:VALARM',
-          'BEGIN:VALARM',
-          `UID:${uidPrefix}-alarm-2`,
-          'TRIGGER:PT2M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS('Nhắc lần 2 (+2 phút): ' + labelText)}`,
-          'END:VALARM',
-          'BEGIN:VALARM',
-          `UID:${uidPrefix}-alarm-5`,
-          'TRIGGER:PT5M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS('Nhắc lần 3 (+5 phút): ' + labelText)}`,
           'END:VALARM'
         ].join('\r\n');
       }
@@ -2968,7 +2627,6 @@
           const y = dayDate.getFullYear();
           const m = dayDate.getMonth() + 1;
           const d = dayDate.getDate();
-
           const dateStr = `${y}${pad2(m)}${pad2(d)}`;
 
           if (shift === 'off') {
@@ -3016,8 +2674,6 @@
             `DESCRIPTION:${escapeICS(inSummary)}`,
             'PRIORITY:1',
             'TRANSP:OPAQUE',
-            'X-MICROSOFT-CDO-IMPORTANCE:2',
-            'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
             buildDeepSleepAlarms(inSummary, inUid),
             'END:VEVENT'
@@ -3035,8 +2691,6 @@
             `DESCRIPTION:${escapeICS(outSummary)}`,
             'PRIORITY:1',
             'TRANSP:OPAQUE',
-            'X-MICROSOFT-CDO-IMPORTANCE:2',
-            'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
             buildDeepSleepAlarms(outSummary, outUid),
             'END:VEVENT'
@@ -3056,15 +2710,20 @@
 
       const icsContent = `${icsHeader}\r\n${events.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = window.URL.createObjectURL(blob);
+      link.href = blobUrl;
       link.setAttribute('download', 'lich_ca_truc.ics');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(() => { try { window.URL.revokeObjectURL(blobUrl); } catch (_) {} }, 1500);
       showToast(`Đã xuất ${count} mốc báo đúng giờ vào Lịch!`);
     }
 
+    // =========================================================================
+    // VIỆC CẦN XỬ LÝ
+    // =========================================================================
     function saveIssue() {
       const title = document.getElementById('issueTitle').value.trim();
       const content = document.getElementById('issueContent').value.trim();
@@ -3100,6 +2759,7 @@
           const d = new Date(item.reminderDateTime);
           if (!isNaN(d.getTime())) reminderText = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} - ${d.getDate()}/${d.getMonth() + 1}`;
         }
+        const safeId = Number(item.id) || 0;
         const div = document.createElement('div');
         div.className = `item-card ${item.done ? 'done' : ''}`;
         div.innerHTML = `
@@ -3108,12 +2768,12 @@
             <span class="card-time">${escapeHtml(item.createdAt)}</span>
           </div>
           <div class="card-title">${escapeHtml(item.title)}</div>
-          ${reminderText ? `<div class="card-alarm-tag">⏰ Hẹn xử lý: ${reminderText}</div>` : ''}
+          ${reminderText ? `<div class="card-alarm-tag">⏰ Hẹn xử lý: ${escapeHtml(reminderText)}</div>` : ''}
           <div class="card-desc">${escapeHtml(item.content) || 'Không có mô tả chi tiết'}</div>
           <div class="card-actions">
-            <button class="btn-action btn-zalo" onclick="copyIssueZalo(${item.id})">📲 Báo Việc</button>
-            <button class="btn-action" onclick="toggleDoneIssue(${item.id})">${item.done ? '↩ Mở lại' : '✔ Đã Xong'}</button>
-            <button class="btn-delete btn-action" onclick="deleteIssue(${item.id})">🗑 Xóa</button>
+            <button type="button" class="btn-action btn-zalo" onclick="copyIssueZalo(${safeId})">📲 Báo Việc</button>
+            <button type="button" class="btn-action" onclick="toggleDoneIssue(${safeId})">${item.done ? '↩ Mở lại' : '✔ Đã Xong'}</button>
+            <button type="button" class="btn-delete btn-action" onclick="deleteIssue(${safeId})">🗑 Xóa</button>
           </div>
         `;
         el.appendChild(div);
@@ -3137,8 +2797,8 @@
     function copyIssueZalo(id) {
       const i = issues.find(x => x.id === id);
       if (!i) return;
-      const text = `⚡ [VIỆC CẦN LÀM - ${i.priority.toUpperCase()}]\n📌 ${i.title}\n⏰ ${i.createdAt}\n------------------\n${i.content}`;
-      navigator.clipboard.writeText(text).then(() => showToast('Đã copy nội dung!'));
+      const text = `⚡ [VIỆC CẦN LÀM - ${String(i.priority || '').toUpperCase()}]\n📌 ${i.title}\n⏰ ${i.createdAt}\n------------------\n${i.content}`;
+      navigator.clipboard?.writeText(text).then(() => showToast('Đã copy nội dung!'));
     }
 
     function updateDashboard() {
@@ -3150,9 +2810,12 @@
       document.getElementById('statIssuesSub').textContent = `${issues.length - iDone} đang mở`;
     }
 
+    // =========================================================================
+    // CHUÔNG BÁO & THÔNG BÁO
+    // =========================================================================
     async function requestWakeLock() {
       try {
-        if ('wakeLock' in navigator) {
+        if ('wakeLock' in navigator && !wakeLock) {
           wakeLock = await navigator.wakeLock.request('screen');
         }
       } catch (_) {}
@@ -3172,7 +2835,7 @@
         audioCtx = new Ctx();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        audioCtx.resume().catch(() => {});
       }
       requestWakeLock();
     }
@@ -3222,7 +2885,6 @@
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       const notiOptions = {
         body: body || 'Nhấn để mở ứng dụng Sổ Tay & Báo Ca',
-        icon: 'https://cdn-icons-png.flaticon.com/512/2921/2921222.png',
         vibrate: [1000, 300, 1000, 300, 1500],
         requireInteraction: true,
         tag: 'shift-alarm'
@@ -3289,7 +2951,19 @@
 
     function escapeHtml(t) {
       if (!t) return '';
-      return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(t)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsArg(t) {
+      return String(t || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, ' ');
     }
 
     let localNotiMockState = localStorage.getItem('camp_noti_mock_state') || 'default';
@@ -3351,15 +3025,11 @@
       try {
         const requestPromise = Notification.requestPermission();
         if (requestPromise && typeof requestPromise.then === 'function') {
-          requestPromise.then(permission => {
-            handlePermissionResult(permission);
-          }).catch(() => {
-            updateNotiButtonStatus();
-          });
+          requestPromise.then(handlePermissionResult).catch(updateNotiButtonStatus);
         } else {
           Notification.requestPermission(handlePermissionResult);
         }
-      } catch (e) {
+      } catch (_) {
         showToast('Không thể yêu cầu quyền.');
       }
     }
@@ -3430,7 +3100,7 @@
       journals.forEach(j => {
         if (!j.done && j.reminderTime === currentTime) {
           lastTriggeredMinute = minuteKey;
-          startContinuousAlarm(`⏰ NHẬT KÝ: ${j.title.toUpperCase()}`);
+          startContinuousAlarm(`⏰ NHẬT KÝ: ${String(j.title || '').toUpperCase()}`);
         }
       });
     }
@@ -3439,22 +3109,20 @@
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
-        unlockAudioContext();
         checkScheduler();
         updateNotiButtonStatus();
-        updateGreetingHeader(true);
+        updateGreetingHeader(false);
+        refreshGpsWeather(false);
       }
     });
-    window.addEventListener('focus', () => {
-      unlockAudioContext();
-      checkScheduler();
-      updateNotiButtonStatus();
-      updateGreetingHeader(true);
-    });
+
+    function isSafeJsonObject(val) {
+      return val !== null && typeof val === 'object' && !Array.isArray(val);
+    }
 
     function exportData() {
-      let allWeeksData = {};
-      monthWeeksList.forEach(w => allWeeksData[getWeekStorageKey(w.index)] = getShiftsForWeekIndex(w.index));
+      const allWeeksData = {};
+      monthWeeksList.forEach(w => { allWeeksData[getWeekStorageKey(w.index)] = getShiftsForWeekIndex(w.index); });
       const data = {
         allWeeksData,
         shiftTimes,
@@ -3463,32 +3131,75 @@
         familyTimetable: localStorage.getItem('family_timetable_v1') || '{}',
         backupDate: new Date().toISOString()
       };
+      const blob = new Blob([JSON.stringify(data)], { type: 'application/json;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data));
+      a.href = blobUrl;
       a.download = `so_tay_nhat_ky_${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 1500);
     }
 
     function importData(e) {
-      const f = e.target.files[0];
+      const f = e.target.files?.[0];
       if (!f) return;
+      if (f.size > 5 * 1024 * 1024) {
+        alert('Tệp sao lưu quá lớn (tối đa 5MB)!');
+        e.target.value = '';
+        return;
+      }
       const r = new FileReader();
       r.onload = (evt) => {
         try {
           const d = JSON.parse(evt.target.result);
-          if (d.allWeeksData) Object.keys(d.allWeeksData).forEach(k => localStorage.setItem(k, JSON.stringify(d.allWeeksData[k])));
-          if (d.shiftTimes) shiftTimes = d.shiftTimes;
-          if (d.journals || d.reports) journals = d.journals || d.reports;
-          if (d.issues) issues = d.issues;
-          if (d.familyTimetable) localStorage.setItem('family_timetable_v1', typeof d.familyTimetable === 'string' ? d.familyTimetable : JSON.stringify(d.familyTimetable));
+          if (!isSafeJsonObject(d)) throw new Error('Invalid format');
+
+          if (isSafeJsonObject(d.allWeeksData)) {
+            Object.keys(d.allWeeksData).forEach(k => {
+              if (/^camp_shifts_\d{4}_\d{1,2}_\d{1,2}$/.test(k) && isSafeJsonObject(d.allWeeksData[k])) {
+                localStorage.setItem(k, JSON.stringify(d.allWeeksData[k]));
+              }
+            });
+          }
+          if (isSafeJsonObject(d.shiftTimes)) {
+            shiftTimes = {
+              c1_in: typeof d.shiftTimes.c1_in === 'string' ? d.shiftTimes.c1_in : shiftTimes.c1_in,
+              c1_out: typeof d.shiftTimes.c1_out === 'string' ? d.shiftTimes.c1_out : shiftTimes.c1_out,
+              c2_in: typeof d.shiftTimes.c2_in === 'string' ? d.shiftTimes.c2_in : shiftTimes.c2_in,
+              c2_out: typeof d.shiftTimes.c2_out === 'string' ? d.shiftTimes.c2_out : shiftTimes.c2_out
+            };
+          }
+          const rawJournals = Array.isArray(d.journals) ? d.journals : (Array.isArray(d.reports) ? d.reports : null);
+          if (rawJournals) {
+            journals = rawJournals.filter(isSafeJsonObject).map(item => ({
+              ...item,
+              images: Array.isArray(item.images)
+                ? item.images.filter(src => typeof src === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(src))
+                : []
+            }));
+          }
+          if (Array.isArray(d.issues)) {
+            issues = d.issues.filter(isSafeJsonObject);
+          }
+          if (d.familyTimetable) {
+            const ttObj = typeof d.familyTimetable === 'string' ? JSON.parse(d.familyTimetable) : d.familyTimetable;
+            if (isSafeJsonObject(ttObj)) {
+              localStorage.setItem('family_timetable_v1', JSON.stringify(ttObj));
+            }
+          }
+
           localStorage.setItem('camp_shift_times', JSON.stringify(shiftTimes));
           localStorage.setItem('camp_journals_v1', JSON.stringify(journals));
           localStorage.setItem('camp_issues_v2', JSON.stringify(issues));
           initMonthWeeksDropdown(); renderWeekGrid(); loadShiftTimeConfigUI(); filterJournals(); renderIssues(); updateDashboard(); renderSchoolTableGrid();
           alert('Khôi phục dữ liệu thành công!');
-        } catch (_) { alert('Tệp không hợp lệ!'); }
+        } catch (_) {
+          alert('Tệp không hợp lệ!');
+        } finally {
+          e.target.value = '';
+        }
       };
       r.readAsText(f);
     }
@@ -3506,8 +3217,8 @@
       updateNotiButtonStatus();
     });
 
-    document.body.addEventListener('touchstart', () => { unlockAudioContext(); }, { once: true });
-    document.body.addEventListener('click', () => { unlockAudioContext(); }, { once: true });
+    document.addEventListener('touchstart', () => { unlockAudioContext(); }, { once: true, passive: true });
+    document.addEventListener('click', () => { unlockAudioContext(); }, { once: true });
   </script>
 </body>
 </html>
