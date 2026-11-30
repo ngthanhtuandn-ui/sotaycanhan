@@ -2686,7 +2686,7 @@
     }
 
     // =========================================================================
-    // LỊCH CA & XUẤT ICS
+    // LỊCH CA & XUẤT ICS (ĐỒNG BỘ TỪ INDEX 1)
     // =========================================================================
     function loadShiftTimeConfigUI() {
       document.getElementById('cfg_c1_in').value = shiftTimes.c1_in || '05:10';
@@ -2936,6 +2936,18 @@
           'REPEAT:3',
           'DURATION:PT15S',
           `SUMMARY:${safeDesc}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          `UID:${uidPrefix}-alarm-2`,
+          'TRIGGER:PT2M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeICS('Nhắc lần 2 (+2 phút): ' + labelText)}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          `UID:${uidPrefix}-alarm-5`,
+          'TRIGGER:PT5M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeICS('Nhắc lần 3 (+5 phút): ' + labelText)}`,
           'END:VALARM'
         ].join('\r\n');
       }
@@ -3003,6 +3015,8 @@
             `DESCRIPTION:${escapeICS(inSummary)}`,
             'PRIORITY:1',
             'TRANSP:OPAQUE',
+            'X-MICROSOFT-CDO-IMPORTANCE:2',
+            'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
             buildDeepSleepAlarms(inSummary, inUid),
             'END:VEVENT'
@@ -3020,6 +3034,8 @@
             `DESCRIPTION:${escapeICS(outSummary)}`,
             'PRIORITY:1',
             'TRANSP:OPAQUE',
+            'X-MICROSOFT-CDO-IMPORTANCE:2',
+            'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
             buildDeepSleepAlarms(outSummary, outUid),
             'END:VEVENT'
