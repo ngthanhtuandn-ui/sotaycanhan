@@ -99,7 +99,7 @@
       cursor: pointer;
       font-weight: 700;
       backdrop-filter: blur(6px);
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: all 0.2s ease;
     }
 
     .header-btns button:active {
@@ -325,14 +325,13 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
-    /* Thanh tab phân bố đồng đều 5 cột */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      gap: 6px;
       margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 5px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px;
       border-radius: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
@@ -340,23 +339,17 @@
     }
 
     .nav-tab-btn {
-      padding: 8px 3px;
-      border-radius: 11px;
+      padding: 10px 5px;
+      border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
       text-align: center;
-      line-height: 1.2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-      transition: all 0.18s ease;
+      line-height: 1.25;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .nav-tab-btn:hover {
@@ -367,19 +360,19 @@
     .nav-tab-btn.active {
       background: linear-gradient(135deg, #0284c7 0%, #1769aa 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
     }
 
     .nav-tab-btn.active-journal {
       background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
       color: #422006 !important;
-      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3) !important;
+      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.32) !important;
     }
 
     .nav-tab-btn.active-english {
       background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3) !important;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.32) !important;
     }
 
     .card-box {
@@ -652,9 +645,8 @@
       background: white;
       border-radius: 18px;
       border: 1px solid var(--border);
-      padding: 12px;
+      padding: 10px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(24, 55, 91, 0.04);
     }
 
     .week-control-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
@@ -679,21 +671,20 @@
       padding: 8px 10px;
       border-radius: 10px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .week-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 3px;
       text-align: center;
       margin-bottom: 10px;
     }
 
     .day-col {
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 2px;
+      border-radius: 8px;
+      padding: 5px 1px;
       background: #fafafa;
       display: flex;
       flex-direction: column;
@@ -770,7 +761,7 @@
       border-radius: 8px;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 8px 10px;
+      padding: 8px;
       color: #334155;
       text-align: left;
       cursor: pointer;
@@ -815,150 +806,62 @@
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
 
-    /* Cài đặt giờ & báo trước gọn đẹp, cân đối trên mọi màn hình */
     .shift-settings-box {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 12px;
       margin-top: 10px;
     }
 
     .shift-settings-title {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--primary-dark);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      margin-bottom: 8px;
     }
 
-    .shift-config-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .shift-config-card {
-      padding: 11px;
-      border-radius: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-    }
+    .shift-config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .shift-config-card.ca1-theme {
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      background: var(--ca1-bg);
+      padding: 10px;
+      border-radius: 10px;
       border: 1.5px solid var(--ca1-border);
     }
-    .shift-config-card.ca2-theme {
-      background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%);
-      border: 1.5px solid var(--ca2-border);
-    }
-
-    .shift-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
-    }
-
     .shift-config-card.ca1-theme h4 {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
       color: var(--ca1-text);
       font-weight: 800;
     }
 
+    .shift-config-card.ca2-theme {
+      background: var(--ca2-bg);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ca2-border);
+    }
     .shift-config-card.ca2-theme h4 {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
       color: var(--ca2-text);
       font-weight: 800;
     }
 
-    .prep-preview-pill {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      color: #0f172a;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      white-space: nowrap;
-    }
-
-    .time-io-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .time-field {
+    .time-input-row {
       display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .time-field label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 0;
-    }
-
-    .time-field input[type="time"] {
-      padding: 6px 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.95);
-    }
-
-    .prep-row-box {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 10px;
-      padding: 7px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .prep-row-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    .prep-inputs {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto;
-      gap: 4px;
       align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      color: #334155;
     }
-
-    .prep-inputs input[type="number"] {
-      width: 100%;
-      min-width: 0;
-      text-align: center;
-      padding: 5px 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      border-radius: 7px;
-      background: #ffffff;
-    }
-
-    .prep-inputs small {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #475569;
-      white-space: nowrap;
-    }
+    .time-input-row > span { width: 64px; font-weight: 700; flex-shrink: 0; }
+    .time-input-row input[type="time"] { padding: 4px 6px; font-size: 0.75rem; border-radius: 6px; }
+    .prep-inputs { display: flex; gap: 4px; align-items: center; flex: 1; }
+    .prep-inputs input { width: 52px; text-align: center; padding: 4px; font-size: 0.75rem; border-radius: 6px; }
+    .prep-inputs small { font-size: 0.68rem; font-weight: 700; color: #475569; }
 
     .table-scroll-wrap {
       width: 100%;
@@ -1022,10 +925,10 @@
     @media (max-width: 600px) {
       header h1 { font-size: 0.88rem; }
       .header-btns button { padding: 6px 8px; font-size: 0.7rem; }
-      .nav-tab-btn { font-size: 0.62rem; padding: 8px 2px; }
+      .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .en-mode-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .day-shift-select { font-size: 0.68rem; padding: 3px 0; }
-      .shift-config-grid { grid-template-columns: 1fr; gap: 8px; }
+      .shift-config-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1044,7 +947,7 @@
   <div class="container">
     <div class="greeting-banner day-color-3" id="greetingBanner">
       <div class="greeting-info" onclick="cycleGreetingText()" title="Chạm để đổi câu chúc theo khung giờ">
-        <div class="greeting-title" id="greetingUser">Chào buổi sáng, Tuấn Tuấn! ☀️</div>
+        <div class="greeting-title" id="greetingUser">Chào buổi sáng, Thanh Tuấn! ☀️</div>
         <div class="greeting-quote" id="greetingMessage">Đang tải câu chúc...</div>
         <div class="greeting-text-sub" id="greetingDateLabel">Đang tải ngày...</div>
         <div class="weather-status-text" id="weatherStatusLabel">Đang nhận diện thời tiết...</div>
@@ -1073,11 +976,11 @@
     </div>
 
     <div class="nav-tabs">
-      <button class="nav-tab-btn active" id="tabBtn-shifts" onclick="switchView('shifts')"><span>📅</span><span>Lịch Ca</span></button>
-      <button class="nav-tab-btn" id="tabBtn-journal" onclick="switchView('journal')"><span>📔</span><span>Nhật Ký</span></button>
-      <button class="nav-tab-btn" id="tabBtn-issues" onclick="switchView('issues')"><span>⚡</span><span>Việc Làm</span></button>
-      <button class="nav-tab-btn" id="tabBtn-english" onclick="switchView('english')"><span>🇬🇧</span><span>Anh Ngữ</span></button>
-      <button class="nav-tab-btn" id="tabBtn-school" onclick="switchView('school')"><span>🎒</span><span>TKB Con</span></button>
+      <button class="nav-tab-btn active" id="tabBtn-shifts" onclick="switchView('shifts')">📅 Lịch Ca</button>
+      <button class="nav-tab-btn" id="tabBtn-journal" onclick="switchView('journal')">📔 Nhật Ký</button>
+      <button class="nav-tab-btn" id="tabBtn-issues" onclick="switchView('issues')">⚡ Việc Cần Làm</button>
+      <button class="nav-tab-btn" id="tabBtn-english" onclick="switchView('english')">🇬🇧 Tiếng anh mỗi ngày</button>
+      <button class="nav-tab-btn" id="tabBtn-school" onclick="switchView('school')">🎒 Thời khóa biểu</button>
     </div>
 
     <!-- VIEW 1: LỊCH CA -->
@@ -1108,51 +1011,26 @@
         </div>
 
         <div class="shift-settings-box">
-          <div class="shift-settings-title">
-            <span>⚙️ Giờ ca &amp; báo trước chuẩn bị đi làm</span>
-          </div>
+          <div class="shift-settings-title">⚙️ Cài đặt giờ & báo trước chuẩn bị đi làm</div>
           <div class="shift-config-grid">
             <div class="shift-config-card ca1-theme">
-              <div class="shift-card-head">
-                <h4>Ca 1</h4>
-                <span class="prep-preview-pill" id="prep_preview_c1">Chuẩn bị: --:--</span>
-              </div>
-              <div class="time-io-grid">
-                <div class="time-field">
-                  <label for="cfg_c1_in">Báo In</label>
-                  <input type="time" id="cfg_c1_in" onchange="updateShiftTimeConfig()">
-                </div>
-                <div class="time-field">
-                  <label for="cfg_c1_out">Báo Out</label>
-                  <input type="time" id="cfg_c1_out" onchange="updateShiftTimeConfig()">
-                </div>
-              </div>
-              <div class="prep-row-box">
-                <span class="prep-row-label">Báo trước chuẩn bị:</span>
+              <h4>Ca 1</h4>
+              <div class="time-input-row"><span>Báo In:</span><input type="time" id="cfg_c1_in" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row"><span>Báo Out:</span><input type="time" id="cfg_c1_out" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row">
+                <span>Báo trước:</span>
                 <div class="prep-inputs">
                   <input type="number" min="0" max="12" id="cfg_c1_prep_h" onchange="updateShiftTimeConfig()"><small>giờ</small>
                   <input type="number" min="0" max="59" id="cfg_c1_prep_m" onchange="updateShiftTimeConfig()"><small>phút</small>
                 </div>
               </div>
             </div>
-
             <div class="shift-config-card ca2-theme">
-              <div class="shift-card-head">
-                <h4>Ca 2</h4>
-                <span class="prep-preview-pill" id="prep_preview_c2">Chuẩn bị: --:--</span>
-              </div>
-              <div class="time-io-grid">
-                <div class="time-field">
-                  <label for="cfg_c2_in">Báo In</label>
-                  <input type="time" id="cfg_c2_in" onchange="updateShiftTimeConfig()">
-                </div>
-                <div class="time-field">
-                  <label for="cfg_c2_out">Báo Out</label>
-                  <input type="time" id="cfg_c2_out" onchange="updateShiftTimeConfig()">
-                </div>
-              </div>
-              <div class="prep-row-box">
-                <span class="prep-row-label">Báo trước chuẩn bị:</span>
+              <h4>Ca 2</h4>
+              <div class="time-input-row"><span>Báo In:</span><input type="time" id="cfg_c2_in" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row"><span>Báo Out:</span><input type="time" id="cfg_c2_out" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row">
+                <span>Báo trước:</span>
                 <div class="prep-inputs">
                   <input type="number" min="0" max="12" id="cfg_c2_prep_h" onchange="updateShiftTimeConfig()"><small>giờ</small>
                   <input type="number" min="0" max="59" id="cfg_c2_prep_m" onchange="updateShiftTimeConfig()"><small>phút</small>
@@ -1321,7 +1199,7 @@
   </div>
 
   <script>
-    const DISPLAY_NAME = "Tuấn Tuấn";
+    const DISPLAY_NAME = "Thanh Tuấn";
 
     const WISH_SLOTS = [
       "Sáng sớm (05:00 - 08:59)",
@@ -2248,12 +2126,6 @@
       c2_in: '16:30', c2_out: '22:00', c2_prep_h: 0, c2_prep_m: 30
     }));
 
-    // Chỉ số tra cứu nhanh câu chúc theo khung giờ để tăng hiệu năng
-    const WISHES_BY_SLOT = WISH_SLOTS.reduce((acc, slot) => {
-      acc[slot] = ALL_WISHES.filter(w => w.slot === slot);
-      return acc;
-    }, {});
-
     let monthWeeksList = [];
     let currentWeekIndex = 0;
     let selectedSyncWeeks = new Set();
@@ -2268,7 +2140,6 @@
     let activeWishItem = null;
     let lastGreetingSlot = null;
     let lastDateKey = "";
-    let lastDayBannerIdx = null;
     let weatherManuallySet = false;
 
     function getWishSlotByHour(hour) {
@@ -2288,34 +2159,30 @@
     }
 
     function applySevenDayBannerColor(dayOfWeek) {
-      if (lastDayBannerIdx === dayOfWeek) return;
       const banner = document.getElementById('greetingBanner');
       if (!banner) return;
       for (let i = 0; i <= 6; i++) {
         banner.classList.remove(`day-color-${i}`);
       }
       banner.classList.add(`day-color-${dayOfWeek}`);
-      lastDayBannerIdx = dayOfWeek;
     }
 
     function pickWishForCurrentSlot(excludeId = null, now = new Date()) {
       const slot = getWishSlotByHour(now.getHours());
-      const slotPoolAll = WISHES_BY_SLOT[slot] || [];
-      if (slotPoolAll.length === 0) return null;
-
       const recentIds = JSON.parse(sessionStorage.getItem('recent_wish_ids_v2') || '[]');
       const blockedIds = new Set([...recentIds, ...(excludeId ? [excludeId] : [])]);
 
-      let pool = slotPoolAll.filter(w => !blockedIds.has(w.id));
+      let pool = ALL_WISHES.filter(w => w.slot === slot && !blockedIds.has(w.id));
       if (pool.length === 0) {
-        pool = slotPoolAll.filter(w => w.id !== excludeId);
+        pool = ALL_WISHES.filter(w => w.slot === slot && w.id !== excludeId);
       }
       if (pool.length === 0) {
-        pool = slotPoolAll;
+        pool = ALL_WISHES.filter(w => w.slot === slot);
       }
 
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const keepCount = Math.min(18, Math.max(1, slotPoolAll.length - 1));
+      const slotIds = ALL_WISHES.filter(w => w.slot === slot).map(w => w.id);
+      const keepCount = Math.min(18, Math.max(1, slotIds.length - 1));
       const updatedRecent = [...recentIds.filter(id => id !== chosen.id), chosen.id].slice(-keepCount);
       sessionStorage.setItem('recent_wish_ids_v2', JSON.stringify(updatedRecent));
       return chosen;
@@ -2545,14 +2412,10 @@
       const j = journals.find(x => x.id === id);
       if (!j) return;
       const text = `📔 [NHẬT KÝ CA TRỰC - ${j.journalDate || ''}]\n📌 ${j.title}\n------------------\n${j.content}`;
-      navigator.clipboard?.writeText(text).catch(() => {});
+      navigator.clipboard.writeText(text);
     }
 
-    let activeTabView = 'shifts';
-
     function switchView(tab) {
-      if (activeTabView === tab) return;
-      activeTabView = tab;
       ['shifts', 'journal', 'issues', 'english', 'school'].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const btnEl = document.getElementById(`tabBtn-${t}`);
@@ -2567,6 +2430,7 @@
         }
       });
       if (tab === 'english') initEnglishTab();
+      updateGreetingHeader(false);
     }
 
     const daysOrder = [
@@ -2742,28 +2606,6 @@
       if (journalDateInput && !journalDateInput.value) journalDateInput.value = dateKey;
     }
 
-    function updatePrepPreviewBadges() {
-      const c1In = shiftTimes.c1_in || '05:10';
-      const c1H = shiftTimes.c1_prep_h || 0;
-      const c1M = shiftTimes.c1_prep_m || 0;
-      const p1El = document.getElementById('prep_preview_c1');
-      if (p1El) {
-        p1El.innerText = (c1H > 0 || c1M > 0)
-          ? `Chuẩn bị: ${getPrepTimeString(c1In, c1H, c1M)}`
-          : 'Không báo trước';
-      }
-
-      const c2In = shiftTimes.c2_in || '16:30';
-      const c2H = shiftTimes.c2_prep_h || 0;
-      const c2M = shiftTimes.c2_prep_m || 0;
-      const p2El = document.getElementById('prep_preview_c2');
-      if (p2El) {
-        p2El.innerText = (c2H > 0 || c2M > 0)
-          ? `Chuẩn bị: ${getPrepTimeString(c2In, c2H, c2M)}`
-          : 'Không báo trước';
-      }
-    }
-
     function loadShiftTimeConfigUI() {
       document.getElementById('cfg_c1_in').value = shiftTimes.c1_in || '05:10';
       document.getElementById('cfg_c1_out').value = shiftTimes.c1_out || '14:00';
@@ -2774,23 +2616,20 @@
       document.getElementById('cfg_c2_out').value = shiftTimes.c2_out || '22:00';
       document.getElementById('cfg_c2_prep_h').value = shiftTimes.c2_prep_h ?? 0;
       document.getElementById('cfg_c2_prep_m').value = shiftTimes.c2_prep_m ?? 30;
-
-      updatePrepPreviewBadges();
     }
 
     function updateShiftTimeConfig() {
-      shiftTimes.c1_in = document.getElementById('cfg_c1_in').value || '05:10';
-      shiftTimes.c1_out = document.getElementById('cfg_c1_out').value || '14:00';
-      shiftTimes.c1_prep_h = Math.max(0, Math.min(12, parseInt(document.getElementById('cfg_c1_prep_h').value || '0', 10)));
+      shiftTimes.c1_in = document.getElementById('cfg_c1_in').value;
+      shiftTimes.c1_out = document.getElementById('cfg_c1_out').value;
+      shiftTimes.c1_prep_h = Math.max(0, parseInt(document.getElementById('cfg_c1_prep_h').value || '0', 10));
       shiftTimes.c1_prep_m = Math.max(0, Math.min(59, parseInt(document.getElementById('cfg_c1_prep_m').value || '0', 10)));
 
-      shiftTimes.c2_in = document.getElementById('cfg_c2_in').value || '16:30';
-      shiftTimes.c2_out = document.getElementById('cfg_c2_out').value || '22:00';
-      shiftTimes.c2_prep_h = Math.max(0, Math.min(12, parseInt(document.getElementById('cfg_c2_prep_h').value || '0', 10)));
+      shiftTimes.c2_in = document.getElementById('cfg_c2_in').value;
+      shiftTimes.c2_out = document.getElementById('cfg_c2_out').value;
+      shiftTimes.c2_prep_h = Math.max(0, parseInt(document.getElementById('cfg_c2_prep_h').value || '0', 10));
       shiftTimes.c2_prep_m = Math.max(0, Math.min(59, parseInt(document.getElementById('cfg_c2_prep_m').value || '0', 10)));
 
       localStorage.setItem('camp_shift_times', JSON.stringify(shiftTimes));
-      updatePrepPreviewBadges();
     }
 
     function buildMonthWeeksList() {
@@ -3016,17 +2855,15 @@
         return formatLocalICSFromDate(dObj, 0);
       }
 
-      // 4 LỚP BÁO THỨC (THÔNG BÁO + CHUÔNG ÂM THANH)
+      // 4 LỚP BÁO THỨC (THÔNG BÁO + ÂM THANH)
       function buildFourLayerAlarms(labelText, uidPrefix) {
-        const safeDesc = escapeICS('🔔 CHUÔNG BÁO: ' + labelText);
+        const safeDesc = escapeICS('BÁO THỨC: ' + labelText);
         return [
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-L1-DISPLAY-AUDIO-0`,
+          `UID:${uidPrefix}-L1-DISPLAY-0`,
           'TRIGGER:PT0M',
           'ACTION:DISPLAY',
           `DESCRIPTION:${safeDesc}`,
-          'BEGIN:AUDIO',
-          'END:AUDIO',
           'END:VALARM',
           'BEGIN:VALARM',
           `UID:${uidPrefix}-L2-AUDIO-0`,
@@ -3042,15 +2879,13 @@
           'ACTION:AUDIO',
           'REPEAT:2',
           'DURATION:PT15S',
-          `SUMMARY:${escapeICS('🔔 CHUÔNG NHẮC LẦN 3 (+2 PHÚT): ' + labelText)}`,
+          `SUMMARY:${escapeICS('NHẮC LẦN 3 (+2 PHÚT): ' + labelText)}`,
           'END:VALARM',
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-L4-DISPLAY-AUDIO-5`,
+          `UID:${uidPrefix}-L4-DISPLAY-5`,
           'TRIGGER:PT5M',
           'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS('🔔 CHUÔNG NHẮC LẦN 4 (+5 PHÚT): ' + labelText)}`,
-          'BEGIN:AUDIO',
-          'END:AUDIO',
+          `DESCRIPTION:${escapeICS('NHẮC LẦN 4 (+5 PHÚT): ' + labelText)}`,
           'END:VALARM'
         ].join('\r\n');
       }
@@ -3082,7 +2917,7 @@
             count++;
             events.push([
               'BEGIN:VEVENT',
-              `UID:shift-off-${dateStr}-${dayKey}-${count}@tuantuan.shift`,
+              `UID:shift-off-${dateStr}-${dayKey}-${count}@thanhtuan.shift`,
               `DTSTAMP:${dtStamp}`,
               `DTSTART;VALUE=DATE:${dateStr}`,
               `DTEND;VALUE=DATE:${nextDateStr}`,
@@ -3113,7 +2948,7 @@
 
             events.push([
               'BEGIN:VEVENT',
-              `UID:${prepUid}@tuantuan.shift`,
+              `UID:${prepUid}@thanhtuan.shift`,
               `DTSTAMP:${dtStamp}`,
               `DTSTART;TZID=${tzName}:${prepStartLocal}`,
               `DTEND;TZID=${tzName}:${prepEndLocal}`,
@@ -3139,7 +2974,7 @@
           const inUid = `shift-in-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:${inUid}@tuantuan.shift`,
+            `UID:${inUid}@thanhtuan.shift`,
             `DTSTAMP:${dtStamp}`,
             `DTSTART;TZID=${tzName}:${inLocal}`,
             `DTEND;TZID=${tzName}:${outLocal}`,
@@ -3157,7 +2992,7 @@
           const outUid = `shift-out-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:${outUid}@tuantuan.shift`,
+            `UID:${outUid}@thanhtuan.shift`,
             `DTSTAMP:${dtStamp}`,
             `DTSTART;TZID=${tzName}:${outLocal}`,
             `DTEND;TZID=${tzName}:${outEndLocal}`,
@@ -3176,7 +3011,7 @@
 
       const icsHeader = [
         'BEGIN:VCALENDAR',
-        'PRODID:-//TuanTuan//AlarmShift4Layers//VI',
+        'PRODID:-//ThanhTuan//AlarmShift4Layers//VI',
         'VERSION:2.0',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
@@ -3186,14 +3021,12 @@
 
       const icsContent = `${icsHeader}\r\n${events.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
+      link.href = window.URL.createObjectURL(blob);
       link.setAttribute('download', 'lich_ca_truc.ics');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      setTimeout(() => window.URL.revokeObjectURL(url), 1000);
     }
 
     function saveIssue() {
@@ -3268,7 +3101,7 @@
       const i = issues.find(x => x.id === id);
       if (!i) return;
       const text = `⚡ [VIỆC CẦN LÀM - ${i.priority.toUpperCase()}]\n📌 ${i.title}\n⏰ ${i.createdAt}\n------------------\n${i.content}`;
-      navigator.clipboard?.writeText(text).catch(() => {});
+      navigator.clipboard.writeText(text);
     }
 
     function updateDashboard() {
@@ -3282,7 +3115,7 @@
 
     async function requestWakeLock() {
       try {
-        if ('wakeLock' in navigator && (!wakeLock || wakeLock.released)) {
+        if ('wakeLock' in navigator) {
           wakeLock = await navigator.wakeLock.request('screen');
         }
       } catch (_) {}
@@ -3302,7 +3135,7 @@
         audioCtx = new Ctx();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        audioCtx.resume();
       }
       requestWakeLock();
     }
@@ -3506,13 +3339,9 @@
       if (monthWeeksList.length > 0) {
         const todayTime = now.getTime();
         let activeWIdx = 0;
-        for (let idx = 0; idx < monthWeeksList.length; idx++) {
-          const w = monthWeeksList[idx];
-          if (todayTime >= w.monday.getTime() && todayTime <= w.sunday.getTime()) {
-            activeWIdx = idx;
-            break;
-          }
-        }
+        monthWeeksList.forEach((w, idx) => {
+          if (todayTime >= w.monday.getTime() && todayTime <= w.sunday.getTime()) activeWIdx = idx;
+        });
         const shiftsData = getShiftsForWeekIndex(activeWIdx);
         todayShift = shiftsData[dayKey] || 'off';
       }
@@ -3553,14 +3382,12 @@
         }
       }
 
-      for (let idx = 0; idx < journals.length; idx++) {
-        const j = journals[idx];
+      journals.forEach(j => {
         if (!j.done && j.reminderTime === currentTime) {
           lastTriggeredMinute = minuteKey;
           startContinuousAlarm(`⏰ NHẬT KÝ: ${j.title.toUpperCase()}`);
-          return;
         }
-      }
+      });
     }
 
     setInterval(checkScheduler, 1000);
