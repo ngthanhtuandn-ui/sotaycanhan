@@ -84,7 +84,7 @@
 
     .header-btns {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -93,9 +93,9 @@
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: white;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       cursor: pointer;
       font-weight: 700;
       backdrop-filter: blur(6px);
@@ -125,18 +125,26 @@
       padding: 12px;
     }
 
+    /* Banner 7 ngày 7 màu */
     .greeting-banner {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      border: 1px solid #b7efd0;
       border-radius: 20px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(27, 86, 115, 0.06);
+      box-shadow: 0 8px 24px rgba(27, 86, 115, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
+
+    .greeting-banner.day-color-0 { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 1.5px solid #fda4af; }
+    .greeting-banner.day-color-1 { background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%); border: 1.5px solid #facc15; }
+    .greeting-banner.day-color-2 { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fdba74; }
+    .greeting-banner.day-color-3 { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1.5px solid #86efac; }
+    .greeting-banner.day-color-4 { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1.5px solid #7dd3fc; }
+    .greeting-banner.day-color-5 { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 1.5px solid #c4b5fd; }
+    .greeting-banner.day-color-6 { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border: 1.5px solid #f9a8d4; }
 
     .greeting-info {
       display: flex;
@@ -487,6 +495,31 @@
     }
     .en-hero h3 { font-size: 1rem; font-weight: 800; }
 
+    .en-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .en-mode-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .en-mode-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+    }
+
     .en-topic-pills {
       display: flex;
       gap: 6px;
@@ -561,6 +594,7 @@
       gap: 10px;
     }
     .en-phrase { font-size: 0.88rem; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .en-ipa { font-size: 0.74rem; color: #64748b; font-style: italic; margin-bottom: 2px; }
     .en-meaning { font-size: 0.8rem; color: #047857; font-weight: 700; }
     .en-speak-btn {
       background: #e0f2fe;
@@ -572,6 +606,39 @@
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .en-translate-box, .en-quiz-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .en-quiz-q { font-size: 0.92rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
+    .en-quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+    .en-quiz-opt {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .en-quiz-opt.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .en-quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .en-btn-green {
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .week-table-card {
@@ -786,12 +853,15 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       font-size: 0.72rem;
       color: #334155;
     }
-    .time-input-row span { width: 50px; font-weight: 700; }
-    .time-input-row input { padding: 4px 6px; font-size: 0.75rem; border-radius: 6px; }
+    .time-input-row > span { width: 64px; font-weight: 700; flex-shrink: 0; }
+    .time-input-row input[type="time"] { padding: 4px 6px; font-size: 0.75rem; border-radius: 6px; }
+    .prep-inputs { display: flex; gap: 4px; align-items: center; flex: 1; }
+    .prep-inputs input { width: 52px; text-align: center; padding: 4px; font-size: 0.75rem; border-radius: 6px; }
+    .prep-inputs small { font-size: 0.68rem; font-weight: 700; color: #475569; }
 
     .table-scroll-wrap {
       width: 100%;
@@ -852,28 +922,13 @@
     }
     .lesson-row-item { display: flex; align-items: center; padding: 4px 0; font-size: 0.85rem; color: #1e293b; }
 
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.94);
-      color: white;
-      padding: 10px 20px;
-      border-radius: 24px;
-      font-size: 0.84rem;
-      display: none;
-      z-index: 1000;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      text-align: center;
-      max-width: 90%;
-    }
-
     @media (max-width: 600px) {
       header h1 { font-size: 0.88rem; }
-      .header-btns button { padding: 6px 7px; font-size: 0.68rem; }
+      .header-btns button { padding: 6px 8px; font-size: 0.7rem; }
       .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .en-mode-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .day-shift-select { font-size: 0.68rem; padding: 3px 0; }
+      .shift-config-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -886,16 +941,13 @@
     <div class="header-btns">
       <button onclick="enableSoundTest()">🔊 Thử Chuông</button>
       <button id="btnNotiStatus" onclick="toggleNotificationSetting()">🔔 Bật Báo</button>
-      <button onclick="exportData()">Sao Lưu</button>
-      <button onclick="document.getElementById('importFile').click()">Nhập</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
     </div>
   </header>
 
   <div class="container">
-    <div class="greeting-banner">
+    <div class="greeting-banner day-color-3" id="greetingBanner">
       <div class="greeting-info" onclick="cycleGreetingText()" title="Chạm để đổi câu chúc theo khung giờ">
-        <div class="greeting-title" id="greetingUser">Chào buổi sáng, Tuấn Tuấn! ☀️</div>
+        <div class="greeting-title" id="greetingUser">Chào buổi sáng, Thanh Tuấn! ☀️</div>
         <div class="greeting-quote" id="greetingMessage">Đang tải câu chúc...</div>
         <div class="greeting-text-sub" id="greetingDateLabel">Đang tải ngày...</div>
         <div class="weather-status-text" id="weatherStatusLabel">Đang nhận diện thời tiết...</div>
@@ -959,17 +1011,31 @@
         </div>
 
         <div class="shift-settings-box">
-          <div class="shift-settings-title">⚙️ Cài đặt giờ</div>
+          <div class="shift-settings-title">⚙️ Cài đặt giờ & báo trước chuẩn bị đi làm</div>
           <div class="shift-config-grid">
             <div class="shift-config-card ca1-theme">
               <h4>Ca 1</h4>
               <div class="time-input-row"><span>Báo In:</span><input type="time" id="cfg_c1_in" onchange="updateShiftTimeConfig()"></div>
               <div class="time-input-row"><span>Báo Out:</span><input type="time" id="cfg_c1_out" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row">
+                <span>Báo trước:</span>
+                <div class="prep-inputs">
+                  <input type="number" min="0" max="12" id="cfg_c1_prep_h" onchange="updateShiftTimeConfig()"><small>giờ</small>
+                  <input type="number" min="0" max="59" id="cfg_c1_prep_m" onchange="updateShiftTimeConfig()"><small>phút</small>
+                </div>
+              </div>
             </div>
             <div class="shift-config-card ca2-theme">
               <h4>Ca 2</h4>
               <div class="time-input-row"><span>Báo In:</span><input type="time" id="cfg_c2_in" onchange="updateShiftTimeConfig()"></div>
               <div class="time-input-row"><span>Báo Out:</span><input type="time" id="cfg_c2_out" onchange="updateShiftTimeConfig()"></div>
+              <div class="time-input-row">
+                <span>Báo trước:</span>
+                <div class="prep-inputs">
+                  <input type="number" min="0" max="12" id="cfg_c2_prep_h" onchange="updateShiftTimeConfig()"><small>giờ</small>
+                  <input type="number" min="0" max="59" id="cfg_c2_prep_m" onchange="updateShiftTimeConfig()"><small>phút</small>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1057,25 +1123,36 @@
     <div id="view-english" style="display:none;">
       <div class="card-box">
         <div class="en-hero">
-          <h3>🇬🇧 Tiếng Anh Mỗi Ngày</h3>
+          <h3>🇬🇧 Tiếng Anh Mỗi Ngày (Từ Vựng · Câu Giao Tiếp · Dịch Câu · Bài Test)</h3>
+        </div>
+
+        <div class="en-mode-bar">
+          <button class="en-mode-btn active" id="enMode-sentences" onclick="selectEnglishMode('sentences')">💬 Câu giao tiếp</button>
+          <button class="en-mode-btn" id="enMode-vocab" onclick="selectEnglishMode('vocab')">📚 Từ vựng</button>
+          <button class="en-mode-btn" id="enMode-translate" onclick="selectEnglishMode('translate')">🔄 Dịch câu</button>
+          <button class="en-mode-btn" id="enMode-quiz" onclick="selectEnglishMode('quiz')">📝 Bài test</button>
         </div>
 
         <div class="en-topic-pills" id="enTopicPills"></div>
 
-        <div class="form-group" style="margin-bottom:8px;">
+        <div id="enSearchWrap" class="form-group" style="margin-bottom:8px;">
           <input type="text" id="enSearchInput" placeholder="🔍 Tìm từ/câu tiếng Anh hoặc nghĩa tiếng Việt..." oninput="onEnglishFilterChange()">
         </div>
 
-        <div class="en-toolbar">
-          <span class="en-count-badge" id="enCountBadge">0 câu</span>
-          <div class="en-page-btns">
-            <button class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
-            <span id="enPageInfo" style="font-size:0.75rem; font-weight:800; color:#334155;">1/1</span>
-            <button class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
+        <div id="enListSection">
+          <div class="en-toolbar">
+            <span class="en-count-badge" id="enCountBadge">0 mục</span>
+            <div class="en-page-btns">
+              <button class="en-page-btn" id="enPrevBtn" onclick="changeEnglishPage(-1)">◀ Trước</button>
+              <span id="enPageInfo" style="font-size:0.75rem; font-weight:800; color:#334155;">1/1</span>
+              <button class="en-page-btn" id="enNextBtn" onclick="changeEnglishPage(1)">Sau ▶</button>
+            </div>
           </div>
+          <div id="enListContainer"></div>
         </div>
 
-        <div id="enListContainer"></div>
+        <div id="enTranslateSection" style="display:none;"></div>
+        <div id="enQuizSection" style="display:none;"></div>
       </div>
     </div>
 
@@ -1121,9 +1198,9 @@
     </div>
   </div>
 
-  <div id="toast">Thông báo</div>
-
   <script>
+    const DISPLAY_NAME = "Thanh Tuấn";
+
     const WISH_SLOTS = [
       "Sáng sớm (05:00 - 08:59)",
       "Trưa (09:00 - 13:59)",
@@ -1397,7 +1474,7 @@
     const ALL_WISHES = [...BASE_WISHES, ...EXTRA_200_WISHES];
 
     // =========================================================================
-    // KHO TIẾNG ANH MỖI NGÀY (ĐỦ 200 CÂU CHO MỖI MẢNG)
+    // KHO TIẾNG ANH MỖI NGÀY: CÂU GIAO TIẾP + TỪ VỰNG + DỊCH CÂU + BÀI TEST
     // =========================================================================
     const ENGLISH_CATEGORIES = [
       "Chào hỏi",
@@ -1412,7 +1489,8 @@
     ];
 
     function buildEnglishDataset() {
-      const data = {};
+      const sentencesData = {};
+      const vocabData = {};
 
       const seeds = {
         "Chào hỏi": [
@@ -1615,61 +1693,238 @@
         ]
       };
 
+      const vocabSeeds = {
+        "Chào hỏi": [
+          ["Greeting", "/ˈɡriː.tɪŋ/", "Lời chào hỏi"],
+          ["Acquaintance", "/əˈkweɪn.təns/", "Người quen"],
+          ["Polite", "/pəˈlaɪt/", "Lịch sự"],
+          ["Friendly", "/ˈfrend.li/", "Thân thiện"],
+          ["Arrive", "/əˈraɪv/", "Đến nơi"],
+          ["Depart", "/dɪˈpɑːt/", "Khởi hành"],
+          ["Welcome", "/ˈwel.kəm/", "Chào mừng"],
+          ["Farewell", "/ˌfeəˈwel/", "Lời tạm biệt"],
+          ["Sincere", "/sɪnˈsɪər/", "Chân thành"],
+          ["Conversation", "/ˌkɒn.vəˈseɪ.ʃən/", "Cuộc trò chuyện"]
+        ],
+        "Cuộc sống hằng ngày": [
+          ["Schedule", "/ˈʃed.juːl/", "Lịch trình"],
+          ["Routine", "/ruːˈtiːn/", "Thói quen hằng ngày"],
+          ["Task", "/tɑːsk/", "Nhiệm vụ / công việc"],
+          ["Laundry", "/ˈlɔːn.dri/", "Việc giặt giũ"],
+          ["Commute", "/kəˈmjuːt/", "Đi lại làm việc"],
+          ["Errand", "/ˈer.ənd/", "Việc vặt"],
+          ["Alarm", "/əˈlɑːm/", "Báo thức"],
+          ["Breakfast", "/ˈbrek.fəst/", "Bữa sáng"],
+          ["Prepare", "/prɪˈpeər/", "Chuẩn bị"],
+          ["Organize", "/ˈɔː.ɡə.naɪz/", "Sắp xếp gọn gàng"]
+        ],
+        "Hỏi đường": [
+          ["Intersection", "/ˌɪn.təˈsek.ʃən/", "Ngã tư / giao lộ"],
+          ["Roundabout", "/ˈraʊn.də.baʊt/", "Vòng xoay"],
+          ["Crosswalk", "/ˈkrɒs.wɔːk/", "Vạch sang đường"],
+          ["Opposite", "/ˈɒp.ə.zɪt/", "Đối diện"],
+          ["Direction", "/daɪˈrek.ʃən/", "Phương hướng / chỉ dẫn"],
+          ["Distance", "/ˈdɪs.təns/", "Khoảng cách"],
+          ["Landmark", "/ˈlænd.mɑːk/", "Địa danh / mốc nhận diện"],
+          ["Pedestrian", "/pəˈdes.tri.ən/", "Người đi bộ"],
+          ["Corner", "/ˈkɔː.nər/", "Góc đường"],
+          ["Navigate", "/ˈnæv.ɪ.ɡeɪt/", "Định hướng / tìm đường"]
+        ],
+        "Thời tiết": [
+          ["Forecast", "/ˈfɔː.kɑːst/", "Dự báo"],
+          ["Breeze", "/briːz/", "Gió nhẹ"],
+          ["Humidity", "/hjuːˈmɪd.ə.ti/", "Độ ẩm"],
+          ["Shower", "/ˈʃaʊ.ər/", "Mưa rào"],
+          ["Temperature", "/ˈtem.prə.tʃər/", "Nhiệt độ"],
+          ["Cloudy", "/ˈklaʊ.di/", "Nhiều mây"],
+          ["Sunshine", "/ˈsʌn.ʃaɪn/", "Ánh nắng"],
+          ["Thunderstorm", "/ˈθʌn.də.stɔːm/", "Giông bão"],
+          ["Chilly", "/ˈtʃɪl.i/", "Se lạnh"],
+          ["Umbrella", "/ʌmˈbrel.ə/", "Ô / dù"]
+        ],
+        "Hỏi thăm sức khỏe": [
+          ["Symptom", "/ˈsɪmp.təm/", "Triệu chứng"],
+          ["Hydrate", "/haɪˈdreɪt/", "Bù nước"],
+          ["Exhausted", "/ɪɡˈzɔː.stɪd/", "Kiệt sức"],
+          ["Recover", "/rɪˈkʌv.ər/", "Bình phục"],
+          ["Appetite", "/ˈæp.ə.taɪt/", "Sự ngon miệng"],
+          ["Relaxation", "/ˌriː.lækˈseɪ.ʃən/", "Sự thư giãn"],
+          ["Stamina", "/ˈstæm.ɪ.nə/", "Sức bền"],
+          ["Headache", "/ˈhed.eɪk/", "Đau đầu"],
+          ["Immunity", "/ɪˈmjuː.nə.ti/", "Sức đề kháng"],
+          ["Wellness", "/ˈwel.nəs/", "Sự khỏe mạnh"]
+        ],
+        "Mua bán": [
+          ["Discount", "/ˈdɪs.kaʊnt/", "Giảm giá"],
+          ["Receipt", "/rɪˈsiːt/", "Hóa đơn"],
+          ["Budget", "/ˈbʌdʒ.ɪt/", "Ngân sách"],
+          ["Warranty", "/ˈwɒr.ən.ti/", "Bảo hành"],
+          ["Exchange", "/ɪksˈtʃeɪndʒ/", "Đổi hàng"],
+          ["Refund", "/ˈriː.fʌnd/", "Hoàn tiền"],
+          ["Bargain", "/ˈbɑː.ɡɪn/", "Mặc cả / món hời"],
+          ["Quality", "/ˈkwɒl.ə.ti/", "Chất lượng"],
+          ["Total", "/ˈtəʊ.təl/", "Tổng cộng"],
+          ["Customer", "/ˈkʌs.tə.mər/", "Khách hàng"]
+        ],
+        "Y tế": [
+          ["Prescription", "/prɪˈskrɪp.ʃən/", "Đơn thuốc"],
+          ["Allergy", "/ˈæl.ə.dʒi/", "Dị ứng"],
+          ["Dosage", "/ˈdəʊ.sɪdʒ/", "Liều lượng"],
+          ["Clinic", "/ˈklɪn.ɪk/", "Phòng khám"],
+          ["Pharmacy", "/ˈfɑː.mə.si/", "Nhà thuốc"],
+          ["Fever", "/ˈfiː.vər/", "Sốt"],
+          ["Injury", "/ˈɪn.dʒər.i/", "Chấn thương"],
+          ["Checkup", "/ˈtʃek.ʌp/", "Khám tổng quát"],
+          ["Bandage", "/ˈbæn.dɪdʒ/", "Băng gạc"],
+          ["Patient", "/ˈpeɪ.ʃənt/", "Bệnh nhân"]
+        ],
+        "Du lịch": [
+          ["Itinerary", "/aɪˈtɪn.ər.ər.i/", "Lịch trình chuyến đi"],
+          ["Luggage", "/ˈlʌɡ.ɪdʒ/", "Hành lý"],
+          ["Reservation", "/ˌrez.əˈveɪ.ʃən/", "Đặt chỗ"],
+          ["Destination", "/ˌdes.tɪˈneɪ.ʃən/", "Điểm đến"],
+          ["Souvenir", "/ˌsuː.vənˈɪər/", "Quà lưu niệm"],
+          ["Specialty", "/ˈspeʃ.əl.ti/", "Đặc sản"],
+          ["Passport", "/ˈpɑː.spɔːt/", "Hộ chiếu"],
+          ["Scenery", "/ˈsiː.nər.i/", "Phong cảnh"],
+          ["Check-in", "/ˈtʃek.ɪn/", "Nhận phòng / làm thủ tục"],
+          ["Sightseeing", "/ˈsaɪtˌsiː.ɪŋ/", "Ngắm cảnh"]
+        ],
+        "Thành ngữ hằng ngày": [
+          ["Idiom", "/ˈɪd.i.əm/", "Thành ngữ"],
+          ["Proverb", "/ˈprɒv.ɜːb/", "Tục ngữ / châm ngôn"],
+          ["Metaphor", "/ˈmet.ə.fər/", "Ẩn dụ"],
+          ["Phrase", "/freɪz/", "Cụm từ"],
+          ["Meaning", "/ˈmiː.nɪŋ/", "Ý nghĩa"],
+          ["Context", "/ˈkɒn.tekst/", "Ngữ cảnh"],
+          ["Expression", "/ɪkˈspreʃ.ən/", "Cách diễn đạt"],
+          ["Figurative", "/ˈfɪɡ.ər.ə.tɪv/", "Nghĩa bóng"],
+          ["Literal", "/ˈlɪt.ər.əl/", "Nghĩa đen"],
+          ["Fluency", "/ˈfluː.ən.si/", "Sự lưu loát"]
+        ]
+      };
+
       const suffixes = [
         ["", ""],
-        [" Today.", " Hôm nay nhé."],
-        [" Please.", " Làm ơn nhé."],
-        [" Right now.", " Ngay lúc này."],
-        [" For sure.", " Chắc chắn rồi."],
-        [" Anytime.", " Lúc nào cũng được."],
-        [" Together.", " Cùng nhau nhé."],
-        [" Gently.", " Nhẹ nhàng nhé."],
-        [" Carefully.", " Cẩn thận nhé."],
-        [" Naturally.", " Tự nhiên thôi."]
+        [" today", " hôm nay"],
+        [" right now", " ngay lúc này"],
+        [" together", " cùng nhau"],
+        [" carefully", " cẩn thận"]
       ];
 
       ENGLISH_CATEGORIES.forEach(cat => {
-        const list = [];
+        const sentList = [];
         const baseArr = seeds[cat];
-        // 20 câu gốc * 10 vòng biến thể = đủ 200 câu mỗi mảng
         for (let i = 0; i < 200; i++) {
           const [en, vi] = baseArr[i % baseArr.length];
           const round = Math.floor(i / baseArr.length);
           const [sEn, sVi] = suffixes[round % suffixes.length];
 
-          const finalEn = round === 0 ? en : en.replace(/[.!?]+$/, "") + sEn;
-          const finalVi = round === 0 ? vi : vi.replace(/[.!?]+$/, "") + sVi;
+          if (round === 0) {
+            sentList.push({ id: `${cat}-s-${i + 1}`, en, vi });
+          } else {
+            const punctMatch = en.match(/([.!?]+)$/);
+            const punct = punctMatch ? punctMatch[1] : ".";
+            const cleanEn = en.replace(/[.!?]+$/, "");
+            const cleanVi = vi.replace(/[.!?]+$/, "");
+            sentList.push({
+              id: `${cat}-s-${i + 1}`,
+              en: `${cleanEn}${sEn}${punct}`,
+              vi: `${cleanVi}${sVi}${punct}`
+            });
+          }
+        }
+        sentencesData[cat] = sentList;
 
-          list.push({
-            id: `${cat}-${i + 1}`,
-            en: finalEn,
-            vi: finalVi
+        const vList = [];
+        const vBase = vocabSeeds[cat];
+        for (let i = 0; i < 100; i++) {
+          const [word, ipa, meaning] = vBase[i % vBase.length];
+          const extraIdx = Math.floor(i / vBase.length);
+          vList.push({
+            id: `${cat}-v-${i + 1}`,
+            en: extraIdx === 0 ? word : `${word} (${extraIdx + 1})`,
+            ipa,
+            vi: meaning
           });
         }
-        data[cat] = list;
+        vocabData[cat] = vList;
       });
 
-      return data;
+      return { sentencesData, vocabData };
     }
 
-    const ENGLISH_DATA = buildEnglishDataset();
+    const { sentencesData: EN_SENTENCES, vocabData: EN_VOCAB } = buildEnglishDataset();
     let currentEnCategory = ENGLISH_CATEGORIES[0];
+    let currentEnMode = 'sentences';
     let currentEnPage = 1;
     const EN_PAGE_SIZE = 20;
+    let currentTranslateIdx = 0;
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function selectEnglishMode(mode) {
+      currentEnMode = mode;
+      currentEnPage = 1;
+      ['sentences', 'vocab', 'translate', 'quiz'].forEach(m => {
+        const btn = document.getElementById(`enMode-${m}`);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+
+      const listSec = document.getElementById('enListSection');
+      const transSec = document.getElementById('enTranslateSection');
+      const quizSec = document.getElementById('enQuizSection');
+      const searchWrap = document.getElementById('enSearchWrap');
+
+      if (mode === 'sentences' || mode === 'vocab') {
+        if (listSec) listSec.style.display = 'block';
+        if (searchWrap) searchWrap.style.display = 'block';
+        if (transSec) transSec.style.display = 'none';
+        if (quizSec) quizSec.style.display = 'none';
+        renderEnglishList();
+      } else if (mode === 'translate') {
+        if (listSec) listSec.style.display = 'none';
+        if (searchWrap) searchWrap.style.display = 'none';
+        if (transSec) transSec.style.display = 'block';
+        if (quizSec) quizSec.style.display = 'none';
+        currentTranslateIdx = 0;
+        renderTranslatePractice();
+      } else {
+        if (listSec) listSec.style.display = 'none';
+        if (searchWrap) searchWrap.style.display = 'none';
+        if (transSec) transSec.style.display = 'none';
+        if (quizSec) quizSec.style.display = 'block';
+        currentQuizIdx = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        renderQuizPractice();
+      }
+    }
 
     function initEnglishTab() {
       const pillsEl = document.getElementById('enTopicPills');
       if (!pillsEl) return;
       pillsEl.innerHTML = ENGLISH_CATEGORIES.map(cat => {
         const activeClass = cat === currentEnCategory ? 'active' : '';
-        return `<button class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${cat.replace(/'/g, "\\'")}')">${cat} (${ENGLISH_DATA[cat].length})</button>`;
+        return `<button class="en-topic-btn ${activeClass}" onclick="selectEnglishCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`;
       }).join('');
-      renderEnglishList();
+
+      if (currentEnMode === 'sentences' || currentEnMode === 'vocab') {
+        renderEnglishList();
+      } else if (currentEnMode === 'translate') {
+        renderTranslatePractice();
+      } else {
+        renderQuizPractice();
+      }
     }
 
     function selectEnglishCategory(cat) {
       currentEnCategory = cat;
       currentEnPage = 1;
+      currentTranslateIdx = 0;
+      currentQuizIdx = 0;
+      quizAnswered = false;
       initEnglishTab();
     }
 
@@ -1683,13 +1938,20 @@
       renderEnglishList();
     }
 
+    function getActiveEnglishPool() {
+      return currentEnMode === 'vocab'
+        ? (EN_VOCAB[currentEnCategory] || [])
+        : (EN_SENTENCES[currentEnCategory] || []);
+    }
+
     function getFilteredEnglishItems() {
       const kw = (document.getElementById('enSearchInput')?.value || '').trim().toLowerCase();
-      const arr = ENGLISH_DATA[currentEnCategory] || [];
+      const arr = getActiveEnglishPool();
       if (!kw) return arr;
       return arr.filter(item =>
         item.en.toLowerCase().includes(kw) ||
-        item.vi.toLowerCase().includes(kw)
+        item.vi.toLowerCase().includes(kw) ||
+        (item.ipa && item.ipa.toLowerCase().includes(kw))
       );
     }
 
@@ -1707,26 +1969,139 @@
 
       const start = (currentEnPage - 1) * EN_PAGE_SIZE;
       const slice = filtered.slice(start, start + EN_PAGE_SIZE);
+      const modeLabel = currentEnMode === 'vocab' ? 'Từ vựng' : 'Câu giao tiếp';
 
-      if (badge) badge.innerText = `${currentEnCategory}: ${filtered.length} câu`;
+      if (badge) badge.innerText = `${currentEnCategory} · ${modeLabel}: ${filtered.length} mục`;
       if (pageInfo) pageInfo.innerText = `Trang ${currentEnPage}/${totalPages}`;
       if (prevBtn) prevBtn.disabled = currentEnPage <= 1;
       if (nextBtn) nextBtn.disabled = currentEnPage >= totalPages;
 
       if (slice.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:0.84rem;">Không tìm thấy câu phù hợp.</div>`;
+        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:0.84rem;">Không tìm thấy nội dung phù hợp.</div>`;
         return;
       }
 
-      container.innerHTML = slice.map(item => `
-        <div class="en-item-card">
-          <div>
-            <div class="en-phrase">${escapeHtml(item.en)}</div>
-            <div class="en-meaning">${escapeHtml(item.vi)}</div>
+      container.innerHTML = slice.map(item => {
+        const cleanSpeak = item.en.replace(/\s*\(\d+\)$/, '');
+        return `
+          <div class="en-item-card">
+            <div>
+              <div class="en-phrase">${escapeHtml(item.en)}</div>
+              ${item.ipa ? `<div class="en-ipa">${escapeHtml(item.ipa)}</div>` : ''}
+              <div class="en-meaning">${escapeHtml(item.vi)}</div>
+            </div>
+            <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(cleanSpeak).replace(/'/g, "\\'")}')">🔊 Đọc</button>
           </div>
-          <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(item.en).replace(/'/g, "\\'")}')">🔊 Đọc</button>
+        `;
+      }).join('');
+    }
+
+    function renderTranslatePractice() {
+      const sec = document.getElementById('enTranslateSection');
+      if (!sec) return;
+      const pool = EN_SENTENCES[currentEnCategory] || [];
+      if (pool.length === 0) return;
+      const item = pool[currentTranslateIdx % pool.length];
+
+      sec.innerHTML = `
+        <div class="en-translate-box">
+          <div style="font-size:0.75rem; font-weight:800; color:#0f766e; margin-bottom:6px;">
+            🔄 Luyện dịch câu · ${escapeHtml(currentEnCategory)} (${(currentTranslateIdx % pool.length) + 1}/${pool.length})
+          </div>
+          <div style="font-size:0.95rem; font-weight:800; color:#0f172a; margin-bottom:8px;">
+            Nghĩa tiếng Việt: "${escapeHtml(item.vi)}"
+          </div>
+          <div class="form-group">
+            <input type="text" id="enUserTranslateInput" placeholder="Nhập bản dịch tiếng Anh của bạn...">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="en-btn-green" onclick="checkTranslateAnswer()">✔ Kiểm tra đáp án</button>
+            <button class="en-speak-btn" onclick="speakEnglish('${escapeHtml(item.en).replace(/'/g, "\\'")}')">🔊 Nghe mẫu</button>
+            <button class="en-page-btn" onclick="nextTranslateQuestion()">Câu tiếp ▶</button>
+          </div>
+          <div id="enTranslateResult" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></div>
         </div>
-      `).join('');
+      `;
+    }
+
+    function checkTranslateAnswer() {
+      const pool = EN_SENTENCES[currentEnCategory] || [];
+      const item = pool[currentTranslateIdx % pool.length];
+      const userVal = (document.getElementById('enUserTranslateInput')?.value || '').trim().toLowerCase().replace(/[.!?]+$/g, '');
+      const targetVal = item.en.toLowerCase().replace(/[.!?]+$/g, '');
+      const resEl = document.getElementById('enTranslateResult');
+      if (!resEl) return;
+
+      const isMatch = userVal.length > 0 && (userVal === targetVal || (targetVal.includes(userVal) && userVal.length >= 6));
+      resEl.innerHTML = `
+        <div style="color:${isMatch ? '#15803d' : '#0369a1'};">
+          ${isMatch ? '🎉 Rất chính xác!' : '💡 Đáp án chuẩn:'} <u>${escapeHtml(item.en)}</u>
+        </div>
+      `;
+    }
+
+    function nextTranslateQuestion() {
+      const pool = EN_SENTENCES[currentEnCategory] || [];
+      currentTranslateIdx = (currentTranslateIdx + 1) % Math.max(1, pool.length);
+      renderTranslatePractice();
+    }
+
+    function renderQuizPractice() {
+      const sec = document.getElementById('enQuizSection');
+      if (!sec) return;
+      const pool = EN_SENTENCES[currentEnCategory] || [];
+      if (pool.length < 4) return;
+
+      const qItem = pool[currentQuizIdx % pool.length];
+      const options = [qItem.vi];
+      let step = 1;
+      while (options.length < 4 && step < pool.length) {
+        const cand = pool[(currentQuizIdx + step * 7) % pool.length].vi;
+        if (!options.includes(cand)) options.push(cand);
+        step++;
+      }
+      const sortedOpts = [...options].sort((a, b) => a.localeCompare(b));
+
+      sec.innerHTML = `
+        <div class="en-quiz-card">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:800; color:#0f766e; margin-bottom:6px;">
+            <span>📝 Bài test · ${escapeHtml(currentEnCategory)}</span>
+            <span>Điểm: ${quizScore}</span>
+          </div>
+          <div class="en-quiz-q">"${escapeHtml(qItem.en)}" có nghĩa là gì?</div>
+          <div class="en-quiz-opts">
+            ${sortedOpts.map(opt => `
+              <button class="en-quiz-opt" onclick="answerQuizOption(this, '${escapeHtml(opt).replace(/'/g, "\\'")}', '${escapeHtml(qItem.vi).replace(/'/g, "\\'")}')">
+                ${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button class="en-btn-green" onclick="nextQuizQuestion()">Câu hỏi tiếp theo ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuizOption(btn, chosen, correct) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.en-quiz-opt').forEach(el => {
+          if (el.textContent.trim() === correct) el.classList.add('correct');
+        });
+      }
+    }
+
+    function nextQuizQuestion() {
+      const pool = EN_SENTENCES[currentEnCategory] || [];
+      currentQuizIdx = (currentQuizIdx + 1) % Math.max(1, pool.length);
+      quizAnswered = false;
+      renderQuizPractice();
     }
 
     function speakEnglish(text) {
@@ -1737,10 +2112,8 @@
           utter.lang = 'en-US';
           utter.rate = 0.95;
           window.speechSynthesis.speak(utter);
-          return;
         } catch (_) {}
       }
-      showToast(text);
     }
 
     // =========================================================================
@@ -1749,7 +2122,8 @@
     let journals = JSON.parse(localStorage.getItem('camp_journals_v1') || localStorage.getItem('camp_reports_v2') || '[]');
     let issues = JSON.parse(localStorage.getItem('camp_issues_v2') || '[]');
     let shiftTimes = JSON.parse(localStorage.getItem('camp_shift_times') || JSON.stringify({
-      c1_in: '05:10', c1_out: '14:00', c2_in: '16:30', c2_out: '22:00'
+      c1_in: '05:10', c1_out: '14:00', c1_prep_h: 0, c1_prep_m: 30,
+      c2_in: '16:30', c2_out: '22:00', c2_prep_h: 0, c2_prep_m: 30
     }));
 
     let monthWeeksList = [];
@@ -1777,11 +2151,20 @@
     }
 
     function getGreetingHeadingByHour(hour) {
-      if (hour >= 5 && hour <= 8) return "Chào buổi sáng, Tuấn Tuấn! ☀️";
-      if (hour >= 9 && hour <= 13) return "Chúc buổi trưa năng lượng, Tuấn Tuấn! 🌤️";
-      if (hour >= 14 && hour <= 17) return "Buổi chiều hiệu quả nhé, Tuấn Tuấn! ☕";
-      if (hour >= 18 && hour <= 21) return "Buổi tối ấm áp, Tuấn Tuấn nhé! 🌆";
-      return "Khuya rồi, nghỉ ngơi nhé Tuấn Tuấn! 🌙";
+      if (hour >= 5 && hour <= 8) return `Chào buổi sáng, ${DISPLAY_NAME}! ☀️`;
+      if (hour >= 9 && hour <= 13) return `Chúc buổi trưa năng lượng, ${DISPLAY_NAME}! 🌤️`;
+      if (hour >= 14 && hour <= 17) return `Buổi chiều hiệu quả nhé, ${DISPLAY_NAME}! ☕`;
+      if (hour >= 18 && hour <= 21) return `Buổi tối ấm áp, ${DISPLAY_NAME} nhé! 🌆`;
+      return `Khuya rồi, nghỉ ngơi nhé ${DISPLAY_NAME}! 🌙`;
+    }
+
+    function applySevenDayBannerColor(dayOfWeek) {
+      const banner = document.getElementById('greetingBanner');
+      if (!banner) return;
+      for (let i = 0; i <= 6; i++) {
+        banner.classList.remove(`day-color-${i}`);
+      }
+      banner.classList.add(`day-color-${dayOfWeek}`);
     }
 
     function pickWishForCurrentSlot(excludeId = null, now = new Date()) {
@@ -1872,7 +2255,6 @@
     function cycleGreetingText() {
       activeWishItem = pickWishForCurrentSlot(activeWishItem?.id, new Date());
       displayCurrentGreeting(false, new Date());
-      showToast('Đã đổi câu chúc ✨');
     }
 
     const weatherStates = [
@@ -1934,7 +2316,6 @@
       weatherManuallySet = true;
       currentWeatherIndex = (currentWeatherIndex + 1) % weatherStates.length;
       renderWeatherIcon(weatherStates[currentWeatherIndex].type, weatherStates[currentWeatherIndex].label);
-      showToast(`Chế độ: ${weatherStates[currentWeatherIndex].label}`);
     }
 
     function saveJournalEntry() {
@@ -1961,7 +2342,6 @@
       document.getElementById('journalContent').value = '';
       document.getElementById('journalReminderTime').value = '';
       filterJournals(); updateDashboard();
-      showToast('Đã lưu nhật ký!');
     }
 
     function filterJournals() {
@@ -2032,7 +2412,7 @@
       const j = journals.find(x => x.id === id);
       if (!j) return;
       const text = `📔 [NHẬT KÝ CA TRỰC - ${j.journalDate || ''}]\n📌 ${j.title}\n------------------\n${j.content}`;
-      navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép sang Zalo!'));
+      navigator.clipboard.writeText(text);
     }
 
     function switchView(tab) {
@@ -2050,7 +2430,7 @@
         }
       });
       if (tab === 'english') initEnglishTab();
-      updateGreetingHeader(true);
+      updateGreetingHeader(false);
     }
 
     const daysOrder = [
@@ -2158,7 +2538,6 @@
       }
 
       localStorage.setItem('family_timetable_v1', JSON.stringify(data));
-      showToast('Đã lưu thời khóa biểu!');
       renderSchoolTodaySummary();
     }
 
@@ -2171,7 +2550,6 @@
       daysOrder.forEach(d => delete data[`${cls}_${shift}_${d.key}`]);
       localStorage.setItem('family_timetable_v1', JSON.stringify(data));
       renderSchoolTableGrid();
-      showToast('Đã xóa dữ liệu buổi này!');
     }
 
     function renderSchoolTodaySummary() {
@@ -2206,7 +2584,8 @@
     function updateGreetingHeader(forceNewWish = false) {
       const now = new Date();
       const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-      const dayName = days[now.getDay()];
+      const dayIdx = now.getDay();
+      const dayName = days[dayIdx];
       const d = String(now.getDate()).padStart(2, '0');
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const y = now.getFullYear();
@@ -2214,6 +2593,8 @@
 
       const dateChanged = (lastDateKey !== "" && lastDateKey !== dateKey);
       lastDateKey = dateKey;
+
+      applySevenDayBannerColor(dayIdx);
 
       const labelEl = document.getElementById('greetingDateLabel');
       if (labelEl) labelEl.innerText = `Hôm nay ${dayName}, ngày ${d}/${m}/${y}`;
@@ -2228,17 +2609,27 @@
     function loadShiftTimeConfigUI() {
       document.getElementById('cfg_c1_in').value = shiftTimes.c1_in || '05:10';
       document.getElementById('cfg_c1_out').value = shiftTimes.c1_out || '14:00';
+      document.getElementById('cfg_c1_prep_h').value = shiftTimes.c1_prep_h ?? 0;
+      document.getElementById('cfg_c1_prep_m').value = shiftTimes.c1_prep_m ?? 30;
+
       document.getElementById('cfg_c2_in').value = shiftTimes.c2_in || '16:30';
       document.getElementById('cfg_c2_out').value = shiftTimes.c2_out || '22:00';
+      document.getElementById('cfg_c2_prep_h').value = shiftTimes.c2_prep_h ?? 0;
+      document.getElementById('cfg_c2_prep_m').value = shiftTimes.c2_prep_m ?? 30;
     }
 
     function updateShiftTimeConfig() {
       shiftTimes.c1_in = document.getElementById('cfg_c1_in').value;
       shiftTimes.c1_out = document.getElementById('cfg_c1_out').value;
+      shiftTimes.c1_prep_h = Math.max(0, parseInt(document.getElementById('cfg_c1_prep_h').value || '0', 10));
+      shiftTimes.c1_prep_m = Math.max(0, Math.min(59, parseInt(document.getElementById('cfg_c1_prep_m').value || '0', 10)));
+
       shiftTimes.c2_in = document.getElementById('cfg_c2_in').value;
       shiftTimes.c2_out = document.getElementById('cfg_c2_out').value;
+      shiftTimes.c2_prep_h = Math.max(0, parseInt(document.getElementById('cfg_c2_prep_h').value || '0', 10));
+      shiftTimes.c2_prep_m = Math.max(0, Math.min(59, parseInt(document.getElementById('cfg_c2_prep_m').value || '0', 10)));
+
       localStorage.setItem('camp_shift_times', JSON.stringify(shiftTimes));
-      showToast('Đã lưu giờ!');
     }
 
     function buildMonthWeeksList() {
@@ -2374,7 +2765,6 @@
         else if (val === 'ca2') col.classList.add('is-ca2');
         else col.classList.add('is-off');
       }
-      showToast('Đã lưu!');
     }
 
     function copyCurrentWeekToAll() {
@@ -2383,7 +2773,6 @@
         monthWeeksList.forEach(w => localStorage.setItem(getWeekStorageKey(w.index), JSON.stringify(curData)));
         localStorage.setItem('camp_weekly_shifts', JSON.stringify(curData));
         renderWeekGrid();
-        showToast('Đã áp dụng cả tháng!');
       }
     }
 
@@ -2429,10 +2818,7 @@
     }
 
     function executeSelectedSync() {
-      if (selectedSyncWeeks.size === 0) {
-        alert('Vui lòng chọn tuần để nạp lịch!');
-        return;
-      }
+      if (selectedSyncWeeks.size === 0) return;
       exportToICSCalendarList(Array.from(selectedSyncWeeks).sort((a, b) => a - b));
     }
 
@@ -2442,6 +2828,18 @@
         .replace(/\n/g, '\\n')
         .replace(/,/g, '\\,')
         .replace(/;/g, '\\;');
+    }
+
+    function getPrepDateObj(year, month, day, timeStr, prepH = 0, prepM = 0) {
+      const [h, m] = timeStr.split(':').map(Number);
+      const totalOffsetMin = (parseInt(prepH || 0, 10) * 60) + parseInt(prepM || 0, 10);
+      return new Date(year, month - 1, day, h, m - totalOffsetMin, 0);
+    }
+
+    function formatLocalICSFromDate(dObj, addMinutes = 0) {
+      const pad2 = n => String(n).padStart(2, '0');
+      const copy = new Date(dObj.getTime() + addMinutes * 60000);
+      return `${copy.getFullYear()}${pad2(copy.getMonth() + 1)}${pad2(copy.getDate())}T${pad2(copy.getHours())}${pad2(copy.getMinutes())}00`;
     }
 
     function exportToICSCalendarList(weekIndices) {
@@ -2454,20 +2852,21 @@
       function toLocalICSString(year, month, day, timeStr, addMinutes = 0) {
         const [h, m] = timeStr.split(':').map(Number);
         const dObj = new Date(year, month - 1, day, h, m + addMinutes, 0);
-        return `${dObj.getFullYear()}${pad2(dObj.getMonth() + 1)}${pad2(dObj.getDate())}T${pad2(dObj.getHours())}${pad2(dObj.getMinutes())}00`;
+        return formatLocalICSFromDate(dObj, 0);
       }
 
-      function buildDeepSleepAlarms(labelText, uidPrefix) {
-        const safeDesc = escapeICS('BÁO THỨC CA TRỰC: ' + labelText);
+      // 4 LỚP BÁO THỨC (THÔNG BÁO + ÂM THANH)
+      function buildFourLayerAlarms(labelText, uidPrefix) {
+        const safeDesc = escapeICS('BÁO THỨC: ' + labelText);
         return [
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-alarm-0`,
+          `UID:${uidPrefix}-L1-DISPLAY-0`,
           'TRIGGER:PT0M',
           'ACTION:DISPLAY',
           `DESCRIPTION:${safeDesc}`,
           'END:VALARM',
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-audio-0`,
+          `UID:${uidPrefix}-L2-AUDIO-0`,
           'TRIGGER:PT0M',
           'ACTION:AUDIO',
           'REPEAT:3',
@@ -2475,16 +2874,18 @@
           `SUMMARY:${safeDesc}`,
           'END:VALARM',
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-alarm-2`,
+          `UID:${uidPrefix}-L3-AUDIO-2`,
           'TRIGGER:PT2M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS('Nhắc lần 2 (+2 phút): ' + labelText)}`,
+          'ACTION:AUDIO',
+          'REPEAT:2',
+          'DURATION:PT15S',
+          `SUMMARY:${escapeICS('NHẮC LẦN 3 (+2 PHÚT): ' + labelText)}`,
           'END:VALARM',
           'BEGIN:VALARM',
-          `UID:${uidPrefix}-alarm-5`,
+          `UID:${uidPrefix}-L4-DISPLAY-5`,
           'TRIGGER:PT5M',
           'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS('Nhắc lần 3 (+5 phút): ' + labelText)}`,
+          `DESCRIPTION:${escapeICS('NHẮC LẦN 4 (+5 PHÚT): ' + labelText)}`,
           'END:VALARM'
         ].join('\r\n');
       }
@@ -2516,7 +2917,7 @@
             count++;
             events.push([
               'BEGIN:VEVENT',
-              `UID:shift-off-${dateStr}-${dayKey}-${count}@tuantuan.shift`,
+              `UID:shift-off-${dateStr}-${dayKey}-${count}@thanhtuan.shift`,
               `DTSTAMP:${dtStamp}`,
               `DTSTART;VALUE=DATE:${dateStr}`,
               `DTEND;VALUE=DATE:${nextDateStr}`,
@@ -2529,23 +2930,51 @@
             continue;
           }
 
-          const rawIn = (shift === 'ca1' ? (shiftTimes.c1_in || '05:10') : (shiftTimes.c2_in || '16:30'));
-          const rawOut = (shift === 'ca1' ? (shiftTimes.c1_out || '14:00') : (shiftTimes.c2_out || '22:00'));
+          const isCa1 = (shift === 'ca1');
+          const rawIn = isCa1 ? (shiftTimes.c1_in || '05:10') : (shiftTimes.c2_in || '16:30');
+          const rawOut = isCa1 ? (shiftTimes.c1_out || '14:00') : (shiftTimes.c2_out || '22:00');
+          const prepH = isCa1 ? (shiftTimes.c1_prep_h || 0) : (shiftTimes.c2_prep_h || 0);
+          const prepM = isCa1 ? (shiftTimes.c1_prep_m || 0) : (shiftTimes.c2_prep_m || 0);
+
+          const shiftLabel = isCa1 ? 'Ca 1' : 'Ca 2';
+
+          if (prepH > 0 || prepM > 0) {
+            const prepDate = getPrepDateObj(y, m, d, rawIn, prepH, prepM);
+            const prepStartLocal = formatLocalICSFromDate(prepDate, 0);
+            const prepEndLocal = formatLocalICSFromDate(prepDate, 10);
+            const prepTimeStr = `${pad2(prepDate.getHours())}:${pad2(prepDate.getMinutes())}`;
+            const prepSummary = `🎒 Chuẩn bị đi làm ${shiftLabel} (${prepTimeStr})`;
+            const prepUid = `shift-prep-${shift}-${dateStr}-${dayKey}-${++count}`;
+
+            events.push([
+              'BEGIN:VEVENT',
+              `UID:${prepUid}@thanhtuan.shift`,
+              `DTSTAMP:${dtStamp}`,
+              `DTSTART;TZID=${tzName}:${prepStartLocal}`,
+              `DTEND;TZID=${tzName}:${prepEndLocal}`,
+              `SUMMARY:${escapeICS(prepSummary)}`,
+              `DESCRIPTION:${escapeICS(prepSummary)}`,
+              'PRIORITY:1',
+              'TRANSP:OPAQUE',
+              'X-MICROSOFT-CDO-IMPORTANCE:2',
+              'X-APPLE-DEFAULT-ALARM:TRUE',
+              'STATUS:CONFIRMED',
+              buildFourLayerAlarms(prepSummary, prepUid),
+              'END:VEVENT'
+            ].join('\r\n'));
+          }
 
           const inLocal = toLocalICSString(y, m, d, rawIn, 0);
           const outLocal = toLocalICSString(y, m, d, rawOut, 0);
           const outEndLocal = toLocalICSString(y, m, d, rawOut, 15);
 
-          const isCa1 = (shift === 'ca1');
-          const shiftLabel = isCa1 ? 'Ca 1' : 'Ca 2';
           const inSummary = `⏰ ${shiftLabel} (${rawIn})`;
           const outSummary = `🏁 Tan ${shiftLabel} (${rawOut})`;
 
-          const inUid = `shift-in-${shift}-${dateStr}-${dayKey}-${count + 1}`;
-          count++;
+          const inUid = `shift-in-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:${inUid}@tuantuan.shift`,
+            `UID:${inUid}@thanhtuan.shift`,
             `DTSTAMP:${dtStamp}`,
             `DTSTART;TZID=${tzName}:${inLocal}`,
             `DTEND;TZID=${tzName}:${outLocal}`,
@@ -2556,15 +2985,14 @@
             'X-MICROSOFT-CDO-IMPORTANCE:2',
             'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
-            buildDeepSleepAlarms(inSummary, inUid),
+            buildFourLayerAlarms(inSummary, inUid),
             'END:VEVENT'
           ].join('\r\n'));
 
-          const outUid = `shift-out-${shift}-${dateStr}-${dayKey}-${count + 1}`;
-          count++;
+          const outUid = `shift-out-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:${outUid}@tuantuan.shift`,
+            `UID:${outUid}@thanhtuan.shift`,
             `DTSTAMP:${dtStamp}`,
             `DTSTART;TZID=${tzName}:${outLocal}`,
             `DTEND;TZID=${tzName}:${outEndLocal}`,
@@ -2575,7 +3003,7 @@
             'X-MICROSOFT-CDO-IMPORTANCE:2',
             'X-APPLE-DEFAULT-ALARM:TRUE',
             'STATUS:CONFIRMED',
-            buildDeepSleepAlarms(outSummary, outUid),
+            buildFourLayerAlarms(outSummary, outUid),
             'END:VEVENT'
           ].join('\r\n'));
         }
@@ -2583,7 +3011,7 @@
 
       const icsHeader = [
         'BEGIN:VCALENDAR',
-        'PRODID:-//TuanTuan//AlarmShiftExact//VI',
+        'PRODID:-//ThanhTuan//AlarmShift4Layers//VI',
         'VERSION:2.0',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
@@ -2599,7 +3027,6 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast(`Đã xuất ${count} mốc báo đúng giờ vào Lịch!`);
     }
 
     function saveIssue() {
@@ -2621,7 +3048,6 @@
       document.getElementById('issueContent').value = '';
       document.getElementById('issueDateTime').value = '';
       renderIssues(); updateDashboard();
-      showToast('Đã thêm việc!');
     }
 
     function renderIssues() {
@@ -2675,7 +3101,7 @@
       const i = issues.find(x => x.id === id);
       if (!i) return;
       const text = `⚡ [VIỆC CẦN LÀM - ${i.priority.toUpperCase()}]\n📌 ${i.title}\n⏰ ${i.createdAt}\n------------------\n${i.content}`;
-      navigator.clipboard.writeText(text).then(() => showToast('Đã copy nội dung!'));
+      navigator.clipboard.writeText(text);
     }
 
     function updateDashboard() {
@@ -2807,21 +3233,11 @@
         const audioEl = document.getElementById('alarmAudioElement');
         if (audioEl) audioEl.pause();
       } catch (_) {}
-      showToast('Đã tắt chuông!');
     }
 
     function enableSoundTest() {
       unlockAudioContext();
       startContinuousAlarm('🔔 THỬ CHUÔNG BÁO CA');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.style.display = 'block';
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
     }
 
     function escapeHtml(t) {
@@ -2862,53 +3278,43 @@
       unlockAudioContext();
 
       if (!('Notification' in window)) {
-        if (localNotiMockState === 'granted') {
-          localNotiMockState = 'default';
-          localStorage.setItem('camp_noti_mock_state', 'default');
-          showToast('Đã tắt báo!');
-        } else {
-          localNotiMockState = 'granted';
-          localStorage.setItem('camp_noti_mock_state', 'granted');
-          showToast('Đã bật báo!');
-        }
+        localNotiMockState = (localNotiMockState === 'granted') ? 'default' : 'granted';
+        localStorage.setItem('camp_noti_mock_state', localNotiMockState);
         updateNotiButtonStatus();
         return;
       }
 
       if (Notification.permission === 'granted') {
-        showToast('Báo thức đang HOẠT ĐỘNG!');
+        triggerSystemNotification('Sổ Tay Báo Ca', 'Báo ca trực đang hoạt động.');
         return;
       }
 
       if (Notification.permission === 'denied') {
-        alert('Thông báo bị chặn. Bạn vào Cài đặt trình duyệt trên điện thoại để mở cấp quyền thông báo.');
         return;
       }
 
       try {
         const requestPromise = Notification.requestPermission();
         if (requestPromise && typeof requestPromise.then === 'function') {
-          requestPromise.then(permission => {
-            handlePermissionResult(permission);
-          }).catch(() => {
-            updateNotiButtonStatus();
-          });
+          requestPromise.then(permission => handlePermissionResult(permission)).catch(() => updateNotiButtonStatus());
         } else {
           Notification.requestPermission(handlePermissionResult);
         }
-      } catch (e) {
-        showToast('Không thể yêu cầu quyền.');
-      }
+      } catch (_) {}
     }
 
     function handlePermissionResult(perm) {
       updateNotiButtonStatus();
       if (perm === 'granted') {
         triggerSystemNotification('Sổ Tay Báo Ca', 'Báo ca trực đã sẵn sàng!');
-        showToast('Đã kích hoạt thông báo!');
-      } else {
-        showToast('Chưa cho phép thông báo.');
       }
+    }
+
+    function getPrepTimeString(timeStr, prepH = 0, prepM = 0) {
+      const [h, m] = timeStr.split(':').map(Number);
+      const totalOffsetMin = (parseInt(prepH || 0, 10) * 60) + parseInt(prepM || 0, 10);
+      const dObj = new Date(2026, 0, 1, h, m - totalOffsetMin, 0);
+      return `${String(dObj.getHours()).padStart(2, '0')}:${String(dObj.getMinutes()).padStart(2, '0')}`;
     }
 
     function checkScheduler() {
@@ -2941,6 +3347,12 @@
       }
 
       if (todayShift === 'ca1') {
+        const prep1 = getPrepTimeString(shiftTimes.c1_in || '05:10', shiftTimes.c1_prep_h, shiftTimes.c1_prep_m);
+        if ((shiftTimes.c1_prep_h > 0 || shiftTimes.c1_prep_m > 0) && prep1 === currentTime) {
+          lastTriggeredMinute = minuteKey;
+          startContinuousAlarm(`🎒 CHUẨN BỊ ĐI LÀM CA 1 (${currentTime})`);
+          return;
+        }
         if (shiftTimes.c1_in === currentTime) {
           lastTriggeredMinute = minuteKey;
           startContinuousAlarm(`⏰ ĐẾN GIỜ VÀO CA 1 (${currentTime})`);
@@ -2952,6 +3364,12 @@
           return;
         }
       } else if (todayShift === 'ca2') {
+        const prep2 = getPrepTimeString(shiftTimes.c2_in || '16:30', shiftTimes.c2_prep_h, shiftTimes.c2_prep_m);
+        if ((shiftTimes.c2_prep_h > 0 || shiftTimes.c2_prep_m > 0) && prep2 === currentTime) {
+          lastTriggeredMinute = minuteKey;
+          startContinuousAlarm(`🎒 CHUẨN BỊ ĐI LÀM CA 2 (${currentTime})`);
+          return;
+        }
         if (shiftTimes.c2_in === currentTime) {
           lastTriggeredMinute = minuteKey;
           startContinuousAlarm(`⏰ ĐẾN GIỜ VÀO CA 2 (${currentTime})`);
@@ -2979,56 +3397,15 @@
         unlockAudioContext();
         checkScheduler();
         updateNotiButtonStatus();
-        updateGreetingHeader(true);
+        updateGreetingHeader(false);
       }
     });
     window.addEventListener('focus', () => {
       unlockAudioContext();
       checkScheduler();
       updateNotiButtonStatus();
-      updateGreetingHeader(true);
+      updateGreetingHeader(false);
     });
-
-    function exportData() {
-      let allWeeksData = {};
-      monthWeeksList.forEach(w => allWeeksData[getWeekStorageKey(w.index)] = getShiftsForWeekIndex(w.index));
-      const data = {
-        allWeeksData,
-        shiftTimes,
-        journals,
-        issues,
-        familyTimetable: localStorage.getItem('family_timetable_v1') || '{}',
-        backupDate: new Date().toISOString()
-      };
-      const a = document.createElement('a');
-      a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data));
-      a.download = `so_tay_nhat_ky_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function importData(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (evt) => {
-        try {
-          const d = JSON.parse(evt.target.result);
-          if (d.allWeeksData) Object.keys(d.allWeeksData).forEach(k => localStorage.setItem(k, JSON.stringify(d.allWeeksData[k])));
-          if (d.shiftTimes) shiftTimes = d.shiftTimes;
-          if (d.journals || d.reports) journals = d.journals || d.reports;
-          if (d.issues) issues = d.issues;
-          if (d.familyTimetable) localStorage.setItem('family_timetable_v1', typeof d.familyTimetable === 'string' ? d.familyTimetable : JSON.stringify(d.familyTimetable));
-          localStorage.setItem('camp_shift_times', JSON.stringify(shiftTimes));
-          localStorage.setItem('camp_journals_v1', JSON.stringify(journals));
-          localStorage.setItem('camp_issues_v2', JSON.stringify(issues));
-          initMonthWeeksDropdown(); renderWeekGrid(); loadShiftTimeConfigUI(); filterJournals(); renderIssues(); updateDashboard(); renderSchoolTableGrid();
-          alert('Khôi phục dữ liệu thành công!');
-        } catch (_) { alert('Tệp không hợp lệ!'); }
-      };
-      r.readAsText(f);
-    }
 
     document.addEventListener('DOMContentLoaded', () => {
       updateGreetingHeader(true);
