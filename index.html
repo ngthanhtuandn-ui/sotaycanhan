@@ -930,50 +930,6 @@
       .day-shift-select { font-size: 0.68rem; padding: 3px 0; }
       .shift-config-grid { grid-template-columns: 1fr; }
     }
-
-    /* Giao diện gọn hơn trên điện thoại và màn hình nhỏ */
-    .nav-tabs { min-width: 0; }
-    .nav-tab-btn { min-width: 0; overflow-wrap: anywhere; }
-    .card-box, .week-table-card { min-width: 0; }
-    .row > div { min-width: 0; }
-    button, input, select, textarea { max-width: 100%; }
-    @media (max-width: 600px) {
-      .container { padding: 9px; }
-      header { padding: 10px 12px; }
-      .nav-tabs {
-        display: flex;
-        gap: 5px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-        padding: 5px;
-        scroll-snap-type: x proximity;
-      }
-      .nav-tabs::-webkit-scrollbar { display: none; }
-      .nav-tab-btn {
-        flex: 0 0 auto;
-        min-width: 104px;
-        max-width: 150px;
-        min-height: 40px;
-        padding: 8px 9px;
-        font-size: 0.72rem;
-        scroll-snap-align: start;
-      }
-      #tabBtn-english { min-width: 145px; }
-      .card-box, .week-table-card { padding: 10px; border-radius: 14px; }
-      .row { flex-wrap: wrap; }
-      .row > div { flex: 1 1 100%; }
-      .stats-grid { gap: 8px; }
-      .stat-card { padding: 10px; }
-      .week-control-bar { flex-wrap: wrap; }
-      .btn-copy-month { white-space: nowrap; }
-      .sync-row { flex-wrap: wrap; }
-      .custom-multiselect, .btn-sync-submit { flex: 1 1 100%; }
-      .shift-config-grid { grid-template-columns: 1fr; }
-    }
-    @media (min-width: 601px) and (max-width: 780px) {
-      .nav-tab-btn { font-size: 0.69rem; padding-inline: 3px; }
-    }
   </style>
 </head>
 <body>
@@ -2887,52 +2843,46 @@
     }
 
     function exportToICSCalendarList(weekIndices) {
-      // ICS chuẩn RFC 5545: dùng UTC cho DTSTART/DTEND để tránh TZID thiếu VTIMEZONE,
-      // đồng thời giữ đúng giờ địa phương trên thiết bị đã cấu hình lịch ca.
-      const events = [];
+      let events = [];
       const now = new Date();
       const pad2 = n => String(n).padStart(2, '0');
-      const dtStamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+      const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Ho_Chi_Minh';
 
-      function localDateTimeToUTC(year, month, day, timeStr, addMinutes = 0) {
-        const parts = String(timeStr || '00:00').split(':').map(Number);
-        const h = Number.isFinite(parts[0]) ? parts[0] : 0;
-        const m = Number.isFinite(parts[1]) ? parts[1] : 0;
-        const d = new Date(year, month - 1, day, h, m + addMinutes, 0, 0);
-        return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      function toLocalICSString(year, month, day, timeStr, addMinutes = 0) {
+        const [h, m] = timeStr.split(':').map(Number);
+        const dObj = new Date(year, month - 1, day, h, m + addMinutes, 0);
+        return formatLocalICSFromDate(dObj, 0);
       }
 
-      function utcFromDate(dateObj) {
-        return dateObj.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-      }
-
-      function buildFourLayerAlarms(labelText) {
+      // 4 LỚP BÁO THỨC (THÔNG BÁO + ÂM THANH)
+      function buildFourLayerAlarms(labelText, uidPrefix) {
         const safeDesc = escapeICS('BÁO THỨC: ' + labelText);
-        // Giữ đủ 4 mốc nhắc. ACTION:AUDIO được giữ ở lớp 2 và 3;
-        // việc phát âm thanh thực tế còn tùy ứng dụng lịch/thiết bị hỗ trợ VALARM AUDIO.
         return [
           'BEGIN:VALARM',
+          `UID:${uidPrefix}-L1-DISPLAY-0`,
           'TRIGGER:PT0M',
           'ACTION:DISPLAY',
           `DESCRIPTION:${safeDesc}`,
           'END:VALARM',
           'BEGIN:VALARM',
+          `UID:${uidPrefix}-L2-AUDIO-0`,
           'TRIGGER:PT0M',
           'ACTION:AUDIO',
-          'ATTACH;VALUE=URI:https://actions.google.com/sounds/v1/alarms/beep_short.ogg',
           'REPEAT:3',
           'DURATION:PT15S',
           `SUMMARY:${safeDesc}`,
           'END:VALARM',
           'BEGIN:VALARM',
+          `UID:${uidPrefix}-L3-AUDIO-2`,
           'TRIGGER:PT2M',
           'ACTION:AUDIO',
-          'ATTACH;VALUE=URI:https://actions.google.com/sounds/v1/alarms/beep_short.ogg',
           'REPEAT:2',
           'DURATION:PT15S',
           `SUMMARY:${escapeICS('NHẮC LẦN 3 (+2 PHÚT): ' + labelText)}`,
           'END:VALARM',
           'BEGIN:VALARM',
+          `UID:${uidPrefix}-L4-DISPLAY-5`,
           'TRIGGER:PT5M',
           'ACTION:DISPLAY',
           `DESCRIPTION:${escapeICS('NHẮC LẦN 4 (+5 PHÚT): ' + labelText)}`,
@@ -2941,10 +2891,8 @@
       }
 
       let count = 0;
-      const sortedWeeks = [...new Set((weekIndices || []).map(Number))]
-        .filter(Number.isInteger).sort((a, b) => a - b);
 
-      sortedWeeks.forEach(wIdx => {
+      weekIndices.forEach(wIdx => {
         const wObj = monthWeeksList[wIdx];
         if (!wObj) return;
         const shiftsData = getShiftsForWeekIndex(wIdx);
@@ -2952,20 +2900,27 @@
         for (let i = 0; i < 7; i++) {
           const dayKey = i === 6 ? 8 : i + 2;
           const shift = shiftsData[dayKey] || 'off';
+
           const dayDate = new Date(wObj.monday);
           dayDate.setDate(wObj.monday.getDate() + i);
-          const y = dayDate.getFullYear(), m = dayDate.getMonth() + 1, d = dayDate.getDate();
+          const y = dayDate.getFullYear();
+          const m = dayDate.getMonth() + 1;
+          const d = dayDate.getDate();
+
           const dateStr = `${y}${pad2(m)}${pad2(d)}`;
 
           if (shift === 'off') {
             const nextDay = new Date(dayDate);
-            nextDay.setDate(nextDay.getDate() + 1);
+            nextDay.setDate(dayDate.getDate() + 1);
+            const nextDateStr = `${nextDay.getFullYear()}${pad2(nextDay.getMonth() + 1)}${pad2(nextDay.getDate())}`;
+
+            count++;
             events.push([
               'BEGIN:VEVENT',
-              `UID:shift-off-${dateStr}-${dayKey}-${++count}@thanhtuan.shift`,
+              `UID:shift-off-${dateStr}-${dayKey}-${count}@thanhtuan.shift`,
               `DTSTAMP:${dtStamp}`,
               `DTSTART;VALUE=DATE:${dateStr}`,
-              `DTEND;VALUE=DATE:${nextDay.getFullYear()}${pad2(nextDay.getMonth()+1)}${pad2(nextDay.getDate())}`,
+              `DTEND;VALUE=DATE:${nextDateStr}`,
               'SUMMARY:Off 🔴',
               'DESCRIPTION:Off 🔴',
               'STATUS:CONFIRMED',
@@ -2975,92 +2930,103 @@
             continue;
           }
 
-          const isCa1 = shift === 'ca1';
+          const isCa1 = (shift === 'ca1');
           const rawIn = isCa1 ? (shiftTimes.c1_in || '05:10') : (shiftTimes.c2_in || '16:30');
           const rawOut = isCa1 ? (shiftTimes.c1_out || '14:00') : (shiftTimes.c2_out || '22:00');
           const prepH = isCa1 ? (shiftTimes.c1_prep_h || 0) : (shiftTimes.c2_prep_h || 0);
           const prepM = isCa1 ? (shiftTimes.c1_prep_m || 0) : (shiftTimes.c2_prep_m || 0);
+
           const shiftLabel = isCa1 ? 'Ca 1' : 'Ca 2';
 
-          if (Number(prepH) > 0 || Number(prepM) > 0) {
+          if (prepH > 0 || prepM > 0) {
             const prepDate = getPrepDateObj(y, m, d, rawIn, prepH, prepM);
-            const prepSummary = `🎒 Chuẩn bị đi làm ${shiftLabel} (${pad2(prepDate.getHours())}:${pad2(prepDate.getMinutes())})`;
+            const prepStartLocal = formatLocalICSFromDate(prepDate, 0);
+            const prepEndLocal = formatLocalICSFromDate(prepDate, 10);
+            const prepTimeStr = `${pad2(prepDate.getHours())}:${pad2(prepDate.getMinutes())}`;
+            const prepSummary = `🎒 Chuẩn bị đi làm ${shiftLabel} (${prepTimeStr})`;
             const prepUid = `shift-prep-${shift}-${dateStr}-${dayKey}-${++count}`;
+
             events.push([
-              'BEGIN:VEVENT', `UID:${prepUid}@thanhtuan.shift`, `DTSTAMP:${dtStamp}`,
-              `DTSTART:${utcFromDate(prepDate)}`,
-              `DTEND:${utcFromDate(new Date(prepDate.getTime() + 10 * 60000))}`,
+              'BEGIN:VEVENT',
+              `UID:${prepUid}@thanhtuan.shift`,
+              `DTSTAMP:${dtStamp}`,
+              `DTSTART;TZID=${tzName}:${prepStartLocal}`,
+              `DTEND;TZID=${tzName}:${prepEndLocal}`,
               `SUMMARY:${escapeICS(prepSummary)}`,
               `DESCRIPTION:${escapeICS(prepSummary)}`,
-              'PRIORITY:1', 'STATUS:CONFIRMED', buildFourLayerAlarms(prepSummary), 'END:VEVENT'
+              'PRIORITY:1',
+              'TRANSP:OPAQUE',
+              'X-MICROSOFT-CDO-IMPORTANCE:2',
+              'X-APPLE-DEFAULT-ALARM:TRUE',
+              'STATUS:CONFIRMED',
+              buildFourLayerAlarms(prepSummary, prepUid),
+              'END:VEVENT'
             ].join('\r\n'));
           }
 
+          const inLocal = toLocalICSString(y, m, d, rawIn, 0);
+          const outLocal = toLocalICSString(y, m, d, rawOut, 0);
+          const outEndLocal = toLocalICSString(y, m, d, rawOut, 15);
+
           const inSummary = `⏰ ${shiftLabel} (${rawIn})`;
           const outSummary = `🏁 Tan ${shiftLabel} (${rawOut})`;
-          const inStart = localDateTimeToUTC(y, m, d, rawIn);
-          const outStart = localDateTimeToUTC(y, m, d, rawOut);
-          const outEnd = localDateTimeToUTC(y, m, d, rawOut, 15);
 
+          const inUid = `shift-in-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:shift-in-${shift}-${dateStr}-${dayKey}-${++count}@thanhtuan.shift`,
-            `DTSTAMP:${dtStamp}`, `DTSTART:${inStart}`, `DTEND:${outStart}`,
-            `SUMMARY:${escapeICS(inSummary)}`, `DESCRIPTION:${escapeICS(inSummary)}`,
-            'PRIORITY:1', 'STATUS:CONFIRMED', 'TRANSP:OPAQUE',
-            buildFourLayerAlarms(inSummary), 'END:VEVENT'
+            `UID:${inUid}@thanhtuan.shift`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART;TZID=${tzName}:${inLocal}`,
+            `DTEND;TZID=${tzName}:${outLocal}`,
+            `SUMMARY:${escapeICS(inSummary)}`,
+            `DESCRIPTION:${escapeICS(inSummary)}`,
+            'PRIORITY:1',
+            'TRANSP:OPAQUE',
+            'X-MICROSOFT-CDO-IMPORTANCE:2',
+            'X-APPLE-DEFAULT-ALARM:TRUE',
+            'STATUS:CONFIRMED',
+            buildFourLayerAlarms(inSummary, inUid),
+            'END:VEVENT'
           ].join('\r\n'));
 
+          const outUid = `shift-out-${shift}-${dateStr}-${dayKey}-${++count}`;
           events.push([
             'BEGIN:VEVENT',
-            `UID:shift-out-${shift}-${dateStr}-${dayKey}-${++count}@thanhtuan.shift`,
-            `DTSTAMP:${dtStamp}`, `DTSTART:${outStart}`, `DTEND:${outEnd}`,
-            `SUMMARY:${escapeICS(outSummary)}`, `DESCRIPTION:${escapeICS(outSummary)}`,
-            'PRIORITY:1', 'STATUS:CONFIRMED', 'TRANSP:OPAQUE',
-            buildFourLayerAlarms(outSummary), 'END:VEVENT'
+            `UID:${outUid}@thanhtuan.shift`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART;TZID=${tzName}:${outLocal}`,
+            `DTEND;TZID=${tzName}:${outEndLocal}`,
+            `SUMMARY:${escapeICS(outSummary)}`,
+            `DESCRIPTION:${escapeICS(outSummary)}`,
+            'PRIORITY:1',
+            'TRANSP:OPAQUE',
+            'X-MICROSOFT-CDO-IMPORTANCE:2',
+            'X-APPLE-DEFAULT-ALARM:TRUE',
+            'STATUS:CONFIRMED',
+            buildFourLayerAlarms(outSummary, outUid),
+            'END:VEVENT'
           ].join('\r\n'));
         }
       });
 
-      if (!events.length) {
-        alert('Chưa có dữ liệu lịch ca để xuất. Vui lòng chọn ít nhất một tuần và thiết lập ca làm việc.');
-        return;
-      }
-
-      // RFC 5545 yêu cầu dòng nội dung không vượt quá 75 octet; tách dòng an toàn theo ký tự UTF-8.
-      function foldICSLine(line) {
-        const chars = Array.from(String(line));
-        const lines = [];
-        let current = '', bytes = 0;
-        for (const ch of chars) {
-          const size = new TextEncoder().encode(ch).length;
-          if (bytes + size > 73) { lines.push(current); current = ' ' + ch; bytes = 1 + size; }
-          else { current += ch; bytes += size; }
-        }
-        lines.push(current);
-        return lines.join('\r\n');
-      }
-
-      const header = [
+      const icsHeader = [
         'BEGIN:VCALENDAR',
-        'PRODID:-//ThanhTuan//ShiftCalendar//VI',
+        'PRODID:-//ThanhTuan//AlarmShift4Layers//VI',
         'VERSION:2.0',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
-        'X-WR-CALNAME:Lich Ca Truc'
-      ];
-      const content = [...header, ...events, 'END:VCALENDAR'].map(foldICSLine).join('\r\n') + '\r\n';
-      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
+        `X-WR-TIMEZONE:${tzName}`,
+        'X-WR-CALNAME:Lịch Ca Trực'
+      ].join('\r\n');
+
+      const icsContent = `${icsHeader}\r\n${events.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const link = document.createElement('a');
-      link.href = url;
-      link.download = 'lich_ca_truc.ics';
-      link.style.display = 'none';
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', 'lich_ca_truc.ics');
       document.body.appendChild(link);
       link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
-      alert(`Đã tạo tệp lịch gồm ${events.length} sự kiện. Nếu trình duyệt không tự mở lịch, hãy mở tệp lich_ca_truc.ics trong mục Tệp/Tải xuống và chọn ứng dụng Lịch.`);
+      document.body.removeChild(link);
     }
 
     function saveIssue() {
